@@ -1,0 +1,333 @@
+{
+  "note": "Legal-subset exemptions NOT applied. Move an entry into config/check-exemptions.json only after the owner approves (ut-docs#5415).",
+  "entries": [
+    {
+      "key": "designer.receipt.header_ph2",
+      "component": "catalog",
+      "check": "duplicate",
+      "reason": "Repetition is grammatical or a literal quote / digits",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "pt"
+      ]
+    },
+    {
+      "key": "fiscalregister.error.replica_use_primary",
+      "component": "receipts-and-legal",
+      "check": "duplicate",
+      "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "ar"
+      ]
+    },
+    {
+      "key": "setup.tse.tax_number",
+      "component": "setup",
+      "check": "duplicate",
+      "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "de"
+      ]
+    },
+    {
+      "key": "receipt.auto_reset",
+      "component": "receipts-and-legal",
+      "check": "ellipsis",
+      "reason": "English uses '...' ; fixing it would stale every translation (ut-docs#5415 backlog)",
+      "ticket": "universaltill/ut-docs#5415"
+    },
+    {
+      "key": "fiscal.banner.override_active",
+      "component": "receipts-and-legal",
+      "check": "end-colon",
+      "reason": "English fragment continues in the UI",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "de",
+        "es",
+        "tr"
+      ]
+    },
+    {
+      "key": "fiscaldevice.last.receipt_no",
+      "component": "receipts-and-legal",
+      "check": "end-stop",
+      "reason": "Abbreviation (no./Nr./N.º): the final stop belongs to the abbreviation",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "ar",
+        "de",
+        "es",
+        "pt",
+        "tr"
+      ]
+    },
+    {
+      "key": "fiscaldevice.last.z_no",
+      "component": "receipts-and-legal",
+      "check": "end-stop",
+      "reason": "Abbreviation (no./Nr./N.º): the final stop belongs to the abbreviation",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "ar",
+        "de",
+        "es",
+        "pt",
+        "tr"
+      ]
+    },
+    {
+      "key": "invoice.vat_no",
+      "component": "receipts-and-legal",
+      "check": "end-stop",
+      "reason": "Abbreviation (no./Nr./N.º): the final stop belongs to the abbreviation",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "de"
+      ]
+    },
+    {
+      "key": "receipt.fiscal.device.receipt_no",
+      "component": "receipts-and-legal",
+      "check": "end-stop",
+      "reason": "Abbreviation (no./Nr./N.º): the final stop belongs to the abbreviation",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "ar",
+        "de",
+        "es",
+        "pt",
+        "tr"
+      ]
+    },
+    {
+      "key": "receipt.fiscal.device.z_no",
+      "component": "receipts-and-legal",
+      "check": "end-stop",
+      "reason": "Abbreviation (no./Nr./N.º): the final stop belongs to the abbreviation",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "ar",
+        "de",
+        "es",
+        "pt",
+        "tr"
+      ]
+    },
+    {
+      "key": "receipt.fiscal.tse.transaction_number",
+      "component": "receipts-and-legal",
+      "check": "end-stop",
+      "reason": "Abbreviation (no./Nr./N.º): the final stop belongs to the abbreviation",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "ar",
+        "de",
+        "es",
+        "pt",
+        "tr"
+      ]
+    },
+    {
+      "key": "receipt.total_incl_vat",
+      "component": "receipts-and-legal",
+      "check": "end-stop",
+      "reason": "Abbreviation (no./Nr./N.º): the final stop belongs to the abbreviation",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "de"
+      ]
+    },
+    {
+      "key": "journal.detail.trace_id",
+      "component": "reports",
+      "check": "end-stop",
+      "reason": "Abbreviation (no./Nr./N.º): the final stop belongs to the abbreviation",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "de"
+      ]
+    },
+    {
+      "key": "reports.eod.fiscal_device.z_no",
+      "component": "reports",
+      "check": "end-stop",
+      "reason": "Abbreviation (no./Nr./N.º): the final stop belongs to the abbreviation",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "ar",
+        "es",
+        "pt"
+      ]
+    },
+    {
+      "key": "reports.zpaper.fiscal_device.serial",
+      "component": "reports",
+      "check": "end-stop",
+      "reason": "Abbreviation (no./Nr./N.º): the final stop belongs to the abbreviation",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "de",
+        "tr"
+      ]
+    },
+    {
+      "key": "reports.zpaper.fiscal_device.z_no",
+      "component": "reports",
+      "check": "end-stop",
+      "reason": "Abbreviation (no./Nr./N.º): the final stop belongs to the abbreviation",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "ar",
+        "es",
+        "pt"
+      ]
+    },
+    {
+      "key": "settings.invoice.seller_vat_no",
+      "component": "settings",
+      "check": "end-stop",
+      "reason": "Abbreviation USt-IdNr.",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "de"
+      ]
+    },
+    {
+      "key": "designer.receipt.header_ph1",
+      "component": "catalog",
+      "check": "same",
+      "reason": "Loanword, brand, technical term or shared word kept as in English",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "ms"
+      ]
+    },
+    {
+      "key": "journal.col.sync",
+      "component": "reports",
+      "check": "same",
+      "reason": "Loanword, brand, technical term or shared word kept as in English",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "de"
+      ]
+    },
+    {
+      "key": "journal.col.tender",
+      "component": "reports",
+      "check": "same",
+      "reason": "Loanword, brand, technical term or shared word kept as in English",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "fr"
+      ]
+    },
+    {
+      "key": "journal.detail.subtotal",
+      "component": "reports",
+      "check": "same",
+      "reason": "Loanword, brand, technical term or shared word kept as in English",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "es",
+        "pt"
+      ]
+    },
+    {
+      "key": "journal.detail.trace_id",
+      "component": "reports",
+      "check": "same",
+      "reason": "Loanword, brand, technical term or shared word kept as in English",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "fr"
+      ]
+    },
+    {
+      "key": "journal.title",
+      "component": "reports",
+      "check": "same",
+      "reason": "Loanword, brand, technical term or shared word kept as in English",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "fr"
+      ]
+    },
+    {
+      "key": "tender.pay_voucher",
+      "component": "sale",
+      "check": "same",
+      "reason": "Loanword, brand, technical term or shared word kept as in English",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "ms"
+      ]
+    },
+    {
+      "key": "tender.scan.barcode",
+      "component": "sale",
+      "check": "same",
+      "reason": "Loanword, brand, technical term or shared word kept as in English",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "de",
+        "ms"
+      ]
+    },
+    {
+      "key": "tender.title",
+      "component": "sale",
+      "check": "same",
+      "reason": "Loanword, brand, technical term or shared word kept as in English",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "fr"
+      ]
+    },
+    {
+      "key": "tender.voucher",
+      "component": "sale",
+      "check": "same",
+      "reason": "Loanword, brand, technical term or shared word kept as in English",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "ms"
+      ]
+    },
+    {
+      "key": "admin.group.fiscal",
+      "component": "settings",
+      "check": "same",
+      "reason": "Loanword, brand, technical term or shared word kept as in English",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "es",
+        "fr",
+        "pt"
+      ]
+    },
+    {
+      "key": "nav.journal",
+      "component": "settings",
+      "check": "same",
+      "reason": "Loanword, brand, technical term or shared word kept as in English",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "fr"
+      ]
+    },
+    {
+      "key": "page.title.journal",
+      "component": "settings",
+      "check": "same",
+      "reason": "Loanword, brand, technical term or shared word kept as in English",
+      "ticket": "universaltill/ut-docs#5415",
+      "locales": [
+        "fr"
+      ]
+    }
+  ]
+}

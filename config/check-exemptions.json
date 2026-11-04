@@ -1,0 +1,1269 @@
+[
+  {
+    "key": "catalog.error.item_replica_use_primary",
+    "component": "catalog",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "catalog.error.replica_use_primary",
+    "component": "catalog",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "categories.error.replica_use_primary",
+    "component": "catalog",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "designer.error.replica_use_primary",
+    "component": "catalog",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "import.error.replica_use_primary",
+    "component": "catalog",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "import.system.error.bad_answer",
+    "component": "catalog",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "kitchenstations.error.replica_use_primary",
+    "component": "orders",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "tables.error.replica_use_primary",
+    "component": "orders",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "plugins.install.error.replica_use_primary",
+    "component": "plugins",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "plugins.manage.error.replica_use_primary",
+    "component": "plugins",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "plugins.uninstall.error.replica_use_primary",
+    "component": "plugins",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "locations.error.replica_use_primary",
+    "component": "settings",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "registers.error.replica_use_primary",
+    "component": "settings",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "setup.cloud.replace.body",
+    "component": "setup",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "setup.join.main_help",
+    "component": "setup",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fa"
+    ]
+  },
+  {
+    "key": "users.error.replica_use_primary",
+    "component": "staff",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "sync.banner_replica",
+    "component": "tills",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "sync.banner_replica_write_through",
+    "component": "tills",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "tills.add_help",
+    "component": "tills",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "tills.join_error.unsent_day_closes",
+    "component": "tills",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "tills.join_error.unsent_day_closes_refused",
+    "component": "tills",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "tills.rejoin_needed_help",
+    "component": "tills",
+    "check": "duplicate",
+    "reason": "Grammatical repetition (not a typo): e.g. Arabic 'main till' wording, German 'die die', parenthesised repeat",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "plugins.filter.developer_placeholder",
+    "component": "plugins",
+    "check": "ellipsis",
+    "reason": "English uses '...' ; fixing it would stale every translation (ut-docs#5415 backlog)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "plugins.import.installing",
+    "component": "plugins",
+    "check": "ellipsis",
+    "reason": "English uses '...' ; fixing it would stale every translation (ut-docs#5415 backlog)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "plugins.import.verifying",
+    "component": "plugins",
+    "check": "ellipsis",
+    "reason": "English uses '...' ; fixing it would stale every translation (ut-docs#5415 backlog)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "plugins.install.modal.progress.downloading",
+    "component": "plugins",
+    "check": "ellipsis",
+    "reason": "English uses '...' ; fixing it would stale every translation (ut-docs#5415 backlog)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "plugins.install.modal.progress.fetching",
+    "component": "plugins",
+    "check": "ellipsis",
+    "reason": "English uses '...' ; fixing it would stale every translation (ut-docs#5415 backlog)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "plugins.install.modal.progress.initializing",
+    "component": "plugins",
+    "check": "ellipsis",
+    "reason": "English uses '...' ; fixing it would stale every translation (ut-docs#5415 backlog)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "plugins.install.modal.progress.installing",
+    "component": "plugins",
+    "check": "ellipsis",
+    "reason": "English uses '...' ; fixing it would stale every translation (ut-docs#5415 backlog)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "plugins.install.modal.progress.verifying",
+    "component": "plugins",
+    "check": "ellipsis",
+    "reason": "English uses '...' ; fixing it would stale every translation (ut-docs#5415 backlog)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "tender.status.submitting",
+    "component": "sale",
+    "check": "ellipsis",
+    "reason": "English uses '...' ; fixing it would stale every translation (ut-docs#5415 backlog)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "catalog.variants.no_option_sets",
+    "component": "catalog",
+    "check": "end-colon",
+    "reason": "English is a sentence fragment that continues in the UI; Turkish adds the colon",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "tr"
+    ]
+  },
+  {
+    "key": "settings.backup.saved_to",
+    "component": "settings",
+    "check": "end-colon",
+    "reason": "English is a sentence fragment that continues in the UI; Turkish adds the colon",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "tr"
+    ]
+  },
+  {
+    "key": "open_orders.tabs_label",
+    "component": "sale",
+    "check": "end-question",
+    "reason": "English question has no '?'; the translation correctly ends as a question or request",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "pos.scan_choice.title",
+    "component": "sale",
+    "check": "end-question",
+    "reason": "English question has no '?'; the translation correctly ends as a question or request",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "zh_Hans"
+    ]
+  },
+  {
+    "key": "selforder.order_type.label",
+    "component": "selforder",
+    "check": "end-question",
+    "reason": "English question has no '?'; the translation correctly ends as a question or request",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "es"
+    ]
+  },
+  {
+    "key": "catalog.autofill",
+    "component": "catalog",
+    "check": "end-stop",
+    "reason": "Abbreviation: the final stop belongs to (or is dropped from) the abbreviation",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "pt"
+    ]
+  },
+  {
+    "key": "orders.col.order_no",
+    "component": "orders",
+    "check": "end-stop",
+    "reason": "Abbreviation: the final stop belongs to (or is dropped from) the abbreviation",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "tables.status.open_minutes",
+    "component": "orders",
+    "check": "end-stop",
+    "reason": "Abbreviation: the final stop belongs to (or is dropped from) the abbreviation",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "basket.discount_short",
+    "component": "sale",
+    "check": "end-stop",
+    "reason": "Abbreviation: the final stop belongs to (or is dropped from) the abbreviation",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ar"
+    ]
+  },
+  {
+    "key": "open_orders.age_minutes",
+    "component": "sale",
+    "check": "end-stop",
+    "reason": "Abbreviation: the final stop belongs to (or is dropped from) the abbreviation",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "catalog.barcode_backfill.eligible_count",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "catalog.barcode_backfill.result",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "catalog.option_sets.in_use_refused",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "catalog.sku_backfill.eligible_count",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "catalog.sku_backfill.result",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "catalog.variants.apply_option_sets",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "catalog.variants.generated_count",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "categories.error.deactivate_blocked",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "categories.item_count",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "designer.category.deactivate_blocked_hint",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "import.commit_success",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "modifiers.delete_unassigned_confirm",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "modifiers.unassigned_count",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "products.category_button_count",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "vouchers_import.preview_summary",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "vouchers_import.rejected_summary",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "vouchers_import.result_summary",
+    "component": "catalog",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "basket.phonebar.items",
+    "component": "sale",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "settings.data.catalog_preview_count",
+    "component": "settings",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "settings.data.catalog_removed",
+    "component": "settings",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "settings.data.demo_present",
+    "component": "settings",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "settings.data.demo_removed",
+    "component": "settings",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "settings.data.reset_done",
+    "component": "settings",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "elevation.summary.data_catalog_cleanup",
+    "component": "staff",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "elevation.summary.data_catalog_cleanup_all",
+    "component": "staff",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "issuereport.my_reports.attached_images",
+    "component": "support",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "issuereport.my_reports.more_not_shown",
+    "component": "support",
+    "check": "optional-plural",
+    "reason": "item(s) style; ICU plural migration is a separate backlog card (ADR-0160 section 8)",
+    "ticket": "universaltill/ut-docs#5415"
+  },
+  {
+    "key": "backoffice.title",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "pt"
+    ]
+  },
+  {
+    "key": "barcode.symbology.GTIN14",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "es",
+      "fa",
+      "fr",
+      "ms",
+      "pt",
+      "tr"
+    ]
+  },
+  {
+    "key": "catalog.barcode",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "catalog.barcodes",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.aftershave",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "es"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.apple",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr",
+      "ms"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.avocado",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.baguette",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "fr",
+      "ms"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.banana",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "pt"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.bubble-tea",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "pt"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.burger",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "ms"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.chocolate",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "es",
+      "pt"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.cocktail",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "fr",
+      "pt"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.croissant",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "fr",
+      "ms",
+      "pt"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.cupcake",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.espresso",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "fr",
+      "ms",
+      "tr"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.lollipop",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ms"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.massage",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "fr"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.melon",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr",
+      "ms"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.pizza",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "ms",
+      "pt",
+      "tr"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.salad",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ms"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.seafood",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ms"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.shampoo",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.smoothie",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ms"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.sundae",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.trimmer",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "catalog.builtin_icon.vegan",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "ms"
+    ]
+  },
+  {
+    "key": "catalog.color.amber",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ms"
+    ]
+  },
+  {
+    "key": "catalog.color.rose",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "catalog.color.slate",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ms"
+    ]
+  },
+  {
+    "key": "catalog.color.violet",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "catalog.labels.unit.litre",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr",
+      "tr"
+    ]
+  },
+  {
+    "key": "import.system.change.stock",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "pt"
+    ]
+  },
+  {
+    "key": "promotions.title",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "shrinkage.reason.comp",
+    "component": "catalog",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "common.edit",
+    "component": "common",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "ms"
+    ]
+  },
+  {
+    "key": "tables.shape.rect",
+    "component": "orders",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "agent.field.barcode",
+    "component": "plugins",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "plugin.chat.log_label",
+    "component": "plugins",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "plugins.settings.permissions.header.name",
+    "component": "plugins",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "plugins.settings.permissions.title",
+    "component": "plugins",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "plugins.tier.community",
+    "component": "plugins",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "plugins.type.integration",
+    "component": "plugins",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "plugins.type.popup",
+    "component": "plugins",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "fr"
+    ]
+  },
+  {
+    "key": "reports.seasonal_lunar_badge",
+    "component": "reports",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "es",
+      "ms",
+      "pt"
+    ]
+  },
+  {
+    "key": "reports.tips.form_note_hint",
+    "component": "reports",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "reports.yuzde_usulu.form_note_hint",
+    "component": "reports",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "basket.subtotal",
+    "component": "sale",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "es",
+      "pt"
+    ]
+  },
+  {
+    "key": "page.title.back_office",
+    "component": "settings",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr",
+      "pt"
+    ]
+  },
+  {
+    "key": "page.title.plugin_store",
+    "component": "settings",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "page.title.promotions",
+    "component": "settings",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "settings.backup.title",
+    "component": "settings",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "settings.display.effects_reason_pi",
+    "component": "settings",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "es",
+      "fa",
+      "fr",
+      "ms",
+      "pt",
+      "tr"
+    ]
+  },
+  {
+    "key": "settings.display.effects_reason_webkitgtk",
+    "component": "settings",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "es",
+      "fa",
+      "fr",
+      "ms",
+      "pt",
+      "tr"
+    ]
+  },
+  {
+    "key": "settings.display.window_mode_kiosk",
+    "component": "settings",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "tr"
+    ]
+  },
+  {
+    "key": "settings.stock_tracking.title",
+    "component": "settings",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr",
+      "pt"
+    ]
+  },
+  {
+    "key": "subscription.plan.pro",
+    "component": "settings",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "ms",
+      "pt",
+      "tr"
+    ]
+  },
+  {
+    "key": "subscription.plan.shop",
+    "component": "settings",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de",
+      "es",
+      "pt"
+    ]
+  },
+  {
+    "key": "permissions.action.permission_management",
+    "component": "staff",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "permissions.group.stock",
+    "component": "staff",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "permissions.title",
+    "component": "staff",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  },
+  {
+    "key": "issuereport.screenshot_label",
+    "component": "support",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "tills.cloud_link.state_live",
+    "component": "tills",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "de"
+    ]
+  },
+  {
+    "key": "tills.role.satellite",
+    "component": "tills",
+    "check": "same",
+    "reason": "Loanword, brand, technical term or shared word kept as in English",
+    "ticket": "universaltill/ut-docs#5415",
+    "locales": [
+      "fr"
+    ]
+  }
+]
