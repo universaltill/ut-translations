@@ -248,7 +248,7 @@
     ]
   },
   "backup.cloud.err.open_registration": {
-    "explanation": "Link after a Cloud backups reason line; opens Settings → Till registration.",
+    "explanation": "Link after a Cloud backups reason line; opens Settings → Tills & devices → Shop and sync.",
     "flags": "max-length:40",
     "labels": [],
     "lines": [
@@ -6016,11 +6016,10 @@
     ]
   },
   "settings.enrol.fleet_loading": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -6603,6 +6602,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.kiosk.shopwide": {
+    "explanation": "Hint under the Kiosk heading in Settings: the settings below affect every till of the shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.kiosk_idle_reset.apply": {
@@ -9097,11 +9104,10 @@
     ]
   },
   "settings.tills.help": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -9124,20 +9130,18 @@
     ]
   },
   "settings.tills.open": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "settings.tills.register_help": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -9175,6 +9179,46 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.tills_tree.kiosk": {
+    "explanation": "Settings tree row and heading: self-order kiosk settings (start-over time and where customers pay).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.tills_tree.old": {
+    "explanation": "Settings tree sub-row and heading under Other tills: leftover tills the shop account still lists but that no longer work.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.tills_tree.old_count_sr": {
+    "explanation": "Hidden text read by a screen reader after the count tag on the Old entries tree row; the number is how many old entries there are.\n\nPlaceholders:\n- %d: number of old entries",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.tills_tree.shop": {
+    "explanation": "Settings tree row and heading: the shop this till belongs to, its plan, reconnecting to a shop and how tills sync on the network.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.tills_tree.this": {
+    "explanation": "Settings tree row and heading: the page about the till you are using (its name, register and technical details).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.title": {

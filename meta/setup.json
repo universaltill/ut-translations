@@ -974,6 +974,30 @@
       "main"
     ]
   },
+  "setup.shop_type.suggest.hint": {
+    "explanation": "Hint under the suggestion: nothing installs without the tick; can be added later.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.shop_type.suggest.install": {
+    "explanation": "Label of the opt-in checkbox of the optional plugin suggestion (never pre-ticked).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.shop_type.suggest.title": {
+    "explanation": "Heading of the optional plugin suggestion shown under the shop type tiles.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "setup.shop_type.title": {
     "explanation": "",
     "flags": "",

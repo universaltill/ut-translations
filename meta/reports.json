@@ -2184,6 +2184,78 @@
       "0.34"
     ]
   },
+  "reports.tips.payee_confirm": {
+    "explanation": "Question in the Create payee dialog; %s is the worker's name. Core wording, not the plugin's.\n\nPlaceholders:\n- %s: the worker name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_create": {
+    "explanation": "Button on a suggestion row whose person has no till login: creates a payout-only worker (cannot log in, no permissions) and fills the payout form with it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_create_ok": {
+    "explanation": "Confirm-dialog button that creates the payout-only worker named in the dialog.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_cross_origin": {
+    "explanation": "Refusal when the create-payee request is not same-origin.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_failed": {
+    "explanation": "Shown next to the Create payee button when the till could not create the payout-only worker (no more specific reason is known).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_name_held": {
+    "explanation": "Refusal when the name of a new payee equals a till user's display name.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_name_invalid": {
+    "explanation": "Refusal when the payee name is empty or longer than 80 characters.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_replica_use_primary": {
+    "explanation": "Shown next to the Create payee button on a till that follows a main till: payout-only workers are created on the main till and sync to this one.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_reused": {
+    "explanation": "Shown after Create payee when a payee with this name already existed and was reused; %s is the name.\n\nPlaceholders:\n- %s: the worker name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.tips.place_of_business": {
     "explanation": "",
     "flags": "",
@@ -2236,7 +2308,7 @@
     ]
   },
   "reports.tips.suggest_unmapped": {
-    "explanation": "Note on a suggestion row whose person has no till login, so it cannot be filled in automatically; the manager records that payout by hand.",
+    "explanation": "Note on a suggestion row whose person has no till login, so the manager can create a payout-only worker for it (see payee_create).",
     "flags": "",
     "labels": [],
     "lines": [
