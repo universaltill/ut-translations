@@ -6657,6 +6657,318 @@
       "0.34"
     ]
   },
+  "settings.lan.android.address": {
+    "explanation": "Status line on the Android switch: the tablet's Wi-Fi address and port. {hostport} is the IPv4 address and port as one value, for example 192.168.1.20:8081.",
+    "flags": "placeholders:\"{hostport}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.cancel": {
+    "explanation": "Cancel button of the Android LAN switch confirmations.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.dismiss": {
+    "explanation": "Button that dismisses the one-time LAN switch notice.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.help": {
+    "explanation": "Help text under the Android switch for letting other tills use this tablet as the main till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.battery_opt": {
+    "explanation": "Instruction row: allow the app to run in the background (battery optimisation).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.battery_opt_help": {
+    "explanation": "Helper under the background row naming the Android choices; the quoted words are the system's own labels.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.charger": {
+    "explanation": "Instruction row: keep the charger plugged in.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.check_again": {
+    "explanation": "Button that re-reads the sleep protection state.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.intro": {
+    "explanation": "Intro line of the keep-awake card: why the tablet must not sleep.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.open_battery": {
+    "explanation": "Button that opens the Android battery settings.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.open_failed": {
+    "explanation": "Error shown when the Android battery settings screen could not be opened.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.screen": {
+    "explanation": "Instruction row: do not turn the screen off with the power button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.status_ok": {
+    "explanation": "Status when the tablet reports it is protected from sleep.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.status_partial_plural": {
+    "explanation": "Status when some sleep protection is missing; {count} is the number of things to fix; plural forms per language.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.status_unknown": {
+    "explanation": "Status when the tablet cannot report its sleep protection; never claims protected.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.title": {
+    "explanation": "Heading of the keep-awake card shown under the Android main-till switch.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.wifi": {
+    "explanation": "Instruction row: stay on the shop Wi-Fi and turn off Wi-Fi saving mode.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.manager_only": {
+    "explanation": "Note under the read-only Android switch for a person without the sync_management permission.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.migrated_on_plural": {
+    "explanation": "One-time manager notice after an upgrade left the switch on; {count} is the number of paired tills; plural forms per language.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.no_address": {
+    "explanation": "Warning when the switch is on but the tablet has no Wi-Fi address.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.off_confirm_body_plural": {
+    "explanation": "Body of the turn-off confirmation when tills are paired; {count} is the number of paired tills; plural forms per language.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.off_confirm_title": {
+    "explanation": "Title of the confirmation before turning the Android LAN switch off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.off_confirm_yes": {
+    "explanation": "Primary button of the turn-off confirmation.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.on_confirm_1": {
+    "explanation": "First bullet of the turn-on confirmation: what becomes visible.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.on_confirm_2": {
+    "explanation": "Second bullet of the turn-on confirmation: what approved tills can do and what anyone can see.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.on_confirm_3": {
+    "explanation": "Third bullet of the turn-on confirmation: where to use it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.on_confirm_restart": {
+    "explanation": "Restart warning in the turn-on confirmation.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.on_confirm_title": {
+    "explanation": "Title of the confirmation before turning the Android LAN switch on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.on_confirm_yes": {
+    "explanation": "Primary button of the turn-on confirmation.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.refused_sale": {
+    "explanation": "Blocking message when the Android switch is refused because a sale is open.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.restart_notice": {
+    "explanation": "Note that flipping the Android LAN switch restarts the till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.restarting": {
+    "explanation": "Status while the till restarts after the Android switch was flipped.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.secure_unavailable": {
+    "explanation": "Blocking warning when the switch is on but the tablet has no key for the secure LAN link.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.state_off": {
+    "explanation": "State word at the right of the Android switch.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.state_on": {
+    "explanation": "State word at the right of the Android switch.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.status_off": {
+    "explanation": "Status line under the Android switch when it is off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.status_on": {
+    "explanation": "Status line under the Android switch when it is on and the tablet advertises itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.title": {
+    "explanation": "Heading of the Android Settings switch that lets other tills reach this tablet as the main till.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.turned_off": {
+    "explanation": "One-time manager notice when the till found its two saved values for the LAN switch disagreeing and closed the network port.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.lan.help": {
     "explanation": "Explanation under Settings → Allow other tills on this network: a desktop main till talks only to this computer until the shop lets other tills in; what Automatic, Always and Never mean; what other devices can reach even when open.",
     "flags": "",
