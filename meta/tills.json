@@ -2868,7 +2868,7 @@
     ]
   },
   "tills.list.cloud_only.wait": {
-    "explanation": "Hint for an entry only in the shop list when the till cannot remove it from there: it needs nothing.",
+    "explanation": "Refusal shown when a till is asked (directly, not from the page) to remove an entry that only the shop list holds while removal from the till is switched off: nothing to do here, it does not affect selling.",
     "flags": "max-length:60",
     "labels": [],
     "lines": [
@@ -3198,6 +3198,22 @@
   "tills.list.state.old_entry.hint": {
     "explanation": "Hint under the Old entry tag; the button Remove this old entry sits beside it.",
     "flags": "max-length:150",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.removed_online": {
+    "explanation": "Status tag: the shop list online no longer has this till, but it is still connected and seen on the shop network.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.removed_online.hint": {
+    "explanation": "Hint under the tag for a till removed online that is still working here; no Revoke or Remove button. Plain words, no jargon.",
+    "flags": "max-length:200",
     "labels": [],
     "lines": [
       "main"
@@ -4645,6 +4661,22 @@
   "tills.tree.confirm.replace_title": {
     "explanation": "Question in the confirm dialog when an old entry is the same phone as a working till.\n\nPlaceholders:\n- %s: old entry's name\n- %s: name of the working till",
     "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.count_none": {
+    "explanation": "Heading above the other-tills list when this till is the only one on the network: replaces a confusing '0 other tills'.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.count_one": {
+    "explanation": "Heading above the other-tills list when exactly one other till is listed.",
+    "flags": "max-length:60",
     "labels": [],
     "lines": [
       "main"
