@@ -9319,14 +9319,6 @@
       "main"
     ]
   },
-  "settings.till_registration.new_shop_pending": {
-    "explanation": "Result when the identity wipe of Register as a new shop ran but the registration failed; the till is in the ordinary not-registered state.",
-    "flags": "",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "settings.till_registration.new_shop_title": {
     "explanation": "Title of the confirmation for Register as a new shop.",
     "flags": "",

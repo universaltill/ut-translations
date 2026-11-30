@@ -1083,7 +1083,6 @@
   "settings.till_registration.new_shop_hint": "Only if you cannot reconnect. This starts a separate shop and leaves the old one behind.",
   "settings.till_registration.new_shop_key_later": "The signing key for plugins could not be fetched yet; it is fetched again the next time you use plugins.",
   "settings.till_registration.new_shop_ok": "Registered as a new shop. This till has a new device ID.",
-  "settings.till_registration.new_shop_pending": "This till is no longer in the old shop and is not registered yet. It will try again by itself.",
   "settings.till_registration.new_shop_title": "Register as a new shop?",
   "settings.till_registration.new_shop_yes": "Yes, register as a new shop",
   "settings.till_registration.reconnect_btn": "Reconnect this till",
