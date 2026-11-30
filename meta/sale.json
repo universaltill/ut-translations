@@ -2421,6 +2421,14 @@
       "0.34"
     ]
   },
+  "refund.error.in_progress": {
+    "explanation": "Error on the refund screen when the cashier submits the same refund again while the first submit is still being sent to the payment provider. Nothing was done by the second tap; tells the cashier not to refund again and to check the receipt's returns once the first finishes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.error.journal_unavailable": {
     "explanation": "Error on the refund screen when the till could not write its safety record before asking the card provider, so the refund was not sent. Tells the cashier nothing was refunded and to try again or use another method.",
     "flags": "",
