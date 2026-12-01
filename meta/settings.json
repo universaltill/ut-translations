@@ -1419,6 +1419,46 @@
       "0.34"
     ]
   },
+  "locations.address.city": {
+    "explanation": "Label of the city/town field in the Locations edit dialog.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "locations.address.legend": {
+    "explanation": "Legend of the optional address group in the Locations edit dialog. The address is not required.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "locations.address.postcode": {
+    "explanation": "Label of the postcode field in the Locations edit dialog. Postal code of the premises.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "locations.address.street": {
+    "explanation": "Label of the street field in the Locations edit dialog (first line of the premises address).",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "locations.col.address": {
+    "explanation": "Column heading on the Locations list for the optional premises address (street, postcode, city). Shown only when the address option is on.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "locations.col.name": {
     "explanation": "",
     "flags": "",
@@ -1480,6 +1520,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "locations.error.address": {
+    "explanation": "Error shown in the Locations edit dialog when the address could not be stored. If the name was changed in the same save, it was kept; saving again repeats both.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "locations.error.create": {
@@ -9127,6 +9175,14 @@
   "settings.template.undo.banner": {
     "explanation": "Undo banner text after a shop type change; {type} is the new shop type label.",
     "flags": "placeholders:\"{type}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.undo.card_note": {
+    "explanation": "Note on the Shop type card while a dismissed undo is still possible; {date} is the last day Undo works.",
+    "flags": "placeholders:\"{date}\"",
     "labels": [],
     "lines": [
       "main"

@@ -611,6 +611,30 @@
       "main"
     ]
   },
+  "status.catalog_conflicts.dismiss": {
+    "explanation": "Accessible name and tooltip of the close button (a cross) on the replaced-offline-changes status-bar chip. Short.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.catalog_conflicts.replaced_plural": {
+    "explanation": "Status-bar chip: uploaded catalogue changes the cloud's version replaced ({count} is the number of changes; plural forms per language). Short, one line; it sits in a narrow pill and is cut off with an ellipsis, so keep it brief.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.catalog_conflicts.title": {
+    "explanation": "Tooltip of the status-bar chip about replaced offline catalogue changes. 'Manage shop' is the cloud portal's section name and 'my.universaltill.com' its address; keep both as is. The ✕ is the chip's close button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "status.cloud_auth.blocked": {
     "explanation": "Status-bar chip on a till whose cloud registration the cloud refused for now because this till was in use recently: it can reconnect later and keeps selling.",
     "flags": "max-length:28",
@@ -2467,6 +2491,16 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tills.handover.tse_guidance": {
+    "explanation": "Note shown on a German fiscal till after Promote this till, only while tills.main_handover_enabled is on (ADR-0234 section 8): the hardware TSE card works in one till and moves with the main till, the old main stops signing, and the owner reports the new recording system to the tax office within one month. A reminder, not tax advice and no compliance claim: legal wording, the owner confirms it before Germany goes live.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
     ]
   },
   "tills.join": {

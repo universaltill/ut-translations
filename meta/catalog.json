@@ -2217,6 +2217,14 @@
       "0.34"
     ]
   },
+  "catalog.empty_state": {
+    "explanation": "Empty-catalog message on the catalog page; neutral for every shop type, the + is the icon-only add button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "catalog.error.barcode_attach_failed": {
     "explanation": "",
     "flags": "",
@@ -3543,12 +3551,19 @@
     ]
   },
   "catalog.search_placeholder": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
+    ]
+  },
+  "catalog.search_placeholder_any": {
+    "explanation": "Placeholder and accessible name of the catalog search box; neutral for every shop type.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "catalog.sku_backfill.btn": {

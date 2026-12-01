@@ -1709,6 +1709,14 @@
       "0.34"
     ]
   },
+  "pos.error.discount_negative": {
+    "explanation": "Error returned by the sale API when a payment request carries a negative sale discount. Nothing was charged and the basket is unchanged.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.error.discount_not_permitted": {
     "explanation": "Error returned to an integration that sends a sale discount above the basket's own discount to the tender, sale-discount or line endpoint, from a session that may not discount; nothing is applied.",
     "flags": "",
@@ -2081,6 +2089,14 @@
       "0.34"
     ]
   },
+  "pos.toast.noncash_overtender": {
+    "explanation": "Sale screen error toast: the sale was not completed because a card or other non-cash payment was entered for more than the amount still due. Nothing was charged; the cashier lowers that amount or takes the rest as cash.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.toast.payment_cancelled": {
     "explanation": "Toast on the cashier till when the cashier cancelled a card tap and the payment service confirmed nothing was charged: the sale stays open.",
     "flags": "",
@@ -2350,6 +2366,14 @@
       "0.34"
     ]
   },
+  "pos.toast.zero_total_with_tax": {
+    "explanation": "Toast on the cashier till when a basket that comes to 0.00 would still record VAT, so the no-payment sale was refused: nothing is recorded and the basket is kept.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.col.refund_qty": {
     "explanation": "",
     "flags": "",
@@ -2471,6 +2495,14 @@
   },
   "refund.error.partial": {
     "explanation": "Error shown on the refund screen when a refund over several card payments was sent back on some of them but failed on the rest. Tells the cashier nothing is recorded yet, to tap Refund again on the same screen to finish, and not to use another method or reload.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.error.payment_exhausted": {
+    "explanation": "Error shown on the refund screen when the card (or other traced) payment the cashier chose to refund to has less left to refund than the return needs. Nothing was refunded or recorded; suggests another method or checking the amount.",
     "flags": "",
     "labels": [],
     "lines": [

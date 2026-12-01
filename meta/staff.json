@@ -98,6 +98,14 @@
       "0.34"
     ]
   },
+  "auth.error.pin_change_limit": {
+    "explanation": "Error shown on the change-PIN screen, and when a manager sets a staff PIN, once that person's PIN has been changed 5 times in the last 24 hours. Nothing was changed; suggests asking a manager or trying again tomorrow.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "auth.error.pin_format": {
     "explanation": "",
     "flags": "",
