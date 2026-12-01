@@ -129,7 +129,7 @@ class Workflow(unittest.TestCase):
 
     def test_artifact_names_use_the_validated_tag_only(self):
         names = re.findall(r"name: (bundle-.*)$", self.text, re.M)
-        self.assertEqual(len(names), 4)  # upload + verify + two publish downloads
+        self.assertEqual(len(names), 5)  # upload + verify + two publish downloads + record
         for n in names:
             self.assertEqual(n, "bundle-${{ needs.validate.outputs.tag }}")
         # group + 4 env bindings + the run title (display only, never executed;
@@ -145,7 +145,8 @@ class Workflow(unittest.TestCase):
         for name, job in self.jobs.items():
             perms = re.search(r"\n    permissions:\n((?:      .*\n)+)", job)
             self.assertIsNotNone(perms, f"{name} has no job-level permissions")
-            self.assertEqual(perms.group(1).strip(), "contents: read", name)
+            # ut-docs#7499: only the ledger-record job may write, and only contents
+            self.assertEqual(perms.group(1).strip(), "contents: write" if name == "record" else "contents: read", name)
 
     def test_main_only_and_github_hosted(self):
         for name, job in self.jobs.items():
@@ -232,6 +233,36 @@ class Workflow(unittest.TestCase):
             self.assertIn("if: inputs.publish &&", self.jobs[job])
         self.assertIn("--require-publishable", self.jobs["build"])
 
+    def test_record_job_shape(self):
+        rec = self.jobs["record"]
+        self.assertEqual(list(self.jobs)[-1], "record")
+        self.assertRegex(rec, r"needs: \[validate, build, publish, publish-human\]")
+        cond = re.search(r"^    if: (.*)$", rec, re.M).group(1)
+        for want in ("inputs.publish", "needs.publish.result == 'success'", "needs.publish-human.result == 'success'",
+                     "github.ref == 'refs/heads/main'"):
+            self.assertIn(want, cond)
+        self.assertNotIn("secrets.", rec)
+        self.assertNotIn("environment:", rec)
+        for banned in ("till", "setup-go", "till_verify"):
+            self.assertNotIn(banned, rec.replace("tools/bundle_ledger.py", ""), banned)
+        self.assertIn("sha256sum -c", rec)
+        self.assertIn("needs.build.outputs.report_sha256", rec)
+        holders = [s for s in self.steps("record") if "github.token" in s]
+        self.assertEqual(len(holders), 1)
+        self.assertIn("git push", holders[0])
+        self.assertEqual(rec.count("github.token"), 1)
+        ledger = [s for s in self.steps("record") if "tools/bundle_ledger.py" in s]
+        self.assertEqual(len(ledger), 1)
+        self.assertNotIn("github.token", ledger[0])
+        self.assertNotIn("GH_TOKEN", ledger[0])
+        self.assertIn("persist-credentials: false", rec)
+        self.assertIn('git add "live-bundles/${TAG}.json"', holders[0])
+
+    def test_build_measures_the_floor_on_the_requested_channel(self):
+        step = [s for s in self.steps("build") if "tools/build_bundle.py" in s][0]
+        self.assertIn("CHANNEL: ${{ inputs.channel }}", step)
+        self.assertIn('--channel "$CHANNEL"', step)
+
     def test_codeowners_cover_the_publish_path(self):
         owners = read(os.path.join(ROOT, ".github", "CODEOWNERS"))
         for path in ("/.github/workflows/publish-bundle.yml", "/tools/build_bundle.py", "/tools/bundle_checks.py",
@@ -241,7 +272,9 @@ class Workflow(unittest.TestCase):
                      # Review finding 2(b): what decides the English, its
                      # labels and the source commit, and the job that writes them.
                      "/meta/", "/*/en.json", "/config/", "/tools/sync_english.py",
-                     "/.github/workflows/sync-english.yml"):
+                     "/.github/workflows/sync-english.yml",
+                     # ut-docs#7499: the floor's source of truth and its writer
+                     "/live-bundles/", "/tools/bundle_ledger.py", "/tests/test_bundle_ledger.py"):
             self.assertRegex(owners, rf"(?m)^{re.escape(path)} @\w+")
 
 
