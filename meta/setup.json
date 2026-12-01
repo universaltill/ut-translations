@@ -134,6 +134,14 @@
       "0.34"
     ]
   },
+  "setup.busy_hint": {
+    "explanation": "Status line shown under the first-run wizard's final button while setup is saving; tells the owner not to close the window (registration can take up to about ten seconds).",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "setup.cloud.code_help": {
     "explanation": "Instruction above the pairing-code field when joining as the main till. Names the my.universaltill.com screens (Tills, Add a till); keep those names consistent with the my. site.",
     "flags": "",
@@ -150,6 +158,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "setup.cloud.error.device_exists": {
+    "explanation": "Error when the cloud says this device already has a credential (409 device_exists).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.error.device_removed": {
+    "explanation": "Error when the cloud says this device was removed from the shop (409 device_revoked).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "setup.cloud.error.expired": {
@@ -177,6 +201,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "setup.cloud.error.main_till_code": {
+    "explanation": "Error under the Main till join form when a main till's own 6-character code is typed there.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "setup.cloud.error.main_till_online": {
@@ -691,6 +723,14 @@
       "0.34"
     ]
   },
+  "setup.finish_busy": {
+    "explanation": "Label of the first-run wizard's final button (normally 'Start selling') while the setup request is running; the button ignores further presses until the page changes.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "setup.join.discover_help": {
     "explanation": "",
     "flags": "",
@@ -916,6 +956,46 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "setup.shop_type.skip": {
+    "explanation": "Button that skips choosing a shop type in the setup wizard.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.shop_type.skip_hint": {
+    "explanation": "Hint under the shop type step explaining what skipping does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.shop_type.suggest.hint": {
+    "explanation": "Hint under the suggestion: nothing installs without the tick; can be added later.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.shop_type.suggest.install": {
+    "explanation": "Label of the opt-in checkbox of the optional plugin suggestion (never pre-ticked).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.shop_type.suggest.title": {
+    "explanation": "Heading of the optional plugin suggestion shown under the shop type tiles.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "setup.shop_type.title": {
@@ -1242,6 +1322,54 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "shoptemplate.cafe.summary": {
+    "explanation": "One-line summary of the cafe or takeaway counter shop type, shown under its tile in the first-run wizard and the shop-type picker in Settings: what the menu and settings are tidied to. Says what is shown, in plain words; never names a template.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "shoptemplate.hospitality.summary": {
+    "explanation": "One-line summary of the restaurant or bar shop type, shown under its tile in the first-run wizard and the shop-type picker in Settings: what the menu and settings are tidied to. Says what is shown, in plain words; never names a template.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "shoptemplate.market_stall.summary": {
+    "explanation": "One-line summary of the market stall or pop-up shop type, shown under its tile in the first-run wizard and the shop-type picker in Settings: what the menu and settings are tidied to. Says what is shown, in plain words; never names a template.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "shoptemplate.other.summary": {
+    "explanation": "One-line summary of the any other kind of shop shop type, shown under its tile in the first-run wizard and the shop-type picker in Settings: what the menu and settings are tidied to. Says what is shown, in plain words; never names a template.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "shoptemplate.retail.summary": {
+    "explanation": "One-line summary of the retail shop shop type, shown under its tile in the first-run wizard and the shop-type picker in Settings: what the menu and settings are tidied to. Says what is shown, in plain words; never names a template.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "shoptemplate.service.summary": {
+    "explanation": "One-line summary of the barber, salon or service business shop type, shown under its tile in the first-run wizard and the shop-type picker in Settings: what the menu and settings are tidied to. Says what is shown, in plain words; never names a template.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tour.back": {

@@ -41,3 +41,14 @@
 /tools/publish_locales.py @farshidmirza
 /.github/workflows/publish-locales.yml @farshidmirza
 /published/ @farshidmirza
+# The live-bundle ledger: what a bundle's min_coverage floor is measured
+# against (ut-docs#7499).
+/live-bundles/ @farshidmirza
+/tools/bundle_ledger.py @farshidmirza
+/tests/test_bundle_ledger.py @farshidmirza
+# The scheduled AI translator: dark by default, holds the translator bot's
+# Weblate token and the model key (ut-docs#7500).
+/.github/workflows/ai-translate.yml @farshidmirza
+/tools/translate_runner.py @farshidmirza
+/tests/test_ai_translate_workflow.py @farshidmirza
+/tests/test_translate_runner.py @farshidmirza

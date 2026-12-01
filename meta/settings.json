@@ -143,6 +143,14 @@
       "main"
     ]
   },
+  "backup.cloud.err.cannot_prove": {
+    "explanation": "Reason line in the Cloud backups card when the till cannot prove who it is; followed by a link to Till registration.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "backup.cloud.err.cloud_backup_not_in_plan": {
     "explanation": "Reason line: the plan lacks the cloud backup feature.",
     "flags": "",
@@ -191,6 +199,14 @@
       "main"
     ]
   },
+  "backup.cloud.err.in_use_elsewhere": {
+    "explanation": "Reason line in the Cloud backups card when the same till data is in use on two devices; followed by a link to Till registration.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "backup.cloud.err.network": {
     "explanation": "Reason line: network problem during the off-site copy.",
     "flags": "",
@@ -231,6 +247,14 @@
       "main"
     ]
   },
+  "backup.cloud.err.open_registration": {
+    "explanation": "Link after a Cloud backups reason line; opens Settings → Tills & devices → Shop and sync.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "backup.cloud.err.other": {
     "explanation": "Generic error for cloud backup and restore.",
     "flags": "",
@@ -247,8 +271,32 @@
       "main"
     ]
   },
+  "backup.cloud.err.pair_again": {
+    "explanation": "Reason line in the Cloud backups card: the cloud rejects this till's device credential (401) on a store that has an owner; tells the manager to pair again.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "backup.cloud.err.rate_limited": {
     "explanation": "Reason line: the cloud asked the till to slow down.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.err.reconnecting": {
+    "explanation": "Reason line in the Cloud backups card while the till reconnects to its shop by itself; no action needed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.err.register_new": {
+    "explanation": "Reason line in the Cloud backups card: the cloud rejects this till's credential and the store has no owner yet; tells the manager to reconnect.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -263,8 +311,48 @@
       "main"
     ]
   },
+  "backup.cloud.err.service_unavailable": {
+    "explanation": "Reason line in the Cloud backups card: the cloud does not offer its service to this shop (for example its country).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.err.shop_deleted": {
+    "explanation": "Reason line in the Cloud backups card when the shop was deleted from its online account.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "backup.cloud.err.subscription_inactive": {
     "explanation": "Reason line: the subscription is not active.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.err.till_moved": {
+    "explanation": "Reason line in the Cloud backups card: this till was moved to another shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.err.till_removed": {
+    "explanation": "Reason line in the Cloud backups card: this till was removed from the shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.err.till_replaced": {
+    "explanation": "Reason line in the Cloud backups card: the owner replaced this till as main till on my.universaltill.com, so it stops making cloud backups.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -287,6 +375,14 @@
       "main"
     ]
   },
+  "backup.cloud.err.upload_other": {
+    "explanation": "Reason line in the Cloud backups card for an upload failure with no more specific reason; the till retries by itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "backup.cloud.key.apply_failed": {
     "explanation": "Shown when the cloud could not be reached while applying the key copy choice.",
     "flags": "",
@@ -296,7 +392,7 @@
     ]
   },
   "backup.cloud.key.ask_off_text": {
-    "explanation": "Trade-off of choosing No for the cloud copy of the key (legal wording).",
+    "explanation": "Trade-off of choosing No for the cloud copy of the key: the till stops sending, a copy the cloud already holds stays until the owner deletes it on my. (legal wording).",
     "flags": "",
     "labels": [
       "legal"
@@ -326,7 +422,7 @@
     ]
   },
   "backup.cloud.key.blocked": {
-    "explanation": "Shown when the shop owner switched the cloud copy of the key off on my.universaltill.com.",
+    "explanation": "Shown when the shop owner switched the cloud copy of the key off on my.universaltill.com; says backups still go to the cloud under the till's own key (legal wording).",
     "flags": "",
     "labels": [
       "legal"
@@ -568,9 +664,19 @@
     ]
   },
   "backup.cloud.key.status_off": {
-    "explanation": "Status in the Cloud backups card when the cloud copy of the key is off.",
+    "explanation": "Status in the Cloud backups card when the owner chose No and the cloud holds no copy (the till does not send one).",
     "flags": "",
     "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.key.status_off_held": {
+    "explanation": "Status in the Cloud backups card when the owner chose No after Yes and the cloud still holds the copy it already had (the till cannot delete it, ADR-0199 D17); says who can delete it (legal wording).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]
@@ -624,7 +730,17 @@
     ]
   },
   "backup.cloud.privacy": {
-    "explanation": "Short privacy note in the Cloud backups card: what the off-site copy is, that the cloud holds a wrapped copy of the key, and who can approve a restore (legal wording).",
+    "explanation": "Short privacy note in the Cloud backups card, always shown: the off-site copy is encrypted on the till, and who can approve a restore. Makes no claim about a cloud copy of the key; that is backup.cloud.privacy_copy (legal wording).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.privacy_copy": {
+    "explanation": "Privacy note in the Cloud backups card shown only while the cloud holds, or the owner asked it to hold, a wrapped copy of the backup key: we could technically decrypt, and an account takeover could approve a restore (legal wording).",
     "flags": "",
     "labels": [
       "legal"
@@ -1261,6 +1377,30 @@
       "0.34"
     ]
   },
+  "layout.salon.services": {
+    "explanation": "Menu tile and Items library label that replaces Items for a barber, salon or service shop: what they sell are services, not products.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "layout.salon.settings_group": {
+    "explanation": "Settings group heading for a barber or salon shop that groups the printer and tills cards together: the equipment.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "layout.salon.settings_group_desc": {
+    "explanation": "One-line description under the Hardware tile on the Settings home for a barber or salon shop: the printer and tills.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "locations.activate": {
     "explanation": "",
     "flags": "",
@@ -1475,6 +1615,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "menu.template.show_all": {
+    "explanation": "Link button under the Menu tiles that opens Hidden menu tiles, where every tile the shop type template tucked away can be restored with one tap.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menu.template.tucked_away": {
+    "explanation": "One quiet line under the Menu tiles, shown to managers only while the shop type template hides at least one tile; the Show all tiles button follows it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "nav.catalog": {
@@ -2073,6 +2229,14 @@
       "0.34"
     ]
   },
+  "page.title.tap_settings": {
+    "explanation": "Browser tab title of the Tap to Pay settings page.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "page.title.tax_codes": {
     "explanation": "",
     "flags": "",
@@ -2109,6 +2273,454 @@
       "0.34"
     ]
   },
+  "pay.attention.attempt_settled": {
+    "explanation": "Refusal: the card tap was already settled elsewhere; the row can now only be marked as handled.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.audit_resolve": {
+    "explanation": "Text stored in the audit log when a manager marks a payment as handled. Not shown on screen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.audit_retry": {
+    "explanation": "Text stored in the audit log with a manager's retry of a failed refund. Not shown on screen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.charged_no_sale.choose": {
+    "explanation": "Refusal when the charged-no-sale row was submitted without its single choice.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.charged_no_sale.journal_failed": {
+    "explanation": "Warning: the charged-no-sale outcome was saved but the list entry was not closed; the manager chooses the button again.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.charged_no_sale.not_charged_refused": {
+    "explanation": "Refusal when a manager tries to record a confirmed charged tap as not charged.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.charged_no_sale.resolved": {
+    "explanation": "Confirmation after a manager recorded a charged tap with no sale; the placeholder is the amount with currency.\n\nPlaceholders:\n- %s: amount with currency",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.charged_no_sale.summary": {
+    "explanation": "Manager PIN dialog text before recording a charged tap with no sale as handled; the first placeholder is the amount, the second the payment method.\n\nPlaceholders:\n- %s: amount with currency\n- %s: payment method name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.check_first": {
+    "explanation": "Warning above the Try refund again button; trying again after a refund that already went through would refund twice.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.choose_outcome": {
+    "explanation": "Refusal: the manager tried to mark a card tap as handled without saying whether it was charged.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.empty": {
+    "explanation": "Shown in the card after the last listed payment was dealt with.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.explain.charged_no_sale": {
+    "explanation": "Explain line on a listed card tap that was charged with no sale; tells the manager to refund at the provider and that new taps are not paused.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.explain.refund_no_return": {
+    "explanation": "Explain line on a listed card refund that was sent to the customer with no return recorded; tells the manager not to refund again, to note it, then mark it as handled.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.explain.refund_unconfirmed": {
+    "explanation": "Explain line on a listed card refund the till restarted during, so it is not known whether the money went back; tells the manager to check the provider before refunding again.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.explain.reverse_failed": {
+    "explanation": "Sentence in a listed row: the refund failed and the customer may still be charged.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.explain.tap": {
+    "explanation": "Explain line on a listed card tap left unsettled by a restart; says new taps are paused until a manager records the outcome.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.explain.warned": {
+    "explanation": "Sentence in a listed row: a restart left the payment unconfirmed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.forbidden": {
+    "explanation": "Error when a cashier tries to retry or mark a payment as handled.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.gone": {
+    "explanation": "Error when the payment a manager acted on is not in the list any more.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.help": {
+    "explanation": "Help line under the card heading; tells the manager to check the provider's dashboard first.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.in_progress": {
+    "explanation": "Error when another action on the same payment is still running.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.journal_failed": {
+    "explanation": "Warning: the outcome was saved but the list entry was not; the manager closes the row by hand.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.not_resolvable": {
+    "explanation": "Error when a manager marks a payment as handled that is no longer listed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.not_retryable": {
+    "explanation": "Error when a manager tries to send a refund again for a payment whose refund did not fail; Mark as handled is the button label (pay.attention.resolve) and must match it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.note": {
+    "explanation": "Label of the optional one-line note a manager can add when marking a payment as handled.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.note_invalid": {
+    "explanation": "Error when the optional note has a line break or is longer than 200 characters.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.original_receipt": {
+    "explanation": "Line in a listed refund row naming the receipt that was refunded; the placeholder is the original receipt number.\n\nPlaceholders:\n- %s: original receipt number",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.reason.main_till_only": {
+    "explanation": "Reason line in a listed row: an additional till cannot send a card tap refund.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.reason.no_refund_plugin": {
+    "explanation": "Reason line in a listed row: no payment plugin was there to send the refund.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.reason.reversal_failed": {
+    "explanation": "Reason line in a listed row: the payment provider refused the refund or did not answer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.reason.till_restarted": {
+    "explanation": "Reason line in a listed row: the till restarted while the payment was in progress.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.reference": {
+    "explanation": "Line in a listed row showing the last characters of the payment provider's reference so the manager can find the payment at the provider.\n\nPlaceholders:\n- %s: last four characters of the provider reference",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.refund.summary": {
+    "explanation": "Manager PIN dialog text before marking a refund that was sent with no return recorded as handled; the first placeholder is the amount, the second the payment method.\n\nPlaceholders:\n- %s: amount with currency\n- %s: payment method name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.resolve": {
+    "explanation": "Button that removes a payment from the list once the manager refunded or checked it at the provider; sends nothing; asks for a manager PIN.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.resolve_summary": {
+    "explanation": "Manager PIN dialog text before marking a payment as handled; the first placeholder is the amount, the second the payment method.\n\nPlaceholders:\n- %s: amount with currency\n- %s: payment method name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.resolved": {
+    "explanation": "Message after a manager marked a payment as handled.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.retry": {
+    "explanation": "Button that sends one more refund of a failed card payment; asks for a manager PIN.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.retry_done": {
+    "explanation": "Message after a manager's retry succeeded; the placeholder is the amount.\n\nPlaceholders:\n- %s: amount with currency",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.retry_failed": {
+    "explanation": "Message after a manager's retry failed; Mark as handled is the button label (pay.attention.resolve) and must match it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.retry_summary": {
+    "explanation": "Manager PIN dialog text before trying a failed refund again; the first placeholder is the amount, the second the payment method.\n\nPlaceholders:\n- %s: amount with currency\n- %s: payment method name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.state.charged_no_sale": {
+    "explanation": "Status chip on a listed card tap where the customer was charged but the till restarted before the sale was saved.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.state.refund_no_return": {
+    "explanation": "Status chip on a listed card refund that the provider sent back to the customer but whose return the till could not record.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.state.reverse_failed": {
+    "explanation": "Status chip on a listed card payment whose automatic refund failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.state.warned": {
+    "explanation": "Status chip on a listed card payment the till could not settle after a restart.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.tap_charged": {
+    "explanation": "Button on a listed card tap: record that the customer was charged with no sale; the manager refunds in the provider's dashboard.",
+    "flags": "max-length:48",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.tap_not_charged": {
+    "explanation": "Button on a listed card tap: record that the customer was not charged.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.tap_question": {
+    "explanation": "Short label above the two outcome buttons on a listed card tap.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.tap_reason_label": {
+    "explanation": "Legend of the optional reason choices on a listed card tap; a reason is required only when the payment service cannot confirm the payment.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.tap_reason_required": {
+    "explanation": "Refusal on the card: the payment service could not confirm the payment (unreachable or still processing), so a reason is required to record the outcome.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.tap_resolved.charged": {
+    "explanation": "Message after a manager recorded a card tap as charged; reminds them to refund at the provider; the placeholder is the amount.\n\nPlaceholders:\n- %s: amount with currency",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.tap_resolved.not_charged": {
+    "explanation": "Message after a manager recorded a card tap as not charged.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.tap_says_not_paid": {
+    "explanation": "Refusal on the card: Charged was chosen but the payment service reports no payment.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.tap_says_paid": {
+    "explanation": "Refusal on the card: Not charged was chosen but the payment service reports the payment as paid.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.tap_summary.charged": {
+    "explanation": "Manager PIN dialog text before recording a card tap as charged with no sale; the first placeholder is the amount, the second the payment method.\n\nPlaceholders:\n- %s: amount with currency\n- %s: payment method name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.tap_summary.not_charged": {
+    "explanation": "Manager PIN dialog text before recording a card tap as not charged; the first placeholder is the amount, the second the payment method.\n\nPlaceholders:\n- %s: amount with currency\n- %s: payment method name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.title": {
+    "explanation": "Heading of the Settings card that lists card payments a manager must check: a refund that failed, or a payment left unsettled by a restart.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "registers.activate": {
     "explanation": "",
     "flags": "",
@@ -2125,6 +2737,54 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "registers.auto_retire.hint": {
+    "explanation": "Registers page, small grey text under the automatic-retire checkbox: what the option touches and that nothing is deleted. Sits under a checkbox row, may wrap on a phone.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.auto_retire.label": {
+    "explanation": "Registers page, label of the checkbox (off by default) that lets the till retire old registers on its own. A register is old when its till is gone and it has had no sales for that many days.\n\nPlaceholders:\n- %d: number of days without a sale (30 by default)",
+    "flags": "max-length:90, placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.auto_retire.saved": {
+    "explanation": "Registers page: short confirmation shown next to the automatic-retire checkbox right after it is switched on or off.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.auto_retire_notice": {
+    "explanation": "Registers page, one-time notice above the table after the till retired several old registers by itself (plural: 2 or more). Activate is the button on a retired register's row.\n\nPlaceholders:\n- %d: number of registers retired",
+    "flags": "max-length:100, placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.auto_retire_notice_one": {
+    "explanation": "Registers page, one-time notice above the table after the till retired exactly one old register by itself. Activate is the button on that register's row.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.col.actions": {
+    "explanation": "Registers table: column heading for the Retire / Activate button of each row. Visually hidden, read by screen readers only.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "registers.col.location": {
@@ -2152,6 +2812,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "registers.col.till": {
+    "explanation": "Registers table: column heading for the till (device) a register belongs to.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "registers.create": {
@@ -2244,6 +2912,38 @@
       "0.34"
     ]
   },
+  "registers.error.retire_last": {
+    "explanation": "Registers page error after pressing Retire on the only active register. Shown in a red line at the top of the page.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.error.retire_open_shift": {
+    "explanation": "Registers page error after pressing Retire on a register that still has an open shift. Tells the manager what to do next.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.error.retire_self": {
+    "explanation": "Registers page error after pressing Retire on the register of the till the manager is using; that one can never be retired.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.error.retire_unsent": {
+    "explanation": "Registers page error after pressing Retire on a register with sales that have not reached the cloud yet. Nothing is retired so no sale is lost.",
+    "flags": "max-length:110",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "registers.error.update": {
     "explanation": "",
     "flags": "",
@@ -2269,6 +2969,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "registers.location_default": {
+    "explanation": "Registers page: shown as the location of a register with no location chosen, and as the first choice in the location list. Such a register sells from the shop's main stock location.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "registers.new": {
@@ -2298,6 +3006,78 @@
       "0.34"
     ]
   },
+  "registers.retire": {
+    "explanation": "Registers page: button on a register row (and its confirmation button) that retires the register: it stops being offered, its sales and shifts stay. Short verb.",
+    "flags": "max-length:14",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.retire_aria": {
+    "explanation": "Registers page: spoken label of a row's Retire button so a screen reader can tell identical buttons apart.\n\nPlaceholders:\n- %s: name of the register",
+    "flags": "max-length:60, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.retire_confirm_named": {
+    "explanation": "Registers page: question in the confirmation box after pressing Retire on a row. Names the register so the wrong one is not confirmed by mistake.\n\nPlaceholders:\n- %s: name of the register",
+    "flags": "max-length:120, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.retired_on": {
+    "explanation": "Registers page, line under an inactive register: why it was retired (the reason, e.g. Old entry) and the date. Example: Retired Old entry: 12 Nov 2026.\n\nPlaceholders:\n- %s: reason it was retired\n- %s: date it was retired",
+    "flags": "max-length:70, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.retired_reason.manual": {
+    "explanation": "Registers page: reason shown for a register a manager retired by hand. Follows the word Retired in a status line.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.retired_reason.old_entry": {
+    "explanation": "Registers page: reason shown for a register retired because its till was no longer in the account.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.retired_reason.replaced": {
+    "explanation": "Registers page: reason shown for a register retired because a newer device took its place.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.retired_reason.revoked": {
+    "explanation": "Registers page: reason shown for a register retired because its till was removed from this shop.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.retired_reason.stale_auto": {
+    "explanation": "Registers page: reason shown for a register the till retired by itself after its till was gone and it had no sales for a while.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "registers.search_placeholder": {
     "explanation": "",
     "flags": "",
@@ -2307,6 +3087,38 @@
       "0.34"
     ]
   },
+  "registers.state.live": {
+    "explanation": "Registers page, status line of a register whose till is enrolled and in the account.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.state.old_entry": {
+    "explanation": "Registers page, status line of a register whose till was removed or is no longer in the account. Wraps inside the status cell or phone card.",
+    "flags": "max-length:70",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.state.superseded": {
+    "explanation": "Registers page, status line of a register whose device was replaced by a newer one.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.state.unknown": {
+    "explanation": "Registers page, status line of a register the till cannot connect to any till (older register); nothing is offered automatically for it.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "registers.strand_warning": {
     "explanation": "",
     "flags": "",
@@ -2314,6 +3126,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "registers.till.none": {
+    "explanation": "Registers table, till column of a register that is not linked to any till. Muted text.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.till.self": {
+    "explanation": "Registers table, till column of the register belonging to the till the manager is using.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "registers.title": {
@@ -5125,6 +5953,14 @@
       "main"
     ]
   },
+  "settings.enrol.claim_unauthorized": {
+    "explanation": "Error line under the Claim this store button in Settings when the cloud refused this till's credential (HTTP 401): says the till is not connected right now and is reconnecting by itself; never blames the internet connection.",
+    "flags": "max-length:140",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.enrol.cloud_sync_off": {
     "explanation": "",
     "flags": "",
@@ -5180,11 +6016,10 @@
     ]
   },
   "settings.enrol.fleet_loading": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -5213,6 +6048,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.enrol.linked": {
+    "explanation": "Status line on Settings → Till registration once the shop is claimed: the till's store is already linked to the owner's Universal Till ID, so there is no Claim button.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.enrol.linked_manage": {
+    "explanation": "Link under the linked-store line in Settings → Till registration; opens My stores on my.universaltill.com. 'My stores' is that page's name there.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.enrol.name_required": {
@@ -5304,7 +6155,7 @@
     ]
   },
   "settings.enrol.pair_replace_body": {
-    "explanation": "Body of that confirmation: what replacing the connection means and the risk of a wrong code; no compliance claims. 1st placeholder: the shop's name, or its store ID when no shop name is set; 2nd: the pairing code the operator typed, shown so a typo can be spotted. Keep both placeholders; the till wraps each in bidi isolates.\n\nPlaceholders:\n- %s: the shop's name, or its store ID when no shop name is set\n- %s: the pairing code the operator typed, shown so a typo can be spotted (keep as is)",
+    "explanation": "Body of that confirmation: what replacing the connection means and that a wrong code changes nothing; no compliance claims. 1st placeholder: the shop's name, or its store ID when no shop name is set; 2nd: the pairing code the operator typed, shown so a typo can be spotted. Keep both placeholders; the till wraps each in bidi isolates.\n\nPlaceholders:\n- %s: the shop's name, or its store ID when no shop name is set\n- %s: the pairing code the operator typed, shown so a typo can be spotted (keep as is)",
     "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [
@@ -5366,6 +6217,14 @@
   "settings.enrol.rate_limited": {
     "explanation": "Result when the cloud rate-limits a registration or reconnect attempt (HTTP 429).",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.enrol.reconnect_title": {
+    "explanation": "Summary (the tap row that opens the Pair form) in Settings → Till registration for a shop that is already linked. Pair form re-connects this one till to a shop's cloud account.",
+    "flags": "max-length:40",
     "labels": [],
     "lines": [
       "main"
@@ -5745,6 +6604,14 @@
       "0.34"
     ]
   },
+  "settings.kiosk.shopwide": {
+    "explanation": "Hint under the Kiosk heading in Settings: the settings below affect every till of the shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.kiosk_idle_reset.apply": {
     "explanation": "",
     "flags": "",
@@ -5788,6 +6655,366 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.lan.android.address": {
+    "explanation": "Status line on the Android switch: the tablet's Wi-Fi address and port. {hostport} is the IPv4 address and port as one value, for example 192.168.1.20:8081.",
+    "flags": "placeholders:\"{hostport}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.cancel": {
+    "explanation": "Cancel button of the Android LAN switch confirmations.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.dismiss": {
+    "explanation": "Button that dismisses the one-time LAN switch notice.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.help": {
+    "explanation": "Help text under the Android switch for letting other tills use this tablet as the main till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.battery_opt": {
+    "explanation": "Instruction row: allow the app to run in the background (battery optimisation).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.battery_opt_help": {
+    "explanation": "Helper under the background row naming the Android choices; the quoted words are the system's own labels.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.charger": {
+    "explanation": "Instruction row: keep the charger plugged in.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.check_again": {
+    "explanation": "Button that re-reads the sleep protection state.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.intro": {
+    "explanation": "Intro line of the keep-awake card: why the tablet must not sleep.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.open_battery": {
+    "explanation": "Button that opens the Android battery settings.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.open_failed": {
+    "explanation": "Error shown when the Android battery settings screen could not be opened.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.screen": {
+    "explanation": "Instruction row: do not turn the screen off with the power button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.status_ok": {
+    "explanation": "Status when the tablet reports it is protected from sleep.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.status_partial_plural": {
+    "explanation": "Status when some sleep protection is missing; {count} is the number of things to fix; plural forms per language.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.status_unknown": {
+    "explanation": "Status when the tablet cannot report its sleep protection; never claims protected.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.title": {
+    "explanation": "Heading of the keep-awake card shown under the Android main-till switch.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.keep_awake.wifi": {
+    "explanation": "Instruction row: stay on the shop Wi-Fi and turn off Wi-Fi saving mode.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.manager_only": {
+    "explanation": "Note under the read-only Android switch for a person without the sync_management permission.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.migrated_on_plural": {
+    "explanation": "One-time manager notice after an upgrade left the switch on; {count} is the number of paired tills; plural forms per language.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.no_address": {
+    "explanation": "Warning when the switch is on but the tablet has no Wi-Fi address.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.off_confirm_body_plural": {
+    "explanation": "Body of the turn-off confirmation when tills are paired; {count} is the number of paired tills; plural forms per language.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.off_confirm_title": {
+    "explanation": "Title of the confirmation before turning the Android LAN switch off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.off_confirm_yes": {
+    "explanation": "Primary button of the turn-off confirmation.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.on_confirm_1": {
+    "explanation": "First bullet of the turn-on confirmation: what becomes visible.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.on_confirm_2": {
+    "explanation": "Second bullet of the turn-on confirmation: what approved tills can do and what anyone can see.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.on_confirm_3": {
+    "explanation": "Third bullet of the turn-on confirmation: where to use it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.on_confirm_restart": {
+    "explanation": "Restart warning in the turn-on confirmation.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.on_confirm_title": {
+    "explanation": "Title of the confirmation before turning the Android LAN switch on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.on_confirm_yes": {
+    "explanation": "Primary button of the turn-on confirmation.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.refused_sale": {
+    "explanation": "Blocking message when the Android switch is refused because a sale is open.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.restart_notice": {
+    "explanation": "Note that flipping the Android LAN switch restarts the till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.restarting": {
+    "explanation": "Status while the till restarts after the Android switch was flipped.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.secure_unavailable": {
+    "explanation": "Blocking warning when the switch is on but the tablet has no key for the secure LAN link.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.state_off": {
+    "explanation": "State word at the right of the Android switch.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.state_on": {
+    "explanation": "State word at the right of the Android switch.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.status_off": {
+    "explanation": "Status line under the Android switch when it is off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.status_on": {
+    "explanation": "Status line under the Android switch when it is on and the tablet advertises itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.title": {
+    "explanation": "Heading of the Android Settings switch that lets other tills reach this tablet as the main till.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.android.turned_off": {
+    "explanation": "One-time manager notice when the till found its two saved values for the LAN switch disagreeing and closed the network port.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.help": {
+    "explanation": "Explanation under Settings → Allow other tills on this network: a desktop main till talks only to this computer until the shop lets other tills in; what Automatic, Always and Never mean; what other devices can reach even when open.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.mode.auto": {
+    "explanation": "Button label: other tills are let in for 10 minutes after a pairing code is shown, and always while the shop has more than one till.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.mode.off": {
+    "explanation": "Button label: no other device on the network may reach this till (this computer only).",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.mode.on": {
+    "explanation": "Button label: other tills on the network may always reach this till.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.saved": {
+    "explanation": "Status note after the network-access choice is stored.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.lan.title": {
+    "explanation": "Heading of the Settings control that decides whether other tills on the network may reach this desktop till.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.language.apply": {
@@ -6088,6 +7315,14 @@
   },
   "settings.move.refused_rate_limited": {
     "explanation": "Move refused: rate limited.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.move.refused_region": {
+    "explanation": "Move refused (at pairing or at approval): the two shops are in different data regions. Terminal.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -6501,6 +7736,46 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.payments.tip_presets": {
+    "explanation": "Settings, Payments card: label of the text field holding the tip percentages offered at checkout.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.payments.tip_presets_help": {
+    "explanation": "Settings, Payments card: hint under the tip percentages field. The example 10,15,20 and 12.5 are literal, keep the digits and commas.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.payments.tip_presets_invalid": {
+    "explanation": "Settings, Payments card: error when the tip percentages field has no usable percentage. The example is literal.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.payments.tips_enabled": {
+    "explanation": "Settings, Payments card: label of the checkbox that turns the tip row at checkout on or off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.payments.tips_help": {
+    "explanation": "Settings, Payments card: short explanation above the tip checkbox. Says what the tip row does and which shops have it on by default.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.payments.title": {
@@ -7306,6 +8581,22 @@
       "0.34"
     ]
   },
+  "settings.shop_type.change_button": {
+    "explanation": "Button on the Settings Shop type card that starts changing the shop type.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_type.current": {
+    "explanation": "Tag on the tile of the shop type that is already set (not selectable).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.shop_type.help": {
     "explanation": "",
     "flags": "",
@@ -7315,12 +8606,19 @@
       "0.34"
     ]
   },
-  "settings.shop_type.service_layout_note": {
-    "explanation": "",
+  "settings.shop_type.not_set": {
+    "explanation": "Shown on the Shop type card while no shop type is chosen.",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
+      "main"
+    ]
+  },
+  "settings.shop_type.service_layout_note": {
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
+    "flags": "",
+    "labels": [],
+    "lines": [
       "0.34"
     ]
   },
@@ -7538,6 +8836,342 @@
       "0.34"
     ]
   },
+  "settings.template.footer_change": {
+    "explanation": "Text button next to the Set up for footer line on the Settings landing: opens the shop type change.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.footer_search_hint": {
+    "explanation": "Hint at the end of the Settings landing footer pointing to search and to More settings.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.footer_set_up_for": {
+    "explanation": "Footer line under the Settings landing grid naming the shop type this till is set up for; {type} is the shop type label (for example Retail shop).",
+    "flags": "placeholders:\"{type}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.in_more_settings": {
+    "explanation": "Small bordered chip on a settings search result whose card lives in More settings because of the shop type template.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.more_intro": {
+    "explanation": "Intro line at the top of the More settings view when a shop type template is in effect; {tag} is the Usually tucked away label text.",
+    "flags": "placeholders:\"{tag}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.offer.body": {
+    "explanation": "Body of the existing-shop offer card: what tidying does and that it is reversible.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.offer.error": {
+    "explanation": "Inline error under the offer card when hiding it failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.offer.never_again": {
+    "explanation": "Button on the offer card: never show the offer again.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.offer.not_now": {
+    "explanation": "Button on the offer card: hide the offer until the next release. Shown with a close icon.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.offer.see_changes": {
+    "explanation": "Primary button on the offer card: opens the preview of what would change. It applies nothing.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.offer.tidy_for_type": {
+    "explanation": "Button on the Shop type card of a shop that has not yet applied its template; {type} is the localized shop type label.",
+    "flags": "max-length:40, placeholders:\"{type}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.offer.title": {
+    "explanation": "Heading of the one-time card on the Settings landing offering an existing shop to tidy its menu for its shop type.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.offer.type_line": {
+    "explanation": "Line on the offer card naming the shop's current type; {type} is the localized shop type label.",
+    "flags": "placeholders:\"{type}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.pick.title": {
+    "explanation": "Heading of the shop type picker on the Shop type card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.apply_error": {
+    "explanation": "Error shown when confirming a shop type change failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.cancel": {
+    "explanation": "Button that leaves the shop type picker or review without changing anything.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.confirm": {
+    "explanation": "Button that confirms the shop type change; also names the action in the manager PIN prompt.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.error": {
+    "explanation": "Error shown when the shop type change review could not be built.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.group_hidden": {
+    "explanation": "Heading of the list of tiles and settings that will be tucked away after a shop type change: hidden from the Menu or moved to More settings.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.group_kept": {
+    "explanation": "Heading of the list of values the shop set itself, which a shop type change keeps.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.group_shown": {
+    "explanation": "Heading of the list of tiles and settings that will be shown after a shop type change.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.group_shown_settings": {
+    "explanation": "Heading of the list of settings cards that will leave More settings and show in their own section after a shop type change.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.group_values": {
+    "explanation": "Legend of the opt-in value checkboxes in the shop type change review.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.intro": {
+    "explanation": "Intro line of the shop type change review.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.kept_count": {
+    "explanation": "Summary of the collapsed rest of the kept list; {count} is the number of further entries.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.label_only": {
+    "explanation": "Shown when a shop type change alters nothing but the label.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.never_changed_line": {
+    "explanation": "Safety line at the end of the shop type change review.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.now_suggested": {
+    "explanation": "Under an opt-in value: its current value, then the suggested one; {now} is the current value, {suggested} the suggested one.",
+    "flags": "placeholders:\"{now}\":\"{suggested}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.retry": {
+    "explanation": "Button that reloads the shop type change review after an error.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.title": {
+    "explanation": "Heading of the shop type change review: the current and the new shop type names; {from} and {to} are the current and new shop type labels.",
+    "flags": "placeholders:\"{from}\":\"{to}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.title_apply": {
+    "explanation": "Heading of the shop type review for a shop that already has a type but was never tidied: {to} is the shop type label.",
+    "flags": "placeholders:\"{to}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.recommended": {
+    "explanation": "Small label above a settings card that the shop type template promotes for this kind of shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.satellite_lock": {
+    "explanation": "Shown instead of the Change button on an additional till: the shop type is set on the main till; {till} is the address of the main till.",
+    "flags": "placeholders:\"{till}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.something_missing": {
+    "explanation": "Hint at the bottom of a settings section page, shown only when the shop type template moved at least one of its cards to More settings.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.something_missing_link": {
+    "explanation": "Link beside the Something missing hint that opens the More settings view.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.tucked_away": {
+    "explanation": "Small label above a card in More settings that the shop type template moved out of its normal section; the card works exactly the same.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.undo.banner": {
+    "explanation": "Undo banner text after a shop type change; {type} is the new shop type label.",
+    "flags": "placeholders:\"{type}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.undo.dismiss": {
+    "explanation": "Button that hides the undo banner only; Undo stays available in the Shop type card for the 7 days.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.undo.done": {
+    "explanation": "Status line after a shop type change was undone; {type} is the restored shop type label.",
+    "flags": "placeholders:\"{type}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.undo.error": {
+    "explanation": "Error shown when undoing a shop type change failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.undo.left_alone": {
+    "explanation": "Status line after an undo: values the shop edited since the change were not reverted; {count} is the number of values left alone.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.undo.undo": {
+    "explanation": "Button that reverts the last shop type change.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.theme.apply": {
     "explanation": "",
     "flags": "",
@@ -7605,8 +9239,24 @@
       "main"
     ]
   },
+  "settings.till_registration.in_use_elsewhere": {
+    "explanation": "Settings notice on a not-registered till whose identity is in use on two machines (copied data folder): only one can connect; says what to do.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.till_registration.key_refused": {
-    "explanation": "Result when the cloud refuses this till's key proof; support reads the device ID and fingerprint shown below this text.",
+    "explanation": "Result when the cloud refuses this till's key proof, for a registered till locked out of its shop; support reads the device ID and fingerprint shown below this text; ends by offering Register as a new shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.till_registration.key_refused_unregistered": {
+    "explanation": "Settings notice on a till that is not registered when the cloud refused its key proof; support reads the device ID and fingerprint shown below. No new-shop option applies here.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -7669,14 +9319,6 @@
       "main"
     ]
   },
-  "settings.till_registration.new_shop_pending": {
-    "explanation": "Result when the identity wipe of Register as a new shop ran but the registration failed; the till is in the ordinary not-registered state.",
-    "flags": "",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "settings.till_registration.new_shop_title": {
     "explanation": "Title of the confirmation for Register as a new shop.",
     "flags": "",
@@ -7702,7 +9344,15 @@
     ]
   },
   "settings.till_registration.reconnect_failed": {
-    "explanation": "Result of Reconnect for a network or server failure.",
+    "explanation": "Result of Reconnect or Register as a new shop when the cloud could not be reached (network failure).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.till_registration.reconnect_not_locked_out": {
+    "explanation": "Result when Reconnect or Register as a new shop is refused because the till is not locked out of an ownerless shop (healthy, not registered, or the shop has an owner).",
     "flags": "",
     "labels": [],
     "lines": [
@@ -7711,6 +9361,22 @@
   },
   "settings.till_registration.reconnect_ok": {
     "explanation": "Result after a successful Reconnect this till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.till_registration.reconnect_other_shop": {
+    "explanation": "Result of Reconnect when the cloud's answer named a different shop than the till's own; nothing was saved. Support reads the device ID and fingerprint shown below.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.till_registration.reconnect_server_error": {
+    "explanation": "Result of Reconnect or Register as a new shop when the cloud answered with an error (server error or an unexpected refusal).",
     "flags": "",
     "labels": [],
     "lines": [
@@ -7742,11 +9408,10 @@
     ]
   },
   "settings.tills.help": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -7769,20 +9434,18 @@
     ]
   },
   "settings.tills.open": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "settings.tills.register_help": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -7822,6 +9485,46 @@
       "0.34"
     ]
   },
+  "settings.tills_tree.kiosk": {
+    "explanation": "Settings tree row and heading: self-order kiosk settings (start-over time and where customers pay).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.tills_tree.old": {
+    "explanation": "Settings tree sub-row and heading under Other tills: leftover tills the shop account still lists but that no longer work.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.tills_tree.old_count_sr": {
+    "explanation": "Hidden text read by a screen reader after the count tag on the Old entries tree row; the number is how many old entries there are.\n\nPlaceholders:\n- %d: number of old entries",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.tills_tree.shop": {
+    "explanation": "Settings tree row and heading: the shop this till belongs to, its plan, reconnecting to a shop and how tills sync on the network.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.tills_tree.this": {
+    "explanation": "Settings tree row and heading: the page about the till you are using (its name, register and technical details).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.title": {
     "explanation": "",
     "flags": "",
@@ -7847,6 +9550,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.tse.credential_missing": {
+    "explanation": "Settings → Receipt signing (TSE) notice on a main till whose signing credential is missing (restored backup); the manager re-enters business details and presses Retry. No compliance claims.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.tse.dismiss_blocked": {
@@ -8237,6 +9948,14 @@
       "main"
     ]
   },
+  "settings.update.error.newer_data": {
+    "explanation": "Shown when an in-app update is refused because the till runs a test (pre-release/nightly/hand-built) build and the release may be older than its database. Must never suggest deleting or resetting data.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.update.error.verify_failed": {
     "explanation": "Shown when the downloaded update failed verification (its checksum did not match, or the release's signed checksum list did not verify), so nothing was installed.",
     "flags": "max-length:120",
@@ -8347,6 +10066,14 @@
       "0.34"
     ]
   },
+  "settings.update.held_back": {
+    "explanation": "Result of 'Check for updates' when a release exists but is not offered because this till runs a test (pre-release) build whose data may be newer than the release. Must never suggest deleting or resetting data.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.update.incoming_title": {
     "explanation": "",
     "flags": "placeholders:\"%s\"",
@@ -8354,6 +10081,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.update.managed_by_app_store": {
+    "explanation": "Settings → Software update on the App Store (iOS) build: one status line saying Apple's App Store updates the app, so the till has no update check or install button. Keep the store's official name.",
+    "flags": "max-length:70",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.managed_by_store": {
+    "explanation": "Settings → Software update on the Google Play build: one status line saying Google Play updates the app, so the till has no update check or install button. Keep the store's official name.",
+    "flags": "max-length:70",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.update.notes_loading": {

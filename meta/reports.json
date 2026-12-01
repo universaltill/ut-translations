@@ -483,6 +483,46 @@
       "0.34"
     ]
   },
+  "journal.refund_status.partly": {
+    "explanation": "Status chip in the sales journal on a sale of which only part has been refunded; the amounts follow beside it.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "journal.refund_status.pending": {
+    "explanation": "Warning chip in the sales journal: a card refund for this sale was sent but its outcome is not confirmed yet.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "journal.refund_status.pending_explain": {
+    "explanation": "Sale detail sentence under the Refund pending chip: tells the cashier not to start a new refund, to tap Refund again on the refund screen to settle it, and, if it still shows after a till restart, to ask a manager to check Payments needing attention in Settings. Keep the menu names identical to the Settings labels.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "journal.refund_status.refunded": {
+    "explanation": "Status chip in the sales journal on a sale whose whole total has been refunded. Not the same word as the Refund label on the refund itself.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "journal.refunded_amount": {
+    "explanation": "Journal line beside a refund chip: how much of the sale total has been refunded so far.\n\nPlaceholders:\n- %s: amount refunded so far, with currency\n- %s: the sale's total, with currency",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "journal.replica_no_cross_till": {
     "explanation": "",
     "flags": "",
@@ -570,6 +610,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "journal.type.refund": {
+    "explanation": "Label on a journal entry (sale detail page) that is a refund: a return paid back to the customer.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "journal.type.sale": {
+    "explanation": "Label on a journal entry (sale detail page) that is an ordinary sale.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "reports.avg_sale": {
@@ -1324,6 +1380,14 @@
       "0.34"
     ]
   },
+  "reports.eod.stripe_fee": {
+    "explanation": "Reports, End of day tab, day-so-far screen: label of one row showing the card fees the payment provider charged for the day, taken from the cloud settlement data. A cost line next to an amount; the till never computes it.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.eod.tips": {
     "explanation": "",
     "flags": "",
@@ -2021,6 +2085,14 @@
       "0.34"
     ]
   },
+  "reports.tips.error.worker_retired": {
+    "explanation": "Refusal (409) when a payout names a payout-only worker that was removed or retired.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.tips.export_btn": {
     "explanation": "",
     "flags": "",
@@ -2120,6 +2192,208 @@
       "0.34"
     ]
   },
+  "reports.tips.payee_confirm": {
+    "explanation": "Question in the Create payee dialog; %s is the worker's name. Core wording, not the plugin's.\n\nPlaceholders:\n- %s: the worker name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_correct": {
+    "explanation": "Button that changes a payout-only worker's name. Names the action in its confirmation dialog.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_correct_confirm": {
+    "explanation": "Question in the Correct name dialog; %s is the new name.\n\nPlaceholders:\n- %s: the new worker name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_correct_name_label": {
+    "explanation": "Accessible label of the text field holding the corrected name of a payout-only worker.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_create": {
+    "explanation": "Button on a suggestion row whose person has no till login: creates a payout-only worker (cannot log in, no permissions) and fills the payout form with it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_create_ok": {
+    "explanation": "Confirm-dialog button that creates the payout-only worker named in the dialog.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_cross_origin": {
+    "explanation": "Refusal when the create-payee request is not same-origin.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_failed": {
+    "explanation": "Shown next to the Create payee button when the till could not create the payout-only worker (no more specific reason is known).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_former_name": {
+    "explanation": "Name stored in place of a removed payout-only worker's name; %s is a short code from its id.\n\nPlaceholders:\n- %s: a short code",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_manage_failed": {
+    "explanation": "Shown when correcting or removing a payout-only worker failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_manage_forbidden": {
+    "explanation": "Refusal when the signed-in user may not correct or remove a payout-only worker.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_manage_gone": {
+    "explanation": "Refusal when the payout-only worker id is unknown.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_manage_hint": {
+    "explanation": "Hint under the payout-only workers heading.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_manage_primary": {
+    "explanation": "Refusal on a till that follows a main till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_manage_retired": {
+    "explanation": "Refusal when the action does not apply to a retired payout-only worker.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_manage_title": {
+    "explanation": "Heading of the card on the tips tab that lists payout-only workers with the Correct name and Remove payee actions.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_name_held": {
+    "explanation": "Refusal when the name of a new payee equals a till user's display name.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_name_invalid": {
+    "explanation": "Refusal when the payee name is empty or longer than 80 characters.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_name_taken": {
+    "explanation": "Refusal when the corrected name is the key of another payee.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_remove": {
+    "explanation": "Button that removes a payout-only worker. Names the action in its confirmation dialog.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_remove_confirm": {
+    "explanation": "Question in the Remove payee dialog for a worker with no payouts; %s is the worker's name.\n\nPlaceholders:\n- %s: the worker name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_remove_confirm_paid": {
+    "explanation": "Question in the Remove payee dialog for a worker that payouts name; %s is the worker's name. Retention warning per ADR-0063 amendment 1: legal wording, no country figure except the Great Britain s.27J three years; the owner confirms the final sentence on ut-docs#7306.\n\nPlaceholders:\n- %s: the worker name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_replica_use_primary": {
+    "explanation": "Shown next to the Create payee button on a till that follows a main till: payout-only workers are created on the main till and sync to this one.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_retired_note": {
+    "explanation": "Note beside a payout-only worker row that this till keeps because payouts name it and the main till does not have the record (removed there, or never created there).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_reused": {
+    "explanation": "Shown after Create payee when a payee with this name already existed and was reused; %s is the name.\n\nPlaceholders:\n- %s: the worker name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.tips.place_of_business": {
     "explanation": "",
     "flags": "",
@@ -2145,6 +2419,46 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "reports.tips.suggest_btn": {
+    "explanation": "Button label on the Reports > Tips payout form: asks installed plugins (such as the staff logbook) to suggest per-person tip amounts for the selected period. Short label, one line.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.suggest_none": {
+    "explanation": "Message in the suggestions panel when no installed plugin proposes any tip amounts for the selected period.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.suggest_title": {
+    "explanation": "Heading of the suggestions panel shown after the suggest button is pressed: the amounts come from a plugin and the manager confirms each one.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.suggest_unmapped": {
+    "explanation": "Note on a suggestion row whose person has no till login, so the manager can create a payout-only worker for it (see payee_create).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.suggest_use": {
+    "explanation": "Button on each suggestion row that copies the suggested amount into the payout form for that person. One short word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "reports.tips.tip_received": {

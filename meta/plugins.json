@@ -377,6 +377,134 @@
       "0.34"
     ]
   },
+  "plugin.secret.accepted": {
+    "explanation": "Shown right after the cloud accepted the one-time code.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.applied": {
+    "explanation": "Status when the key arrived from my.universaltill.com and was saved on this till. The key itself is never shown.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.bad_code": {
+    "explanation": "One message for every refused one-time code (wrong, expired, already used, other shop). It must not say which.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.cancel": {
+    "explanation": "Button that closes the camera view without scanning.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.code_label": {
+    "explanation": "Label of the field where the 26-character one-time code from my.universaltill.com is typed.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.get_from_my": {
+    "explanation": "Heading of the row on a plugin's settings page that fetches the plugin's key from my.universaltill.com with a one-time code instead of typing it. 'my.' is the owner's web page for their shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.key_set": {
+    "explanation": "Shown in place of a key's value on the settings page once a key is stored. Never the key itself.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.no_camera": {
+    "explanation": "Shown when the camera cannot be used (no camera, permission denied, busy); the typed code field opens instead.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.offline": {
+    "explanation": "Shown when the one-time code could not be sent because the till has no internet. The code is not kept.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.rate_limited": {
+    "explanation": "Shown when the cloud refuses more one-time code attempts for now.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.satellite": {
+    "explanation": "Replaces the code buttons on a satellite till: only the main till receives the key.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.scan": {
+    "explanation": "Button: open the camera to scan the one-time code shown on my.universaltill.com.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.scan_hint": {
+    "explanation": "Instruction over the camera view while scanning the one-time code.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.send_code": {
+    "explanation": "Button that sends the typed one-time code to the cloud.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.type": {
+    "explanation": "Button: type the one-time code shown on my.universaltill.com by hand.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.secret.waiting": {
+    "explanation": "Status while the till waits for the key to arrive from the cloud after the code was accepted.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugin.view.action_failed": {
     "explanation": "",
     "flags": "",
@@ -500,6 +628,38 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.data.delete_now.confirm": {
+    "explanation": "Confirmation shown before an admin deletes a removed plugin's saved data immediately; irreversible.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.data.delete_now.none": {
+    "explanation": "Message when no removed data is kept for the plugin, so there is nothing to delete.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.data.delete_now.removed_kept_days": {
+    "explanation": "Explains that a removed plugin's data is kept for a recovery period for reinstall, then deleted automatically.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.data.delete_now.retained": {
+    "explanation": "Refusal shown when the plugin's data is under a legal retention period and cannot be deleted yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.error.grant_failed": {
@@ -1305,6 +1465,14 @@
       "0.34"
     ]
   },
+  "plugins.manage.broken_code_refused": {
+    "explanation": "Note on a broken plugin card (and its Broken chip tooltip) on the App Store build, which never downloads or runs plugin code: the plugin will not be reinstalled and can be removed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.manage.built_in_hint": {
     "explanation": "Note under the Built in heading on the Plugins page: these plugins ship inside the app, update only with an app update and are switched on or off.",
     "flags": "",
@@ -1761,6 +1929,22 @@
       "0.34"
     ]
   },
+  "plugins.permissions.desc.payout_suggest": {
+    "explanation": "Consent line on the plugin install and permissions screen for the payout:suggest permission: the plugin may suggest per-person tip amounts that pre-fill the tip payout form; the manager confirms or edits each one and the plugin never writes the payout record. Shown as a short sentence next to the permission name.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.records_sync": {
+    "explanation": "Consent line on the plugin install and permissions screen for the records:sync permission: the plugin may copy its own records from a till to the main till of this shop, and publish small values (such as a staff list) that the shop's other tills read. Shown as a short sentence next to the permission name.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.permissions.desc.schedule": {
     "explanation": "",
     "flags": "",
@@ -1858,6 +2042,46 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.restored_secrets.body": {
+    "explanation": "Banner text introducing the list of plugin keys (plugin id and key name, no values) that must be entered again because secrets are never part of a backup.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.restored_secrets.dismiss": {
+    "explanation": "Button that hides the restored-secrets banner until the next restore.",
+    "flags": "max-length:25",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.restored_secrets.my_hint": {
+    "explanation": "Banner line offering re-delivery of a key the shop chose to keep a copy of in its my.universaltill.com account.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.restored_secrets.my_link": {
+    "explanation": "Link text in the restored-secrets banner that opens my.universaltill.com.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.restored_secrets.title": {
+    "explanation": "Heading of the banner on the Plugins page after a backup restore or LAN join: secret plugin keys were not restored.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.retry": {
@@ -2660,6 +2884,22 @@
       "0.34"
     ]
   },
+  "plugins.trust.local": {
+    "explanation": "Tag on an installed plugin's card on the Plugins page: a manager vouched for this plugin on this till (not verified by the marketplace).",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.trust.local_hint": {
+    "explanation": "Tooltip on the Trusted on this till tag of an installed plugin's card: a manager trusted it here and the marketplace has not verified the developer.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.trust.official": {
     "explanation": "",
     "flags": "",
@@ -2676,6 +2916,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.trust.revoked": {
+    "explanation": "Tag on an installed plugin's card on the Plugins page: a manager marked this plugin as not trusted on this till.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.trust.revoked_hint": {
+    "explanation": "Tooltip on the Not trusted tag of an installed plugin's card: explains the plugin was marked as not trusted on this till.",
+    "flags": "max-length:48",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.trust.unverified": {

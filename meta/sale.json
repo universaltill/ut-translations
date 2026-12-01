@@ -578,6 +578,78 @@
       "main"
     ]
   },
+  "card_reader.external.auth_code": {
+    "explanation": "Label of the optional approval-code field the cashier copies from their own terminal.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.external.declined": {
+    "explanation": "Button: the shop's own terminal declined the card; nothing is recorded.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.external.declined_notice": {
+    "explanation": "Status message after the cashier taps Declined on the own-terminal panel.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.external.err_auth_code": {
+    "explanation": "Error when the typed auth code has more than 12 characters or anything other than letters and numbers.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.external.err_last4": {
+    "explanation": "Error when the last 4 card digits field is not exactly four digits.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.external.invalid": {
+    "explanation": "Generic error when the typed auth code or last 4 digits are not accepted.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.external.last4": {
+    "explanation": "Label of the optional field for the last four digits of the card, copied from the cashier's own terminal.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.external.paid": {
+    "explanation": "Button: the cashier confirms the shop's own terminal approved the card payment.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.external.prompt": {
+    "explanation": "Instruction in the Which reader? panel when the shop's own terminal is chosen; the amount is shown in place of %s.\n\nPlaceholders:\n- %s: amount to key in, with currency",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "card_reader.invalid": {
     "explanation": "Shown when the chosen card reader is no longer set up on this till; no payment was taken.",
     "flags": "",
@@ -730,6 +802,14 @@
       "main"
     ]
   },
+  "card_reader.settings.add_external": {
+    "explanation": "Button under Settings, Payments, Card readers that adds the shop's own card terminal (not connected to the till).",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "card_reader.settings.count": {
     "explanation": "Line on the card readers page showing how many readers are set up out of the most this till allows. Both placeholders are whole numbers.\n\nPlaceholders:\n- %d: readers set up\n- %d: most readers allowed",
     "flags": "placeholders:\"%d\"",
@@ -764,6 +844,14 @@
   },
   "card_reader.settings.err_ref": {
     "explanation": "Error when the reader ID has characters that are not allowed, the provider does not support it, or it is already added.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.external_help": {
+    "explanation": "Help text above the add-your-own-terminal form in Card readers settings.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -1622,7 +1710,7 @@
     ]
   },
   "pos.error.discount_not_permitted": {
-    "explanation": "Error returned to an integration that sends a sale discount above the basket's own discount to the tender endpoint from a session that may not discount; the sale is not recorded.",
+    "explanation": "Error returned to an integration that sends a sale discount above the basket's own discount to the tender, sale-discount or line endpoint, from a session that may not discount; nothing is applied.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -1763,6 +1851,14 @@
       "0.34"
     ]
   },
+  "pos.gift_voucher.in_store_only": {
+    "explanation": "One-line note under the card number field of the gift voucher popup: a voucher sold here can be spent in this shop only, never in a web shop or online. Keep it short and plain.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.gift_voucher.number": {
     "explanation": "",
     "flags": "",
@@ -1889,7 +1985,7 @@
     ]
   },
   "pos.tender.in_flight": {
-    "explanation": "Error (JSON and sale-screen notice) when a second Pay is sent while this till's payment is still running; nothing was charged by the second attempt.",
+    "explanation": "Error (JSON, sale-screen notice or open-orders page notice) when a second Pay, or a Clear, Hold or open-order, reaches the till while it is still taking or saving a payment; nothing was changed by the refused request.",
     "flags": "max-length:120",
     "labels": [],
     "lines": [
@@ -1985,6 +2081,14 @@
       "0.34"
     ]
   },
+  "pos.toast.payment_cancelled": {
+    "explanation": "Toast on the cashier till when the cashier cancelled a card tap and the payment service confirmed nothing was charged: the sale stays open.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.toast.payment_declined": {
     "explanation": "",
     "flags": "",
@@ -1992,6 +2096,38 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "pos.toast.payment_declined_auth_failed": {
+    "explanation": "Shown at the top of the cashier till's payment panel when a card payment plugin refused because the card payment service rejected this till's connection. Nothing was charged; tells the cashier what to do next.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_declined_no_reader": {
+    "explanation": "Shown at the top of the cashier till's payment panel when a card payment plugin refused because this till has no card reader set up. Nothing was charged; tells the cashier what to do next.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_declined_reader_busy": {
+    "explanation": "Shown at the top of the cashier till's payment panel when a card payment plugin refused because the card reader is busy with another payment. Nothing was charged; tells the cashier what to do next.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_declined_reader_offline": {
+    "explanation": "Shown at the top of the cashier till's payment panel when a card payment plugin refused because the card reader is not connected. Nothing was charged; tells the cashier what to do next.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "pos.toast.payment_insufficient": {
@@ -2003,8 +2139,24 @@
       "0.34"
     ]
   },
+  "pos.toast.payment_journal_unavailable": {
+    "explanation": "Toast on the cashier till when the till could not record a card payment before asking the card reader, so the payment was refused: nothing was charged and the basket is kept.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.toast.payment_outcome_unknown": {
     "explanation": "Error toast on the till when a card payment may have been charged but the reader could not confirm it: tells the cashier to tap Pay again to settle it and not to take another payment.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.plugin_line_needs_choice": {
+    "explanation": "Sale screen error toast: a plugin panel over the sell screen tried to add an item that has sizes or options to choose from, so nothing was added. Tells the cashier to pick the item on the sell screen.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -2225,6 +2377,14 @@
       "0.34"
     ]
   },
+  "refund.error.already_sent": {
+    "explanation": "Error on the refund screen when the cashier sends the same refund again and the card provider already sent it back (it is still being recorded, or a manager has already handled it). Tells the cashier not to refund again and where to check.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.error.fiscal_cannot_sign": {
     "explanation": "",
     "flags": "",
@@ -2261,6 +2421,38 @@
       "0.34"
     ]
   },
+  "refund.error.in_progress": {
+    "explanation": "Error on the refund screen when the cashier submits the same refund again while the first submit is still being sent to the payment provider. Nothing was done by the second tap; tells the cashier not to refund again and to check the receipt's returns once the first finishes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.error.journal_unavailable": {
+    "explanation": "Error on the refund screen when the till could not write its safety record before asking the card provider, so the refund was not sent. Tells the cashier nothing was refunded and to try again or use another method.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.error.leg_exhausted": {
+    "explanation": "Error on the refund screen when the payment the cashier picked has already been refunded so far that less is left than this return needs. Nothing is refunded or recorded.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.error.leg_unknown": {
+    "explanation": "Error on the refund screen when the submitted payment choice does not belong to this sale and method (e.g. a stale or edited form). Nothing is refunded.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.error.method_exhausted": {
     "explanation": "Error shown on the refund screen when the sale's payments by the chosen method (e.g. card) have already been refunded so far that less is left than this return needs. Nothing is refunded or recorded; the cashier refunds the rest another way.",
     "flags": "",
@@ -2294,6 +2486,14 @@
       "0.34"
     ]
   },
+  "refund.error.refunded_not_recorded": {
+    "explanation": "Error on the refund screen when the card provider sent the money back to the customer but the till could not record the return. Tells the cashier not to refund again and that a manager must check Payments needing attention.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.error.server": {
     "explanation": "",
     "flags": "",
@@ -2321,12 +2521,35 @@
       "0.34"
     ]
   },
-  "refund.manager_pin": {
-    "explanation": "",
+  "refund.leg.all": {
+    "explanation": "Refund screen, payment choice: option that spreads the refund over all of this method's payments, first payment first.",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
+      "main"
+    ]
+  },
+  "refund.leg.left": {
+    "explanation": "Refund screen, payment choice: how much of one payment can still be refunded.\n\nPlaceholders:\n- %s: amount that can still be refunded to this payment",
+    "flags": "max-length:36, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.leg.legend": {
+    "explanation": "Refund screen: heading over the list of the sale's payments by the chosen method (shown only when there are two or more, e.g. a bill split over two cards); the cashier picks which one the refund goes back to. Also the prompt shown when Refund is tapped with no pick.",
+    "flags": "max-length:48",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.manager_pin": {
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
+    "flags": "",
+    "labels": [],
+    "lines": [
       "0.34"
     ]
   },
@@ -2454,6 +2677,86 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "scan.pair.button": {
+    "explanation": "Button above the code field on both join screens (setup wizard, Tills page): opens the camera to scan the main till's pairing QR code.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "scan.pair.close": {
+    "explanation": "Cancel button of the pairing-scan camera overlay: closes it and releases the camera.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "scan.pair.no_camera": {
+    "explanation": "Camera overlay message when no camera can be used (none present, not a secure page, or the decoder failed to load). Leads with the action: type the code and the main till address.",
+    "flags": "max-length:160",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "scan.pair.not_ut_code": {
+    "explanation": "Camera overlay hint when the scanned QR is not a Universal Till pairing code; scanning continues.",
+    "flags": "max-length:160",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "scan.pair.permission_denied": {
+    "explanation": "Camera overlay message when the person (or the device) denied camera access; offers the typed code as the way out.",
+    "flags": "max-length:160",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "scan.pair.scanned_from": {
+    "explanation": "Chip shown after a successful scan. %s is the main till's address (host:port), which is shown left-to-right inside the sentence.\n\nPlaceholders:\n- %s: address of the main till (host and port)",
+    "flags": "max-length:60, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "scan.pair.scanned_next": {
+    "explanation": "Status line after a valid scan: the code field is filled but nothing is sent; the person adds a till name and presses Join.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "scan.pair.scanning": {
+    "explanation": "Camera overlay text while the camera starts and scans: where to point it.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "scan.pair.title": {
+    "explanation": "Heading of the pairing-scan camera overlay.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "scan.pair.type_instead": {
+    "explanation": "Button of the pairing-scan overlay that closes it and puts the cursor in the code field.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "suggest.add": {
@@ -2786,6 +3089,78 @@
       "main"
     ]
   },
+  "tap.reader.phone_pairing.hint": {
+    "explanation": "Help line under the phone card readers switch: says it is a test feature that only works for enabled shops and needs the network.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reader.phone_pairing.now_off": {
+    "explanation": "Confirmation, announced to screen readers, after phone card readers were turned off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reader.phone_pairing.now_on": {
+    "explanation": "Confirmation, announced to screen readers, after phone card readers were turned on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reader.phone_pairing.off": {
+    "explanation": "State word of the phone card readers switch when it is off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reader.phone_pairing.on": {
+    "explanation": "State word of the phone card readers switch when it is on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reader.phone_pairing.switch": {
+    "explanation": "Label before the on/off state of the phone card readers switch on the Tills page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reader.phone_pairing.title": {
+    "explanation": "Heading of the manager's card on the Tills page where phone card readers are turned on or off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reader.phone_pairing.turn_off": {
+    "explanation": "Button that turns phone card readers off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reader.phone_pairing.turn_on": {
+    "explanation": "Button that turns phone card readers on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tap.reader.pick": {
     "explanation": "Heading of the panel where the cashier picks which card reader takes this payment, shown on the sale screen when the till has several readers.",
     "flags": "",
@@ -2898,6 +3273,22 @@
       "main"
     ]
   },
+  "tap.reader.till_id.help": {
+    "explanation": "Help line under the main till's id: when to use it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reader.till_id.label": {
+    "explanation": "Label before the main till's id on the Tills page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tap.reason.reader_busy": {
     "explanation": "One line under a card reader that cannot be chosen right now because another payment is running on it.",
     "flags": "",
@@ -2917,6 +3308,14 @@
   "tap.reason.reader_unreachable": {
     "explanation": "One line under a card reader that cannot be chosen because the till cannot reach it (switched off, offline, out of range).",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.refund.main_only": {
+    "explanation": "Refusal when a card tap is refunded from an additional till; nothing is sent.",
+    "flags": "max-length:120",
     "labels": [],
     "lines": [
       "main"
@@ -3130,9 +3529,41 @@
       "main"
     ]
   },
+  "tap.result.declined": {
+    "explanation": "Title of the cashier screen after the card was declined.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.result.declined_hint": {
+    "explanation": "Hint on the declined card screen.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tap.result.other_method": {
     "explanation": "Button to choose another payment method after a tap payment was not charged or could not start.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.result.pin_fallback": {
+    "explanation": "Title when the card needs a PIN the phone cannot take.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.result.pin_fallback_hint": {
+    "explanation": "Hint on the PIN fallback screen.",
+    "flags": "max-length:60",
     "labels": [],
     "lines": [
       "main"
@@ -3146,9 +3577,625 @@
       "main"
     ]
   },
+  "tap.reverse.main_only": {
+    "explanation": "Failed automatic reversal of a captured card tap on an additional till; points to the main till.",
+    "flags": "max-length:150",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.apple_line": {
+    "explanation": "Line under the Apple terms and location step before Set up is pressed.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.btn.education": {
+    "explanation": "Button that opens Apple's guide to taking a tap.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.btn.grant": {
+    "explanation": "Button that lets the Stripe payment method start card taps; also the confirm verb.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.btn.setup": {
+    "explanation": "Button that starts the Tap to Pay set up (Apple's terms and location).",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.connect.check": {
+    "explanation": "Secondary button: re-reads the Stripe account state after the owner finished in the browser.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.connect.continue": {
+    "explanation": "Same button once Stripe has the account but needs more: opens the online account to finish.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.connect.due": {
+    "explanation": "Account step line: Stripe asked for more information before card payments can start.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.connect.hint": {
+    "explanation": "Line under the button: it opens the browser; come back afterwards and press Check status.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.connect.open": {
+    "explanation": "Button on Settings > Tap to Pay, account step: opens the shop's online account (my.universaltill.com) in the browser to start Stripe set up.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.details": {
+    "explanation": "Label of the collapsed section holding the raw error code, under a failed Set up or the Stripe account line.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.fee": {
+    "explanation": "Fee sentence on the Tap to Pay settings page.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.fee_store": {
+    "explanation": "Fee sentence on the Tap to Pay settings page in an app store build (no mention of our own pricing).",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.grant_confirm": {
+    "explanation": "Confirmation question before a manager allows card taps.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.hint.allow_first": {
+    "explanation": "Reason shown right under the disabled Set up button while card taps are not allowed yet.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.hint.plugin_missing": {
+    "explanation": "Reason shown under the disabled Allow card taps button when the Stripe payment method is not installed or on; Plugins is the menu label (nav.plugins) and must match it.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.lead.allow": {
+    "explanation": "Status line under Needs setup while card taps are not allowed yet; the Allow card taps button sits right below it.",
+    "flags": "max-length:70",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.lead.apple": {
+    "explanation": "Status line under Needs setup once card taps are allowed and Apple's set up is next; Set up is a UI label (tap.settings.btn.setup) and must match it.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.lead_ready": {
+    "explanation": "Sentence under the Ready state of the Tap to Pay settings page.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.mode.test": {
+    "explanation": "Tag shown when the Stripe account answers in test mode.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.note.additional": {
+    "explanation": "Note on the panel of an additional till: it takes taps on its own iPhone, needs the internet, refunds on the main.",
+    "flags": "max-length:230",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.permission.granted": {
+    "explanation": "Tag: card taps are allowed for the payment method.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.permission.missing": {
+    "explanation": "Tag: card taps are not allowed yet for the payment method.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.permission_line": {
+    "explanation": "Explains what Allow card taps grants to the payment method.",
+    "flags": "max-length:140",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.apple_failed": {
+    "explanation": "Failed Set up reason when Apple or Stripe gave an error code; the code below is the Details for support section.",
+    "flags": "max-length:130",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.busy": {
+    "explanation": "Failed Set up reason: the iPhone is already collecting a payment or running another set up.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.cancelled": {
+    "explanation": "Failed Set up reason: the person cancelled Apple's sheet; Set up is a UI label (tap.settings.btn.setup) and must match it.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.entitlement_missing": {
+    "explanation": "Failed Set up reason: the installed app lacks Apple's Tap to Pay entitlement; App Store is Apple's store name.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.generic": {
+    "explanation": "Reason: an unspecified set up problem.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.insecure_endpoint": {
+    "explanation": "Failed Set up reason or Stripe account line: the till's cloud address is not secure; the code below is the Details for support section.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.ios_too_old": {
+    "explanation": "Reason: the iPhone software is too old.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.ipad": {
+    "explanation": "Reason: the device is an iPad.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.location": {
+    "explanation": "Reason: location access is needed.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.not_connected": {
+    "explanation": "Failed Set up reason or Stripe account line: no Stripe account is connected to the shop.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.not_enabled": {
+    "explanation": "Failed Set up reason or Stripe account line: card payments are not enabled for this shop.",
+    "flags": "max-length:110",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.not_enrolled": {
+    "explanation": "Failed Set up reason or Stripe account line: this till has no complete enrolment with the shop's online account.",
+    "flags": "max-length:130",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.not_foreground": {
+    "explanation": "Reason: the app must be in the foreground.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.not_main": {
+    "explanation": "Reason: this till (a satellite) cannot take Tap to Pay; only the main and additional tills can.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.not_onboarded": {
+    "explanation": "Reason on a failed Set up or the Stripe account line: the Stripe account is not ready.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.offline": {
+    "explanation": "Reason: no internet for the set up.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.permission": {
+    "explanation": "Reason: the permission grant is missing.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.service_unavailable": {
+    "explanation": "Failed Set up reason or Stripe account line: the payment service answered with an error or not at all; never worded as not set up.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.terms": {
+    "explanation": "Reason: Apple's terms are not accepted yet.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.timeout": {
+    "explanation": "Reason: the set up timed out.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.reason.unsupported_device": {
+    "explanation": "Reason: the iPhone model is too old.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.setup_already": {
+    "explanation": "Message when Set up is pressed while a set up is already running.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.setup_done": {
+    "explanation": "Announcement after the Tap to Pay set up finished.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.setup_failed": {
+    "explanation": "Warning when the Tap to Pay set up ended without success.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.setup_running": {
+    "explanation": "Status while the Tap to Pay set up is running on the iPhone.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.source.address_incomplete": {
+    "explanation": "Line: the shop address is incomplete.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.source.connect": {
+    "explanation": "Line: the connected Stripe account is used.",
+    "flags": "max-length:70",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.source.country_unsupported": {
+    "explanation": "Line: the shop's country is not supported.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.source.needs_attention": {
+    "explanation": "Line: the Stripe key needs attention.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.source.not_configured": {
+    "explanation": "Line: the Stripe key is still to be added on the web.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.source.not_configured_store": {
+    "explanation": "Line: ask the owner to connect Stripe (app store build, no link).",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.source.own": {
+    "explanation": "Line: the shop's own Stripe account is used.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.source.setup_again": {
+    "explanation": "Line: the cloud refused this till's credential until it is set up again; never worded as unreachable.",
+    "flags": "max-length:110",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.source.unreachable": {
+    "explanation": "Line: the cloud could not be reached; never worded as not set up.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.state.needs_setup": {
+    "explanation": "State word and tag: a step is still to do.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.state.preparing": {
+    "explanation": "State word and tag: the set up is running.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.state.ready": {
+    "explanation": "State word and tag: Tap to Pay is ready to take taps.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.state.unavailable": {
+    "explanation": "State word and tag: Tap to Pay cannot be used on this device now.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.step.account": {
+    "explanation": "Name of the checklist step about the Stripe account.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.step.allow": {
+    "explanation": "Name of the checklist step where a manager allows card taps.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.step.apple": {
+    "explanation": "Name of the checklist step about Apple's terms and location access.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.step.device": {
+    "explanation": "Name of the checklist step about the device.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.step.device_ok": {
+    "explanation": "Line under the device step when it is fine.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.step.done": {
+    "explanation": "Tag: a checklist step is finished.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.step.next": {
+    "explanation": "Tag on the checklist row whose button is shown in the status block above.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.step.todo": {
+    "explanation": "Tag: a checklist step is still to do.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.step.unknown": {
+    "explanation": "Tag: the state of a checklist step could not be read.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.title": {
+    "explanation": "Title of the manager page where this iPhone is prepared for card taps (Apple's product name) and the name of the link to it in Settings.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.unavailable": {
+    "explanation": "Body of the Tap to Pay settings page on a device with no Tap to Pay support.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tap.start_failed": {
     "explanation": "Message when a tap payment could not be started: nothing was charged. Must never say declined.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.start_failed.not_ready": {
+    "explanation": "Title when the tap could not start because Tap to Pay is not set up on this till.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.start_failed.not_ready_hint": {
+    "explanation": "Hint telling the cashier a manager can finish the set up.",
+    "flags": "max-length:70",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.start_failed.setup_again": {
+    "explanation": "Title when the cloud refused this till's credential as role-unrecorded: set the till up again.",
+    "flags": "max-length:110",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.start_failed.setup_again_hint": {
+    "explanation": "Hint under the set-up-again title.",
+    "flags": "max-length:80",
     "labels": [],
     "lines": [
       "main"
@@ -3179,6 +4226,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tender.card_external": {
+    "explanation": "Payment method name on the X and Z reports, receipts and refunds for a card paid on the shop's own terminal that is not connected to the till.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tender.card_reader": {
@@ -3504,6 +4559,14 @@
       "0.34"
     ]
   },
+  "tender.status.tip_exceeds": {
+    "explanation": "Split tab: error when the tip typed for a payment is more than the amount handed over less change.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tender.status.voucher_balance": {
     "explanation": "",
     "flags": "placeholders:\"%s\"",
@@ -3547,6 +4610,62 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tender.tip.amount_label": {
+    "explanation": "Label of a money field where the cashier types the tip amount, in the payment panel and on the Split tab.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.tip.custom": {
+    "explanation": "Payment panel, tip row: button that opens a field to type a tip amount instead of a percentage.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.tip.label": {
+    "explanation": "Payment panel: heading of the tip row above the payment method buttons.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.tip.none": {
+    "explanation": "Payment panel, tip row: button for no tip. It is the pre-selected choice. Short, it sits on a touch button.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.tip.pill": {
+    "explanation": "Split tab: note on a pending payment line showing the part of it that is a tip.\n\nPlaceholders:\n- %s: tip amount, formatted as money",
+    "flags": "max-length:30, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.tip.too_large": {
+    "explanation": "Payment panel, tip row: shown when the typed tip is more than the whole bill. Nothing is charged until it is corrected.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.tip.total_with_tip": {
+    "explanation": "Payment panel, tip row: the bill plus the chosen tip, shown before the cashier taps a payment method.\n\nPlaceholders:\n- %s: bill total plus tip, formatted as money",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tender.title": {

@@ -242,6 +242,14 @@
       "0.34"
     ]
   },
+  "auth.setup.pin_rule": {
+    "explanation": "One-line rule under the admin PIN heading of the first-run wizard (step 6), read before typing: the PIN is 4 to 8 digits, numbers only. Written with words ('4 to 8') because screen readers speak it; the error text uses the en dash form.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "auth.setup.submit": {
     "explanation": "",
     "flags": "",
@@ -294,6 +302,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "elevation.error_approval_changed": {
+    "explanation": "Error line in the manager-PIN prompt shown when the request changed since the prompt was shown, was already approved once, or the approval timed out or was lost after a till restart; the prompt is shown again for the values now requested.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "elevation.error_approval_changed_api": {
+    "explanation": "Error message in the JSON response of an integration request (void a sale, open the drawer without a sale) when the approval token it sent was already used, expired, lost after a till restart, or was issued for different values; the response carries a fresh approval token to retry with. Not shown on the till screen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "elevation.error_insufficient_role": {
@@ -679,6 +703,14 @@
       "main"
     ]
   },
+  "elevation.summary.cloud_sync_now": {
+    "explanation": "Manager PIN prompt summary: what approving does — the till asks the cloud for changes right away.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "elevation.summary.data_archive_purge": {
     "explanation": "",
     "flags": "",
@@ -988,6 +1020,14 @@
       "0.34"
     ]
   },
+  "elevation.summary.payments_tips": {
+    "explanation": "Manager PIN prompt summary: what approving does, it changes the tip settings used at checkout.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "elevation.summary.permission_grant": {
     "explanation": "",
     "flags": "placeholders:\"%s\"",
@@ -1017,6 +1057,14 @@
   },
   "elevation.summary.reduce_line_qty": {
     "explanation": "Sentence in the manager-PIN prompt shown when a cashier lowers a priced basket line's quantity (the minus button, the quantity box, or zero): it names the item, the old and new quantity and the void/comp/waste reason the approver is allowing.\n\nPlaceholders:\n- %s: item name\n- %s: current quantity\n- %s: new quantity\n- %s: reason (void, comp or waste)",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "elevation.summary.refund": {
+    "explanation": "Sentence in the manager-PIN prompt shown when a cashier without the Refunds permission presses Refund: it names the refund total, the original receipt number and the payment method the money goes back to, so the approver sees exactly what they allow. The payment method is its on-screen name (e.g. Cash, Card), not a code.\n\nPlaceholders:\n- %s: refund total\n- %s: receipt number\n- %s: payment method display name",
     "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [

@@ -337,6 +337,58 @@ class Export(BundleCase, unittest.TestCase):
                             "--require-publishable"])
         self.assertEqual(code, 3)
 
+    def ledger(self, tag, approved, version="2.20261116.77033", locale=None, channel="stable"):
+        os.makedirs(os.path.join(self.repo, "live-bundles"), exist_ok=True)
+        doc = {"schema": 1, "plugin_id": f"com.universaltill.language-{tag}", "locale": locale or tag,
+               "channels": {channel: {"version": version, "approved_count": approved, "key_count": approved}}}
+        with open(os.path.join(self.repo, "live-bundles", f"{tag}.json"), "w") as f:
+            json.dump(doc, f)
+
+    def test_floor_is_the_live_count_and_the_report_says_so(self):
+        # ut-docs#7499: 1 approved string against a live bundle of 1 passes,
+        # although English has many more keys (the old rule refused it).
+        self.reviewed("pos.total", "Summe")
+        self.ledger("de", 1)
+        _, rep = self.build()
+        self.assertTrue(rep["publishable"], rep["problems"])
+        self.assertEqual(rep["floor"], {"basis": "live", "count": 1, "version": "2.20261116.77033"})
+        with open(os.path.join(self.out, "review.md"), encoding="utf-8") as f:
+            self.assertIn("approved in the live 2.20261116.77033", f.read())
+
+    def test_floor_refuses_below_live_and_names_both_counts(self):
+        self.reviewed("pos.total", "Summe")
+        # English has 7 keys here; a live count of 4 (below it) is the basis.
+        self.ledger("de", 4)
+        _, rep = self.build()
+        self.assertFalse(rep["publishable"])
+        self.assertIn("1 approved strings is below min_coverage 0.95 × 4 (live", rep["problems"][0])
+        self.assertIn("4 approved, English: 7 keys", rep["problems"][0])
+        self.assertIn("2.20261116.77033", rep["problems"][0])
+
+    def test_floor_falls_back_to_english_and_logs_why(self):
+        self.reviewed("pos.total", "Summe")
+        cases = {"no ledger file": None, "unreadable": "{nope", "bad entry: locale": "wrong-locale",
+                 "no stable entry": "other-channel"}
+        for why, mode in cases.items():
+            led = os.path.join(self.repo, "live-bundles", "de.json")
+            if os.path.exists(led):
+                os.remove(led)
+            if mode == "{nope":
+                os.makedirs(os.path.dirname(led), exist_ok=True)
+                with open(led, "w") as f:
+                    f.write(mode)
+            elif mode == "wrong-locale":
+                self.ledger("de", 1, locale="pt")
+            elif mode == "other-channel":
+                self.ledger("de", 1, channel="beta")
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                _, rep = self.build()
+            self.assertFalse(rep["publishable"], why)
+            self.assertIn("strings is below min_coverage", rep["problems"][0], why)
+            self.assertEqual(rep["floor"]["basis"], "english", why)
+            self.assertIn(f"min_coverage: no live count for de (stable): {why}", err.getvalue())
+
     def test_empty_bundle_is_not_publishable(self):
         _, rep = self.build("tr")
         self.assertEqual(rep["bundle_json"]["approved_count"], 0)

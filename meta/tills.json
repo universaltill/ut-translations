@@ -443,6 +443,14 @@
       "0.34"
     ]
   },
+  "recovery.app_older_than_data": {
+    "explanation": "Recovery screen explanation when the till's database was written by a newer app version than the one now running (for example after installing an older or test build). Tells the owner to install the latest version. Must never suggest deleting or resetting data.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "recovery.db_open_failed": {
     "explanation": "",
     "flags": "",
@@ -636,6 +644,14 @@
       "0.34"
     ]
   },
+  "status.cloud_auth.in_use_elsewhere_hint": {
+    "explanation": "Tooltip of the status-bar chip for a manager when the till's identity is live on another machine (a copied data folder) and automatic retries stopped.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "status.cloud_auth.key_refused_hint": {
     "explanation": "Tooltip of the status-bar chip for a manager after the cloud refused this till's key proof.",
     "flags": "",
@@ -716,6 +732,334 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "status.cloud_heal.ask_manager": {
+    "explanation": "Added to the status-bar chip's tooltip for a signed-in person who may not open Settings.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.btn_code": {
+    "explanation": "Link in the status-bar chip that opens this till's page to connect with a pairing code.",
+    "flags": "max-length:28",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.btn_enter_code": {
+    "explanation": "Link in the status-bar chip that opens this till's page to enter a pairing code.",
+    "flags": "max-length:28",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.btn_join": {
+    "explanation": "Link in the status-bar chip that opens the page to join this till to the shop as an additional till.",
+    "flags": "max-length:28",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.btn_new_shop": {
+    "explanation": "Link in the status-bar chip that opens Settings to register this till as a new shop.",
+    "flags": "max-length:28",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.btn_open": {
+    "explanation": "Link in the status-bar chip that opens Settings, Tills & devices, Shop and sync.",
+    "flags": "max-length:28",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.cannot_prove": {
+    "explanation": "Full sentence (chip tooltip, Tills banner, Settings notice)  on a till that cannot prove its identity to its shop's cloud account; the owner makes a pairing code.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.cannot_prove_no_account": {
+    "explanation": "Status-bar chip on a till that cannot prove its identity and whose shop has no owner account to make a code.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.cannot_prove_no_account_short": {
+    "explanation": "Short words in the status-bar chip when a till cannot reconnect by itself and its shop has no online account.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.cannot_prove_short": {
+    "explanation": "Short words in the status-bar chip when a till cannot reconnect by itself and the shop owner can make a code.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.in_use_elsewhere": {
+    "explanation": "Status-bar chip when the same till data seems to run on two devices, so reconnecting by itself is paused.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.in_use_elsewhere_short": {
+    "explanation": "Short words in the status-bar chip when the same till data is in use on two devices.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.moved": {
+    "explanation": "Status-bar chip on a till that was moved to another shop's account.\n\nPlaceholders:\n- %s: the name of the other shop",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.moved_full": {
+    "explanation": "Full sentence (chip tooltip, Tills banner, Settings notice)  on a till that was moved to another shop's account.\n\nPlaceholders:\n- %[1]s: the name of the other shop",
+    "flags": "placeholders:\"%[1]s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.moved_short": {
+    "explanation": "Short words in the status-bar chip on a till that now belongs to another shop.\n\nPlaceholders:\n- %s: the name of the other shop",
+    "flags": "max-length:32, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.reconnected": {
+    "explanation": "One-time notice after a till reconnected to its shop by itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.reconnecting": {
+    "explanation": "Full sentence (chip tooltip, Tills banner, Settings notice)  while a till reconnects by itself; no action needed and selling is unaffected.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.reconnecting_short": {
+    "explanation": "Short words in the status-bar chip while a till gets a new connection to its shop by itself; the full sentence is the chip's tooltip.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.removed": {
+    "explanation": "Full sentence (chip tooltip, Tills banner, Settings notice)  on a till the owner removed from the shop's cloud account on purpose; sales stay on the till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.removed_short": {
+    "explanation": "Short words in the status-bar chip on a till that was removed from its shop's account.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.replaced": {
+    "explanation": "Status-bar chip on a till the owner replaced as main till; it can still sell offline.\n\nPlaceholders:\n- %s: the name of the new main till",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.replaced_full": {
+    "explanation": "Full sentence (chip tooltip, Tills banner, Settings notice)  on a till the owner replaced as main till; it can still sell offline.\n\nPlaceholders:\n- %[1]s: the name of the new main till",
+    "flags": "placeholders:\"%[1]s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.replaced_short": {
+    "explanation": "Short words in the status-bar chip on a till that another till replaced as the main till.\n\nPlaceholders:\n- %s: the name of the new main till",
+    "flags": "max-length:32, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.replaced_unnamed": {
+    "explanation": "Sentence for a replaced till when the new main till's name is not known: chip tooltip, Tills page banner and Till registration notice.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.replaced_unnamed_short": {
+    "explanation": "Short words in the status-bar chip on a replaced till when the new main till's name is not known.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.role_conflict": {
+    "explanation": "Status-bar chip on a till that cannot reconnect with its old role because another till is the main till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.role_conflict_short": {
+    "explanation": "Short words in the status-bar chip on a till that cannot reconnect as the main till because another till is the main till.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.shop_deleted": {
+    "explanation": "Status-bar chip on a till whose shop was deleted from its cloud account.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.shop_deleted_short": {
+    "explanation": "Short words in the status-bar chip on a till whose shop was deleted from its online account.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.unnamed_shop": {
+    "explanation": "Fallback name in the 'now belongs to' chip when the cloud did not give the other shop's name.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.waiting": {
+    "explanation": "Full sentence (chip tooltip, Tills banner, Settings notice)  when a till must wait for a date (a new key is not yet trusted, or a daily limit was reached) before it reconnects by itself.\n\nPlaceholders:\n- %s: the date and time it reconnects",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.waiting_short": {
+    "explanation": "Short words in the status-bar chip when a till will reconnect to its shop by itself at a later time.\n\nPlaceholders:\n- %s: the date and time it reconnects",
+    "flags": "max-length:32, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_sync.at": {
+    "explanation": "Status-bar chip: when this till last heard from the cloud, an hour or more ago. Short, one line.\n\nPlaceholders:\n- %s: a clock time for today (14:05), or a date and time for an older sync, already formatted",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_sync.hint": {
+    "explanation": "Tooltip of the status-bar cloud sync chip. 'my.' is the cloud portal's product name; keep it as is.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_sync.just_now": {
+    "explanation": "Status-bar chip: this till heard from the cloud less than a minute ago. Short, one line.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_sync.minutes_ago_plural": {
+    "explanation": "Status-bar chip: minutes since this till last heard from the cloud, 1 to 59 ({count} is the number of minutes; plural forms per language). Short, one line; an abbreviation for minutes is fine.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_sync.never": {
+    "explanation": "Status-bar chip: this registered till has not yet heard from the cloud. Short, one line.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_sync.stale_hint": {
+    "explanation": "Tooltip of the status-bar cloud sync chip when the last sync is 10 minutes old or more.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_sync.still_trying": {
+    "explanation": "Line in the status-bar cloud sync chip after Sync now when the cloud did not answer within a few seconds (offline or slow). The till keeps retrying; selling is not affected.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_sync.sync_now": {
+    "explanation": "Button in the status-bar cloud sync chip (managers): ask the cloud for this till's latest changes now. A verb; short.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_sync.syncing": {
+    "explanation": "Label of the Sync now button while the till waits (up to a few seconds) for the cloud's answer.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "status.disk_low.hint": {
@@ -1537,6 +1881,198 @@
       "0.34"
     ]
   },
+  "tills.add.another.get_code": {
+    "explanation": "Button that makes a new one-time pairing code and picture.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.another.help": {
+    "explanation": "Instruction above the Get a new code button.",
+    "flags": "max-length:200",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.another.only_main": {
+    "explanation": "Shown instead of the pairing code on a joined till.\n\nPlaceholders:\n- %s: name of the main till",
+    "flags": "max-length:80, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.another.replaced": {
+    "explanation": "Shown instead of the pairing code on a replaced main till.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.another.title": {
+    "explanation": "Heading of the section that shows the pairing code.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.chooser.another": {
+    "explanation": "Choice 1 on the Add a till tab.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.chooser.another_help": {
+    "explanation": "Help under choice 1.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.chooser.join": {
+    "explanation": "Choice 2 on the Add a till tab.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.chooser.join_help": {
+    "explanation": "Help under choice 2.",
+    "flags": "max-length:140",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.chooser.replace": {
+    "explanation": "Choice 3 on the Add a till tab.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.chooser.replace_help": {
+    "explanation": "Help under choice 3.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.chooser.title": {
+    "explanation": "Heading above the three choices on the Add a till tab.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.join.blocked": {
+    "explanation": "Shown instead of the join form on a main till that has other tills.",
+    "flags": "max-length:140",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.join.intro": {
+    "explanation": "Intro of the join section.",
+    "flags": "max-length:200",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.join.title": {
+    "explanation": "Heading of the join section.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.replace.go": {
+    "explanation": "Button from the replace section to the Other tills tab.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.replace.help": {
+    "explanation": "Steps to replace a broken till.",
+    "flags": "max-length:160",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.replace.main": {
+    "explanation": "Note for replacing a broken main till.",
+    "flags": "max-length:140",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.replace.title": {
+    "explanation": "Heading of the replace section.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.replaced_join": {
+    "explanation": "Button in the replaced notice that opens the join section; the placeholder names the new main till.\n\nPlaceholders:\n- %s: name of the new main till",
+    "flags": "max-length:40, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.replaced_join_unnamed": {
+    "explanation": "Button in the replaced notice when the new main till has no name yet.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.replaced_notice": {
+    "explanation": "Notice on the Add a till tab of a replaced main till; the placeholder names the new main till.\n\nPlaceholders:\n- %s: name of the new main till",
+    "flags": "max-length:160, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.replaced_notice_unnamed": {
+    "explanation": "Notice on the Add a till tab of a replaced main till when the new main till has not reported its name.",
+    "flags": "max-length:140",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.add.waiting_title": {
+    "explanation": "Heading of the card listing pair requests that wait for a manager.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tills.add_help": {
     "explanation": "",
     "flags": "",
@@ -1818,7 +2354,7 @@
   },
   "tills.discovery.ambient.has_sales_confirm": {
     "explanation": "Label of a required tick box in the 'found a main till on this network' notice and above the join tabs on the Tills page, shown only when this till already has sales. Ticking it confirms that linking (or joining with a pairing code) replaces this till's sales, products and settings with the main till's copy.",
-    "flags": "max-length:60",
+    "flags": "max-length:90",
     "labels": [],
     "lines": [
       "main",
@@ -1942,6 +2478,22 @@
       "0.34"
     ]
   },
+  "tills.join.needs_confirm": {
+    "explanation": "First line of the refusal when a join is blocked because this device already holds sales; the tick box below it is the next step.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.join.outcome.additional": {
+    "explanation": "One line under the join button saying what pressing it does.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tills.join.rejoin_note": {
     "explanation": "Note in a joined till's 'join an existing shop' section: joining another main till sends its unsent sales there first.\n\nPlaceholders:\n- %d: how many unsent sales this till has",
     "flags": "placeholders:\"%d\"",
@@ -2019,6 +2571,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tills.join_error.cloud_code": {
+    "explanation": "Error under the Additional till / Satellite join form when the 8-character my.universaltill.com shop code is typed there. Names the screens: Settings, Tills, Show pairing code; keep consistent.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tills.join_error.main_no_tls": {
@@ -2229,6 +2789,14 @@
       "0.34"
     ]
   },
+  "tills.join_scan.clear": {
+    "explanation": "Button beside the scanned-code chip: empties the filled code so the person can scan again or type one.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tills.join_tabs.code": {
     "explanation": "",
     "flags": "",
@@ -2281,6 +2849,430 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tills.list.account_unavailable": {
+    "explanation": "Notice on Other tills when the shop's list of tills could not be read (offline). Nothing is marked old while it is unknown.",
+    "flags": "max-length:160",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.ask_manager": {
+    "explanation": "Shown where a person cannot remove tills (a joined till).",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.cloud_only.wait": {
+    "explanation": "Refusal shown when a till is asked (directly, not from the page) to remove an entry that only the shop list holds while removal from the till is switched off: nothing to do here, it does not affect selling.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.col_status": {
+    "explanation": "Column heading of the other tills list.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.confirm_keep": {
+    "explanation": "Inline button that cancels removing a till.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.confirm_yes": {
+    "explanation": "Inline confirm button for removing a till.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.details_note": {
+    "explanation": "Note above the network detail table on the Other tills tab.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.error.account_unavailable": {
+    "explanation": "Refusal when removing stale tills while the account list cannot be read.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.error.cloud_remove_failed": {
+    "explanation": "Error when removing an entry from the shop's online list failed (offline, server error). Nothing was changed.",
+    "flags": "max-length:110",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.error.cloud_remove_not_enabled": {
+    "explanation": "Error on Other tills when removing an entry from the shop list was refused because the online list does not allow removals yet. Nothing was changed.",
+    "flags": "max-length:130",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.error.not_listed": {
+    "explanation": "Error when a removal named an entry that is not in the freshly read shop list.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.error.pin_missing": {
+    "explanation": "Error under the manager PIN box on Other tills when a removal was tried with no PIN.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.error.pin_wrong": {
+    "explanation": "Error under the manager PIN box on Other tills when the PIN was wrong or locked out.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.error.remove_live": {
+    "explanation": "Error when removing an entry that was seen working a moment ago. The placeholder is its name.\n\nPlaceholders:\n- %s: till name",
+    "flags": "max-length:80, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.fix_all": {
+    "explanation": "Button in the banner on Other tills that removes every old entry shown. The placeholder is how many.\n\nPlaceholders:\n- %d: number of old entries",
+    "flags": "max-length:40, placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.fix_all_confirm": {
+    "explanation": "Question asked before removing all old entries at once; the entry names follow it.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.fix_body_one": {
+    "explanation": "Banner text when exactly one old entry can be removed. Reassures: selling unaffected, nothing lost.",
+    "flags": "max-length:170",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.fix_body_other": {
+    "explanation": "Banner text when several old entries can be removed. The placeholder is how many.\n\nPlaceholders:\n- %d: number of old entries",
+    "flags": "max-length:180, placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.fix_title": {
+    "explanation": "Banner title on Other tills when at least one entry can be removed right now (an old entry left over, for example from a phone that joined again).",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.not_paired": {
+    "explanation": "Other tills tab: shown when this till was never paired with a shop account, so there is no account list to read.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.only_one": {
+    "explanation": "Empty state of the Other tills tab.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.pair_action": {
+    "explanation": "Button on the Other tills tab that opens Till registration to pair this till with a shop.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.pair_where": {
+    "explanation": "Hint under the pair button naming the settings path to Pair with a shop.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.pin_label": {
+    "explanation": "Label above the one manager PIN box on Other tills, shown when the signed-in person is not a manager.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.remove_cloud": {
+    "explanation": "Button on an entry that is only in the shop's online list: removes it from there.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.remove_cloud_aria": {
+    "explanation": "Screen reader label of the Remove from the list button. The placeholder is the entry's name.\n\nPlaceholders:\n- %s: till name",
+    "flags": "max-length:60, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.remove_cloud_confirm": {
+    "explanation": "Question before removing an entry from the shop's online list. The placeholder is its name.\n\nPlaceholders:\n- %s: till name",
+    "flags": "max-length:120, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.remove_confirm_old": {
+    "explanation": "Question before removing one old entry. The placeholder is its name.\n\nPlaceholders:\n- %s: till name",
+    "flags": "max-length:90, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.remove_old": {
+    "explanation": "Button on an old entry row that removes it from this till's list.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.remove_old_aria": {
+    "explanation": "Screen reader label of the Remove this old entry button. The placeholder is the entry's name.\n\nPlaceholders:\n- %s: till name",
+    "flags": "max-length:60, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.removed_ok": {
+    "explanation": "Result line after one old entry was removed. The placeholder is its name.\n\nPlaceholders:\n- %s: till name",
+    "flags": "max-length:60, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.removed_ok_many": {
+    "explanation": "Result line after several old entries were removed. The placeholder is how many.\n\nPlaceholders:\n- %d: number of old entries",
+    "flags": "max-length:50, placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.role_mismatch.nothing": {
+    "explanation": "Second line under Roles differ: no action is needed, and where to change a role.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.same_name_hint": {
+    "explanation": "Hint when two tills share a name but are different tills.\n\nPlaceholders:\n- %s: till name",
+    "flags": "max-length:100, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.show_it": {
+    "explanation": "Link in the disagreement banner to the first such row.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.cloud_only": {
+    "explanation": "Status tag: an entry is in the shop's online list but is not set up on this till.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.cloud_only.hint": {
+    "explanation": "Hint under the Only in your shop list tag when removing it from the list is possible. The placeholder is its name.\n\nPlaceholders:\n- %s: till name",
+    "flags": "max-length:150, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.local_only": {
+    "explanation": "Status tag: a till joined recently and is not in the shop's online list yet.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.local_only.hint_old": {
+    "explanation": "Hint under the tag for a till not in the shop list and not seen for a while; a Remove button sits beside it.",
+    "flags": "max-length:110",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.local_only.hint_recent": {
+    "explanation": "Hint under the tag for a till that joined recently. No button: nothing to do.",
+    "flags": "max-length:110",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.local_only_old": {
+    "explanation": "Status tag: a till is not in the shop's online list and has not been seen for a while.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.ok": {
+    "explanation": "Status tag: the till is in both lists, or the account list is unavailable.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.old_entry": {
+    "explanation": "Status tag on the Other tills list for a till on this network that the account has removed or that has not been seen for 30 days; a Remove button sits next to it.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.old_entry.hint": {
+    "explanation": "Hint under the Old entry tag; the button Remove this old entry sits beside it.",
+    "flags": "max-length:150",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.removed_online": {
+    "explanation": "Status tag: the shop list online no longer has this till, but it is still connected and seen on the shop network.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.removed_online.hint": {
+    "explanation": "Hint under the tag for a till removed online that is still working here; no Revoke or Remove button. Plain words, no jargon.",
+    "flags": "max-length:200",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.replaced": {
+    "explanation": "Status tag: this till was replaced.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.replaced.hint": {
+    "explanation": "Hint under the replaced tag.\n\nPlaceholders:\n- %s: name of the new main till",
+    "flags": "max-length:60, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.role_mismatch": {
+    "explanation": "Status tag: the account and this network give the till different roles.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.role_mismatch.hint": {
+    "explanation": "Hint under Roles differ. Placeholders: the role in the shop list, the role on this till.\n\nPlaceholders:\n- %s: role in the shop list\n- %s: role on this till",
+    "flags": "max-length:90, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.same_device": {
+    "explanation": "Status tag: this entry is the same device as another, newer entry (a device that joined again under a new name). The placeholder is the newer name.\n\nPlaceholders:\n- %s: name of the newer entry",
+    "flags": "max-length:50, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.state.same_device.hint": {
+    "explanation": "Hint under the Replaced by tag. The placeholder is the newer entry's name.\n\nPlaceholders:\n- %s: name of the newer entry",
+    "flags": "max-length:140, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.list.try_again": {
+    "explanation": "Button that reads the account's list of tills again.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tills.main_unreachable_help": {
@@ -2738,6 +3730,142 @@
       "0.34"
     ]
   },
+  "tills.pending.already_enrolled": {
+    "explanation": "Tag on a waiting pair request on the main till's Add a till tab: a till with this name is already in the list, so approving replaces the old entry.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.already_enrolled_hint": {
+    "explanation": "Hint under the Already enrolled here tag: approving replaces the old entry and no rename is needed. The placeholder is the 6-digit check code the joining till shows, which the manager compares.\n\nPlaceholders:\n- %s: the verification code, digits",
+    "flags": "max-length:160, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.name_in_use": {
+    "explanation": "Tag on a waiting pair request when another till with this name is live on the network right now.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.name_in_use_hint": {
+    "explanation": "Reason shown beside the disabled Approve button when the requested name belongs to a live till.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.replace_gone": {
+    "explanation": "Error when the chosen old entry no longer exists.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.replace_live": {
+    "explanation": "Error when the chosen old entry was seen working a moment ago.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.replace_none": {
+    "explanation": "Default option of the replace select: do not replace anything.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.replace_option": {
+    "explanation": "Option of the replace select: an old entry's name and when it was last seen.\n\nPlaceholders:\n- %s: old entry name\n- %s: date last seen",
+    "flags": "max-length:70, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.replace_pick": {
+    "explanation": "Label of the select on a waiting request listing old entries the new device may replace.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.replace_role": {
+    "explanation": "Error when the chosen old entry has another role than the joining device asked for.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.same_phone": {
+    "explanation": "Question on a waiting pair request when a till already in the list has the same device id: the manager can replace that old entry. The placeholder is its name.\n\nPlaceholders:\n- %s: old entry name",
+    "flags": "max-length:80, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.same_phone_hint": {
+    "explanation": "Hint under the same-device question: nothing is lost on replace.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.same_phone_no": {
+    "explanation": "Secondary button next to the same-device button: approve as a new device.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.same_phone_yes": {
+    "explanation": "Primary button on a waiting request that matches an old entry: approve and replace it. The placeholder is the old entry's name.\n\nPlaceholders:\n- %s: old entry name",
+    "flags": "max-length:60, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.phones.empty": {
+    "explanation": "Empty state of the phone readers block.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.phones.help": {
+    "explanation": "Help under the phone readers heading.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.phones.title": {
+    "explanation": "Heading of the phone readers block on the Other tills tab.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tills.promote_adopt_failed": {
     "explanation": "Promote result: some copied sales could not be added to this till's record (a receipt number or reference it refuses); they stay in the copy.\n\nPlaceholders:\n- %d: number of sales",
     "flags": "placeholders:\"%d\"",
@@ -2886,6 +4014,22 @@
       "0.34"
     ]
   },
+  "tills.readers.footer": {
+    "explanation": "Footer of the Card readers tab.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.readers.on_additional": {
+    "explanation": "Card readers tab on an additional till: pairing happens on the main till.\n\nPlaceholders:\n- %s: name of the main till",
+    "flags": "max-length:80, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tills.rejoin_needed_help": {
     "explanation": "Notice on a joined till's Tills page after its data was restored onto a new device: the steps to join the main till again, and a warning not to revoke the original till if it is still in use. 'Join an existing shop' is the label of that section on the same page.",
     "flags": "",
@@ -2937,6 +4081,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tills.role.main": {
+    "explanation": "Role name in the till list: the main till.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tills.role.replica": {
@@ -3141,6 +4293,30 @@
       "main"
     ]
   },
+  "tills.settings.network": {
+    "explanation": "Heading on the Settings tab: other devices, network key, copy of every sale.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.settings.quarantine": {
+    "explanation": "Heading of the quarantine card on the Settings tab.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.shop.plan_heading": {
+    "explanation": "Heading of the plan block inside Shop and sync.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tills.show_qr": {
     "explanation": "",
     "flags": "",
@@ -3150,6 +4326,30 @@
       "0.34"
     ]
   },
+  "tills.tab.add": {
+    "explanation": "Tab: add a till to the shop, join a shop, or replace a broken till.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tab.others": {
+    "explanation": "Tab: the list of the shop's other tills, from this network and from the account.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tab.readers": {
+    "explanation": "Tab: phones used as card readers.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tills.the_primary": {
     "explanation": "",
     "flags": "",
@@ -3157,6 +4357,118 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tills.this.last_reconnected": {
+    "explanation": "Small line on Tills > This till under the shop account card: when this till last reconnected to its shop without a code.\n\nPlaceholders:\n- %s: the date and time of the last reconnect",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.this.reconnect": {
+    "explanation": "Button in the 'join the main till again' notice that opens the join section of the Add a till tab.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.this.replaced_body": {
+    "explanation": "Warning body after the main till was replaced; the placeholder names the new main till.\n\nPlaceholders:\n- %s: name of the new main till",
+    "flags": "max-length:160, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.this.replaced_body_unnamed": {
+    "explanation": "Warning body after the main till was replaced when the new main till has not reported its name yet.",
+    "flags": "max-length:160",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.this.replaced_join": {
+    "explanation": "Link in the replaced warning that opens the join section of the Add a till tab.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.this.replaced_title": {
+    "explanation": "Bold first line of the warning on the This till tab after the main till was replaced.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.this.sentence.additional": {
+    "explanation": "Tills & devices, This till tab: the one sentence that opens the tab. This till is an additional till that sells on its own.\n\nPlaceholders:\n- %s: shop name",
+    "flags": "max-length:120, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.this.sentence.alone": {
+    "explanation": "Tills & devices, This till tab: the one sentence that opens the tab. Standalone till with no shop and no other tills.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.this.sentence.main": {
+    "explanation": "Tills & devices, This till tab: the one sentence that opens the tab. This till is the main till.\n\nPlaceholders:\n- %s: shop name",
+    "flags": "max-length:120, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.this.sentence.replaced": {
+    "explanation": "Tills & devices, This till tab: the one sentence that opens the tab. The main till was replaced by another till.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.this.sentence.satellite": {
+    "explanation": "Tills & devices, This till tab: the one sentence that opens the tab. This till is a satellite.\n\nPlaceholders:\n- %s: name of the main till",
+    "flags": "max-length:120, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.this.sentence.unreachable_additional": {
+    "explanation": "Tills & devices, This till tab: the one sentence that opens the tab. An additional till that cannot reach its main till.\n\nPlaceholders:\n- %s: name of the main till",
+    "flags": "max-length:120, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.this.sentence.unreachable_satellite": {
+    "explanation": "Tills & devices, This till tab: the one sentence that opens the tab. A satellite that cannot reach its main till.\n\nPlaceholders:\n- %s: name of the main till",
+    "flags": "max-length:160, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.this.shop_fallback": {
+    "explanation": "Used in the This till sentence when the shop has no name yet: 'This is the main till of your shop.'",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tills.this_till": {
@@ -3169,11 +4481,10 @@
     ]
   },
   "tills.title": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -3193,6 +4504,430 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tills.tree.account_down.body": {
+    "explanation": "Warning text in Other tills when the shop account cannot be read; reassures that selling continues.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.account_down.title": {
+    "explanation": "Warning title in Other tills when the shop account cannot be read right now.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.and": {
+    "explanation": "Joins the last two till names in the banner sentence, for example: 'phone till' and 'iphone-till'.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.banner.body_one": {
+    "explanation": "Banner text in Other tills when exactly one old entry exists and a live till might be the same phone.\n\nPlaceholders:\n- %s: the old entry's name, in quotes\n- %s: name of the live till that might be the same phone",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.banner.body_one_plain": {
+    "explanation": "Banner text in Other tills when exactly one old entry exists and no live till looks like the same phone.\n\nPlaceholders:\n- %s: the old entry's name, in quotes",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.banner.body_other": {
+    "explanation": "Banner text in Other tills when several old entries exist and a live till might be the same phone.\n\nPlaceholders:\n- %d: number of old entries\n- %s: the old entries' names, in quotes, joined with 'and'\n- %s: name of the live till that might be the same phone",
+    "flags": "placeholders:\"%d\":\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.banner.body_other_plain": {
+    "explanation": "Banner text in Other tills when several old entries exist and no live till looks like the same phone.\n\nPlaceholders:\n- %d: number of old entries\n- %s: the old entries' names, in quotes, joined with 'and'",
+    "flags": "placeholders:\"%d\":\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.banner.fix_one": {
+    "explanation": "Button in the Other tills banner that removes the one old entry on the spot.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.banner.fix_other": {
+    "explanation": "Button in the Other tills banner that removes every old entry on the spot.\n\nPlaceholders:\n- %d: number of old entries",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.banner.title": {
+    "explanation": "Title of the banner in Other tills when old entries exist.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.checking": {
+    "explanation": "Shown in a Tills & devices section while it loads; the till asks the shop account, which can take a few seconds.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.confirm.all_body": {
+    "explanation": "Consequence line in the confirm dialog for removing all old entries.\n\nPlaceholders:\n- %s: the old entries' names, in quotes",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.confirm.all_title": {
+    "explanation": "Question in the confirm dialog for removing all old entries.\n\nPlaceholders:\n- %d: number of old entries",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.confirm.one_title": {
+    "explanation": "Question in the confirm dialog opened by the banner button when there is exactly one old entry.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.confirm.remove_body": {
+    "explanation": "Consequence line in the confirm dialog for removing an old entry.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.confirm.remove_body_cloud": {
+    "explanation": "Second line of the inline removal question for an entry only the shop's online list holds: it leaves the list, past sales stay.",
+    "flags": "max-length:160",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.confirm.remove_title": {
+    "explanation": "Question in the confirm dialog for removing one old entry.\n\nPlaceholders:\n- %s: till name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.confirm.replace_body": {
+    "explanation": "Consequence line in the replace confirm dialog.\n\nPlaceholders:\n- %s: name of the working till\n- %s: old entry's name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.confirm.replace_ok": {
+    "explanation": "Confirm button of the replace dialog; it removes the old entry.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.confirm.replace_title": {
+    "explanation": "Question in the confirm dialog when an old entry is the same phone as a working till.\n\nPlaceholders:\n- %s: old entry's name\n- %s: name of the working till",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.count_none": {
+    "explanation": "Heading above the other-tills list when this till is the only one on the network: replaces a confusing '0 other tills'.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.count_one": {
+    "explanation": "Heading above the other-tills list when exactly one other till is listed.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.count_other": {
+    "explanation": "Heading above the list of other tills.\n\nPlaceholders:\n- %d: number of other tills",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.last_seen": {
+    "explanation": "Under a till in a list: when it was last seen working.\n\nPlaceholders:\n- %s: date and time",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.nothing.body": {
+    "explanation": "Text of the calm banner in Other tills when nothing needs tidying.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.nothing.title": {
+    "explanation": "Title of the calm banner in Other tills when every till is working and nothing is left over.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.cloud_wait": {
+    "explanation": "Shown on an old entry that only the shop's online list holds while removing it from the till is switched off: tells the owner to remove it on my.universaltill.com until the next update.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.cloud_wait_link": {
+    "explanation": "Link button under that sentence that opens the shop owner's online account.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.cloud_wait_store": {
+    "explanation": "Store-build (Play / App Store) variant of the account-only old entry sentence: no site name, no link (ut-docs#6401).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.desc": {
+    "explanation": "Plain description under an old entry that is in the shop account but was never added on this till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.desc_local": {
+    "explanation": "Plain description under an old entry that was added on this till but is no longer in the shop account.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.error.account": {
+    "explanation": "Error when the shop account refused or could not be reached while removing an entry.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.error.main_only": {
+    "explanation": "Error when removing an account entry from an additional till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.intro": {
+    "explanation": "Introduction at the top of Old entries.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.not_connected": {
+    "explanation": "Shown in Old entries when this till is not connected to a shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.nothing_body": {
+    "explanation": "Text in Old entries when there are none.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.nothing_title": {
+    "explanation": "Title in Old entries when there are none.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.offline_body": {
+    "explanation": "Text in Old entries when the shop account cannot be read.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.offline_title": {
+    "explanation": "Title in Old entries when the shop account cannot be read.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.remove": {
+    "explanation": "Button on one old entry, and the confirm button of its dialog.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.remove_all": {
+    "explanation": "Button that removes every old entry, and the confirm button of its dialog.\n\nPlaceholders:\n- %d: number of old entries",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.remove_failed": {
+    "explanation": "Status line when removing old entries did not fully work.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.removed": {
+    "explanation": "Status line after one old entry was removed.\n\nPlaceholders:\n- %s: till name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.removed_all": {
+    "explanation": "Status line after all old entries were removed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.replaced": {
+    "explanation": "Status line after an old entry was replaced by a working till.\n\nPlaceholders:\n- %s: old entry's name\n- %s: name of the working till",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.same_phone": {
+    "explanation": "Button on an old entry when a working till might be the same phone.\n\nPlaceholders:\n- %s: name of the working till",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.old.tag": {
+    "explanation": "Small label on an old entry in the list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.pin.hint": {
+    "explanation": "Hint under the manager PIN field of the inline panel that confirms removing an old entry.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.this.name_hint": {
+    "explanation": "Hint under the till name field.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.this.register_hint": {
+    "explanation": "Hint under the cash register field of This till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.this.save": {
+    "explanation": "The one Save button of This till (name and register).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.this.technical_details": {
+    "explanation": "Summary of the text-only disclosure in This till that holds the device ID and key fingerprint.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.tree.this.technical_hint": {
+    "explanation": "Hint inside Technical details.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tills.update.downloading": {
