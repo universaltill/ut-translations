@@ -72,6 +72,7 @@ from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import bundle_checks  # noqa: E402
+import bundle_ledger  # noqa: E402
 import locales  # noqa: E402
 import i18n_map  # noqa: E402
 import sync_english  # noqa: E402
@@ -231,7 +232,7 @@ def unit_labels(unit):
 
 class Builder:
     def __init__(self, repo, locale, client=None, till=None, text_source="api", now=None, scans=True,
-                 languages=None):
+                 languages=None, channel="stable"):
         """`locale` is the Weblate language code (de, pt_BR, zh_Hans); the
         bundle's own locale (self.locale) is its till tag (pt-br, zh-hans).
         The spec is derived from the live language list (`client`, or
@@ -247,6 +248,7 @@ class Builder:
         if text_source not in ("api", "git"):
             raise BundleError("text_source must be api or git")
         self.code, self.locale = locale, tag
+        self.channel = channel
         self.client, self.till, self.text_source, self.scans = client, till, text_source, scans
         self.ai = ai
         self.accounts = Accounts(client, self.cfg["human_reviewers_team"], ai) if client else None
@@ -431,12 +433,37 @@ class Builder:
             "omitted": dict(sorted(self.omitted.items())),
         }
 
-    def publish_problems(self, info):
+    def live_floor(self):
+        """The ledger's entry for the bundle tills have now, or None (with a
+        line on stderr saying why). Only asked for when a floor is set."""
+        if not self.spec.get("min_coverage"):
+            return None
+        live, why = bundle_ledger.live_entry(self.repo, self.locale, self.channel)
+        if live is None:
+            print(f"min_coverage: no live count for {self.locale} ({self.channel}): {why}; "
+                  "comparing with the English key count", file=sys.stderr)
+        return live
+
+    def publish_problems(self, info, live=None):
+        """`live` is the ledger entry of the bundle currently published on
+        this channel: the floor is min_coverage x its approved count. Without
+        it the floor is min_coverage x today's English key count."""
         problems = []
         if info["approved_count"] == 0:
             problems.append("no approved strings: an empty bundle is never published")
         floor = self.spec.get("min_coverage")
-        if floor and info["key_count"] and info["approved_count"] < floor * info["key_count"]:
+        if floor and live:
+            # Never above what today's English allows: after an English
+            # clean-up (key_count < live count) a live-only floor could never
+            # be met again (review finding, ut-docs#7499).
+            basis = min(live["approved_count"], info["key_count"] or live["approved_count"])
+            if info["approved_count"] < floor * basis:
+                problems.append(
+                    f"{info['approved_count']} approved strings is below min_coverage {floor} × "
+                    f"{basis} (live {ID_PREFIX}{self.locale} {live['version']}: {live['approved_count']} approved, "
+                    f"English: {info['key_count']} keys): "
+                    "this bundle would replace the installed one with a much smaller one")
+        elif floor and info["key_count"] and info["approved_count"] < floor * info["key_count"]:
             problems.append(
                 f"{info['approved_count']}/{info['key_count']} strings is below min_coverage {floor}: "
                 f"this bundle would replace the installed {ID_PREFIX}{self.locale} with a much smaller one")
@@ -474,13 +501,17 @@ class Builder:
         sha = hashlib.sha256(data).hexdigest()
         with open(path + ".sha256", "w") as f:
             f.write(f"{sha}  {name}\n")
-        problems = self.publish_problems(info)
+        live = self.live_floor()
+        problems = self.publish_problems(info, live)
         report = {
             "bundle": name, "sha256": sha, "plugin_id": manifest["id"], "version": manifest["version"],
             "locale": self.locale, "human_spot_check": bool(self.spec.get("human_spot_check")),
             "publishable": not problems, "problems": problems, "bundle_json": info,
             "omitted": dict(sorted(self.details.items())),
         }
+        if self.spec.get("min_coverage"):
+            report["floor"] = ({"basis": "live", "count": live["approved_count"], "version": live["version"]}
+                               if live else {"basis": "english", "count": self.key_count, "version": None})
         with open(os.path.join(out_dir, "report.json"), "w", encoding="utf-8") as f:
             f.write(i18n_map.dumps(report, sort=False))
         with open(os.path.join(out_dir, "review.md"), "w", encoding="utf-8") as f:
@@ -493,6 +524,9 @@ class Builder:
                 f"- source_commit `{info['source_commit']}`, lines {', '.join(info['pos_lines']) or '-'}",
                 f"- {info['approved_count']} of {info['key_count']} strings; omitted: "
                 + (", ".join(f"{k} {v}" for k, v in info["omitted"].items()) or "none"),
+                *([f"- floor: min_coverage {self.spec['min_coverage']} x {report['floor']['count']} "
+                   + (f"approved in the live {report['floor']['version']}" if report["floor"]["basis"] == "live"
+                      else "English keys (no live count in the ledger)")] if report.get("floor") else []),
                 f"- publishable: {'yes' if report['publishable'] else 'no — ' + '; '.join(report['problems'])}",
                 "", "| key | translation |", "|---|---|"]
         for key, text in sorted(self.strings.items()):
@@ -651,6 +685,8 @@ def main(argv=None):
     ap.add_argument("--till-source", required=True, help="universal-till git checkout holding source_commit")
     ap.add_argument("--out", default="dist")
     ap.add_argument("--text-source", choices=("api", "git"), default="api")
+    ap.add_argument("--channel", default="stable", choices=bundle_ledger.CHANNELS,
+                    help="marketplace channel: which ledger entry the min_coverage floor is measured against")
     ap.add_argument("--require-publishable", action="store_true")
     ap.add_argument("--no-scans", action="store_true",
                     help="skip universal-till's guards (run them later with --scan-bundle)")
@@ -671,7 +707,7 @@ def main(argv=None):
         if url and token:
             client = WeblateClient(url, token)
         report = Builder(args.repo, args.locale, client, args.till_source, args.text_source,
-                         scans=not args.no_scans).build(args.out)
+                         scans=not args.no_scans, channel=args.channel).build(args.out)
     except (BundleError, WeblateError, locales.LocaleError, OSError, ValueError, KeyError) as e:
         print(f"bundle build failed: {e}", file=sys.stderr)
         return 1

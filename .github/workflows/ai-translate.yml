@@ -1,0 +1,219 @@
+# Scheduled AI translator: drafts missing translations with Claude and saves
+# them in Weblate as "needs review" (state 20) only, never approved
+# (ADR-0160 §10; ut-docs#7500, epic #4354). tools/translate_runner.py does
+# the work; docs/ai-translate.md explains it and holds the owner's switch-on
+# checklist.
+#
+# DARK BY DEFAULT:
+#   - the schedule does nothing (the `plan` job is skipped, so every job is
+#     skipped and no secret is loaded) unless the repository variable
+#     AI_TRANSLATE_ENABLED is exactly 'true'; AI_TRANSLATE_LANGS (comma
+#     separated Weblate codes) says which languages;
+#   - a manual run (workflow_dispatch, one language) is a dry run unless
+#     `write` is ticked.
+#
+#   plan       no environment, no secret: validates the language codes, the
+#              write flag and the per-run cap (translate_runner.py plan).
+#   export     no environment, no secret: ANONYMOUS read of Weblate's public
+#              API; the empty, singular, non-legal units of one language.
+#   translate  the Anthropic API key, in the translate step only: one model
+#              call per batch of 40, at most 200 units per language per run.
+#   apply      the translator bot's Weblate token, in the apply step only:
+#              re-checks every draft, refuses (exit 2, nothing written) unless
+#              the account is a registered translator whose model family
+#              matches the drafts and differs from a registered reviewer's,
+#              writes only with `write` (state 20), uploads audit.jsonl and
+#              summary.md (always).
+#
+# Secrets live in the `ai-translate` environment (limited to main), created
+# by the owner: WEBLATE_TRANSLATOR_TOKEN and ANTHROPIC_API_KEY. Never
+# echoed. Least privilege: no workflow-level permissions, contents: read per
+# job. GitHub-hosted runners only (public repo). No pull_request trigger.
+
+name: ai-translate
+
+on:
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: "Weblate language code (fr, ms, zh_Hans, it, ...)"
+        required: true
+        type: string
+      component:
+        description: "Only this component (empty: all)"
+        type: string
+        default: ""
+      limit:
+        description: "Units for this language (empty: 200; at most 1000)"
+        type: string
+        default: ""
+      write:
+        description: "Save the drafts in Weblate as needs-review (untick for a dry run)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "41 2 * * *"
+
+permissions: {}
+
+concurrency:
+  group: ai-translate
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.AI_TRANSLATE_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      langs: ${{ steps.plan.outputs.langs }}
+      write: ${{ steps.plan.outputs.write }}
+      limit: ${{ steps.plan.outputs.limit }}
+    steps:
+      - name: Language code shape
+        env:
+          LANG_CODE: ${{ inputs.lang }}
+        run: |
+          set -euo pipefail
+          [ -z "$LANG_CODE" ] || [[ "$LANG_CODE" =~ ^[a-z]{2,3}(_[A-Za-z0-9]{2,8})?$ ]] || { echo "::error::lang is not a Weblate language code"; exit 1; }
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Plan the run
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          LANG_CODE: ${{ inputs.lang }}
+          LANGS: ${{ vars.AI_TRANSLATE_LANGS }}
+          WRITE: ${{ inputs.write }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          set -euo pipefail
+          python3 tools/translate_runner.py plan --event "$EVENT" --lang "$LANG_CODE" --langs "$LANGS" --write "${WRITE:-false}" --limit "$LIMIT" >> "$GITHUB_OUTPUT"
+
+  export:
+    needs: plan
+    if: github.ref == 'refs/heads/main' && needs.plan.outputs.langs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        lang: ${{ fromJSON(needs.plan.outputs.langs) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Export the untranslated units (anonymous)
+        env:
+          WEBLATE_URL: ${{ vars.WEBLATE_URL }}
+          LANG_CODE: ${{ matrix.lang }}
+          COMPONENT: ${{ inputs.component }}
+          LIMIT: ${{ needs.plan.outputs.limit }}
+        run: |
+          set -euo pipefail
+          args=(--lang "$LANG_CODE" --out ai-translate-run --limit "$LIMIT")
+          if [ -n "$COMPONENT" ]; then args+=(--component "$COMPONENT"); fi
+          python3 tools/translate_runner.py export "${args[@]}"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ai-translate-${{ matrix.lang }}-export
+          path: ai-translate-run/
+          if-no-files-found: error
+          retention-days: 30
+
+  translate:
+    needs: [plan, export]
+    if: github.ref == 'refs/heads/main' && needs.plan.outputs.langs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: ai-translate
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        lang: ${{ fromJSON(needs.plan.outputs.langs) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ai-translate-${{ matrix.lang }}-export
+          path: ai-translate-run/
+
+      - name: Model drafts
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 tools/translate_runner.py translate --out ai-translate-run
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ai-translate-${{ matrix.lang }}-drafts
+          path: ai-translate-run/
+          if-no-files-found: error
+          retention-days: 30
+
+  apply:
+    needs: [plan, translate]
+    # Also after a translate job that failed on some batches (never after a
+    # cancel): the drafts that exist are applied, the audit is always made.
+    if: github.ref == 'refs/heads/main' && !cancelled() && needs.plan.outputs.langs != '[]' && (needs.translate.result == 'success' || needs.translate.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: ai-translate
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        lang: ${{ fromJSON(needs.plan.outputs.langs) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ai-translate-${{ matrix.lang }}-drafts
+          path: ai-translate-run/
+
+      - name: Apply (dry run unless write)
+        env:
+          WEBLATE_URL: ${{ vars.WEBLATE_URL }}
+          WEBLATE_TRANSLATOR_TOKEN: ${{ secrets.WEBLATE_TRANSLATOR_TOKEN }}
+          WRITE: ${{ needs.plan.outputs.write }}
+          LIMIT: ${{ needs.plan.outputs.limit }}
+          EVENT: ${{ github.event_name }}
+          ENABLED: ${{ vars.AI_TRANSLATE_ENABLED }}
+        run: |
+          set -euo pipefail
+          args=(--out ai-translate-run --event "$EVENT" --enabled "$ENABLED" --max-writes "$LIMIT")
+          if [ "$WRITE" = "true" ]; then args+=(--write); fi
+          python3 tools/translate_runner.py apply "${args[@]}"
+
+      - name: Summary
+        if: always()
+        run: cat ai-translate-run/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ai-translate-${{ matrix.lang }}-audit
+          path: ai-translate-run/
+          if-no-files-found: error
+          retention-days: 30

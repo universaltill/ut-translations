@@ -43,7 +43,7 @@ universal-till main ──(sync job, this repo)──▶ <area>/en.json + meta/
 | `config/bundles.json` | people | Overrides only (no language list): per Weblate code `source`, `human_spot_check`, `min_coverage`, `script`, `name`. Any other field is refused (`tools/locales.py`). |
 | `config/ai-accounts.json` | people | Weblate AI service accounts and the model each is tied to (ut-docs#4366 fills it in). |
 | `config/glossary/` | people | Per-language glossary and style (`it.md`, informal tu) and the reviewed list of strings that may equal the English (`it.same.json`). |
-| `tools/` | — | `sync_english.py`, `provision_weblate.py`, `i18n_map.py` (the shared mapping), and the bundle tools `build_bundle.py`, `locales.py` (language code -> till tag, script and spec), `bundle_checks.py`, `till_verify.py` (+ `till_harness/`), `publish_bundle.py`, `publish_locales.py` (published locales, below), `upload_translations.py` (validate and save build-time translations as "needs review", never approved, never legal; used for Italian, ut-docs#5421); the AI reviewer runner `review_runner.py` (+ `review_checks.py`, `review_model.py`, `review_prompt.py`, see `docs/ai-review.md`). Python 3 standard library only. |
+| `tools/` | — | `sync_english.py`, `provision_weblate.py`, `i18n_map.py` (the shared mapping), and the bundle tools `build_bundle.py`, `locales.py` (language code -> till tag, script and spec), `bundle_checks.py`, `till_verify.py` (+ `till_harness/`), `publish_bundle.py`, `bundle_ledger.py` (live-bundle counts, below), `publish_locales.py` (published locales, below), `upload_translations.py` (validate and save build-time translations as "needs review", never approved, never legal; used for Italian, ut-docs#5421); the AI reviewer runner `review_runner.py` (+ `review_checks.py`, `review_model.py`, `review_prompt.py`, see `docs/ai-review.md`) and the scheduled AI translator `translate_runner.py` (drafts as "needs review" only, never approves, never legal; dark by default behind `vars.AI_TRANSLATE_ENABLED`; see `docs/ai-translate.md`). Python 3 standard library only. |
 | `tests/` | — | Unit tests; run in CI by `.github/workflows/test.yml`. |
 
 ### Areas (components)
@@ -275,6 +275,25 @@ variant of a human spot-check language (`de_AT`, `en_GB`, `tr_CY`) inherits
 `bundle-publish-human` too; nothing else is inherited. Nothing Weblate
 returns, other than the code and a sanitised display name, can set a gate
 field.
+
+**The `min_coverage` floor is measured against the live bundle
+(ut-docs#7499).** A language with a `min_coverage` (de, es, pt) may publish
+when its approved count is at least `min_coverage` times the approved count
+of the bundle tills already have on that channel, not times today's English
+key count (English grows, and a bundle that is no smaller than the live one
+should not be blocked by that). The live count comes from the ledger
+`live-bundles/<tag>.json` (one file per till tag, per channel: version,
+`approved_count`, `key_count`, `source_commit`, `published_at`, `run_id`),
+written by the `record` job of `publish-bundle.yml` only after a successful
+upload and approve, from that run's own `report.json`
+(`tools/bundle_ledger.py`; no secret, `contents: write` on that job only). A
+dry run or a refused publish never touches it. When the ledger has no usable
+entry (no file, bad JSON, wrong locale, no entry for the channel) the build
+logs `min_coverage: no live count for ...: <why>` and falls back to the old
+rule against the English key count; `report.json` records which basis was
+used (`floor`). An empty bundle is never published either way. es and pt are
+seeded from their last published runs; de has no entry until a de publish
+records itself.
 
 **The review gate still applies to every language.** A language whose
 `legal` strings lack a human approval builds only the gate-clean strings;
