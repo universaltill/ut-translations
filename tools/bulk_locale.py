@@ -210,6 +210,19 @@ def looks_like_chatter(english, text):
     return None
 
 
+def output_problem(english, text, flags, script):
+    """Why a model's translation must not be saved, or None when it may be:
+    chatter, then bundle_checks.check_string (placeholders, tags, max-length,
+    script), then the English handed back for a non-Latin language. Shared by
+    translate_one and tools/translate_runner.py (ut-docs#7500)."""
+    chatter = looks_like_chatter(english, text)
+    bad = ("chatter", chatter) if chatter else bundle_checks.check_string(
+        english, text, {"flags": flags or ""}, script)
+    if bad is None and script != "Latn" and text == english and bundle_checks.scripts_in(english):
+        bad = ("untranslated", "the model returned the English text")
+    return f"{bad[0]}: {bad[1]}" if bad else None
+
+
 def translate_one(chat, locale, unit, script):
     """-> (text, None) when it may be saved, else (None, reason)."""
     english = unit["source"][0]
@@ -223,14 +236,9 @@ def translate_one(chat, locale, unit, script):
             text = clean(chat(msgs))
         except (urllib.error.URLError, OSError, KeyError, ValueError) as e:
             return None, f"model error: {e}"
-        chatter = looks_like_chatter(english, text)
-        bad = ("chatter", chatter) if chatter else bundle_checks.check_string(
-            english, text, {"flags": unit.get("flags") or ""}, script)
-        if bad is None and script != "Latn" and text == english and bundle_checks.scripts_in(english):
-            bad = ("untranslated", "the model returned the English text")
-        if bad is None:
+        why = output_problem(english, text, unit.get("flags"), script)
+        if why is None:
             return text, None
-        why = f"{bad[0]}: {bad[1]}"
     return None, why
 
 
