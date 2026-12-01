@@ -105,6 +105,8 @@
   "dl.version.prefix": "Latest version: ",
   "dl.win.d": "Windows 10 or 11, 64-bit.",
   "dl.win.exe": "Windows installer (.exe)",
+  "dl.win.store": "Microsoft Store (UK only)",
+  "dl.win.store.note": "Microsoft Store: United Kingdom only. Everywhere else, use the installer above.",
   "dl.win.zip": "Portable (.zip)",
   "faq.a1": "Yes. EPOS (electronic point of sale), POS, till system and cash register all mean the software you ring up sales on. Universal Till gives you a touch sale screen, barcode scanning, receipts, stock and sales reports.",
   "faq.a2": "Yes. The till itself is free forever on your own hardware: open source under the MIT licence, no monthly fee for the core. Paid plans have no minimum term on monthly billing; in Germany, the managed TSE line (optional, from Shop) has a 12-month minimum per activated main till. Optional cloud extras, such as off-site backup, may cost extra, and card payments carry your card provider's own fees.",
