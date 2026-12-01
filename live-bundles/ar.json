@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "plugin_id": "com.universaltill.language-ar",
+  "locale": "ar",
+  "channels": {
+    "stable": {
+      "version": "2.20261201.76620",
+      "approved_count": 3906,
+      "key_count": 5481,
+      "source_commit": "0c8b42fffb22f0924c5f57eaf14abeb545da3597",
+      "published_at": "2026-12-01T21:17:00Z",
+      "run_id": 46746071875
+    }
+  }
+}
