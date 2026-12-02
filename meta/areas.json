@@ -2,17 +2,17 @@
   "sale": {
     "name": "Sale",
     "description": "The sale screen: basket, scanning, payment, holds, refunds and the quick-button grid.",
-    "keys": 577
+    "keys": 622
   },
   "catalog": {
     "name": "Catalog",
     "description": "Items, categories, modifiers, stock, promotions, vouchers, imports and the menu designer.",
-    "keys": 1049
+    "keys": 1050
   },
   "orders": {
     "name": "Orders",
     "description": "Orders, tables, kitchen stations and displays, and order tracking.",
-    "keys": 280
+    "keys": 362
   },
   "reports": {
     "name": "Reports",
@@ -22,17 +22,17 @@
   "staff": {
     "name": "Staff",
     "description": "Users, permissions, sign-in, PIN elevation and shifts.",
-    "keys": 357
+    "keys": 364
   },
   "settings": {
     "name": "Settings",
     "description": "Settings, admin menus, locations, registers, country settings, translations and the subscription.",
-    "keys": 1289
+    "keys": 1320
   },
   "tills": {
     "name": "Tills",
     "description": "Tills and devices: sync, pairing, Bluetooth devices, status chips, diagnostics, recovery and uninstall.",
-    "keys": 616
+    "keys": 631
   },
   "setup": {
     "name": "Setup",
@@ -47,7 +47,7 @@
   "receipts-and-legal": {
     "name": "Receipts and legal",
     "description": "Receipts, invoices, fiscal devices and registers, tax codes and other legally relevant wording. Every key here needs a human approval (ADR-0160 §4).",
-    "keys": 205
+    "keys": 395
   },
   "plugins": {
     "name": "Plugins",
@@ -62,6 +62,6 @@
   "common": {
     "name": "Common",
     "description": "Shared words and messages used across many screens.",
-    "keys": 37
+    "keys": 39
   }
 }

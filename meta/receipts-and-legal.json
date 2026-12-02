@@ -65,6 +65,1886 @@
       "0.34"
     ]
   },
+  "fiscal.device.actions.check_again": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.actions.export": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.actions.pick_volume": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.actions.setup": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.actions.unblock": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.android.explainer": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.android.inserted": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.android.keep_awake": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.android.removed": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.blocked.export_running": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.capability.not_confirmed": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.capability.offline_signing": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.dayclose.action": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.dayclose.body": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.dayclose.later": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.dayclose.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.admin_pin.label": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.checksum_ok": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.copy_to_folder": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.done": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.download": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.error.card_removed": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.error.checksum": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.error.generic": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.error.too_large_unverified": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.file": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Placeholders: file. Never claim compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{file}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.history": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.intro": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.need_admin_pin": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.running": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.second_copy_reminder": {
+    "explanation": "English source for the hardware signing card screens (ut-docs#7349). Never claims compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.start": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.export.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.facts.no_export": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349), tester fixes. Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.facts.none": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.facts.storage_value": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Placeholders: used, total. Never claim compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{used}\":\"{total}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.field.cert_end": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.field.client_id": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.field.last_export": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.field.last_time_sync": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.field.serial": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.field.storage": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.fix.check_clock": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.fix.close_other_app": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.fix.export_now": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.fix.mac_permission": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.fix.pick_volume": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.fix.plug_in": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.fix.replace_card": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.fix.replug": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.fix.run_setup": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.fix.unblock_pin": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.gate.failing": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Placeholders: state. Never claim compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{state}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.gate.no_card": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.keypad.clear": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.keypad.delete": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.keypad.digits_entered": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Placeholders: count, n. Never claim compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{count}\":\"{n}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.keypad.digits_needed": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Placeholders: n. Never claim compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{n}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.keypad.reveal_hold": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.pick.ambiguous": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.pick.intro": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.pick.none": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.pick.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.pick.use_this": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.pick.volume_line": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Placeholders: label, size. Never claim compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{label}\":\"{size}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.admin_pin.label": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.admin_pin.mismatch": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.admin_pin.repeat": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.admin_pin.rule": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.cancel": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.cancel.confirm": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.cancel.refused": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.cancel.submit": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.check.already_set_up": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.check.card_found": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.check.no_card": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.check.not_writable": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.check.other_shop": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.confirm.admin_puk_last4": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.confirm.lost": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.confirm.time_admin_puk_last4": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.confirm.wrong": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.done.self_test_unavailable": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.done.shadow_only": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.done.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.error.card_removed": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.error.generic": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.error.pin_blocked": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.error.pin_wrong": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.error.pin_wrong_tries": {
+    "explanation": "English source for the hardware signing card screens (ut-docs#7349). Never claims compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.error.self_test_needed": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.error.third_try_confirm": {
+    "explanation": "English source for the hardware signing card screens (ut-docs#7349). Never claims compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.error.third_try_warning": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Placeholders: count. Never claim compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.error.timeout": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.existing.admin_pin": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.existing.admin_pin_why": {
+    "explanation": "English source for the hardware signing card screens (ut-docs#7349). Never claims compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.existing.intro": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.existing.puk_note": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.existing.time_admin_pin": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.existing.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.existing.use_puk": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.next": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.progress.s1": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.progress.s2": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.progress.s3": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.progress.s4": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.progress.s5": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.progress.s6": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.progress.s7": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.progress.s8": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.record.admin_puk": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.record.no_screenshot": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.record.no_screenshot_android": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.record.once_only": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.record.print": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.record.time_admin_pin": {
+    "explanation": "English source for the hardware signing card screens (ut-docs#7349). Never claims compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.record.time_admin_puk": {
+    "explanation": "English source for the hardware signing card screens (ut-docs#7349). Never claims compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.record.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.record.wait": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Placeholders: n. Never claim compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{n}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.record.written": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.resume.enter_puk": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.resume.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.start": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.step.admin_pin": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.step.check": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.step.confirm": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.step.done": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.step.record": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.step.warning": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.step.writing": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.warning.ack": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.warning.ack_phrase": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.warning.body": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.writing.do_not_remove": {
+    "explanation": "English source for the hardware signing card screens (ut-docs#7349). Never claims compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.setup.writing.progress": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Placeholders: n, total, name. Never claim compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{n}\":\"{total}\":\"{name}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.shadow.unsigned_until_setup": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349), tester fixes. Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.sheet.admin_pin_note": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.sheet.admin_puk": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.sheet.date": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.sheet.footer": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.sheet.serial": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.sheet.time_admin_pin": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.sheet.time_admin_puk": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.sheet.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.card_removed": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.card_removed.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.cert_expired": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.cert_expired.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.clock": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.clock.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.export_running": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.export_running.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.full": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.full.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.in_use": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.in_use.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.io_blocked": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.io_blocked.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.logging_locked": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.logging_locked.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.needs_setup": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.needs_setup.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.no_card": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.no_card.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.off": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.off.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.pin_locked": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.pin_locked.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.ready": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.ready.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.self_test_failed": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.self_test_failed.means": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.state.warn.label": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.unblock.done": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.unblock.error.puk_wrong": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Placeholders: count. Never claim compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.unblock.new_pin": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.unblock.puk": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.unblock.repeat": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.unblock.same_pin": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.unblock.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.unblock.user": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.warn.cert_expiring": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Placeholders: days. Never claim compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{days}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.warn.export_never": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349), tester fixes. Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.warn.export_stale": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Placeholders: days. Never claim compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{days}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.warn.nearly_full": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Placeholders: percent. Never claim compliance or certification; says what the card does.",
+    "flags": "placeholders:\"{percent}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "fiscal.device.warn.offline_unconfirmed": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "fiscaldevice.actions.confirm": {
     "explanation": "",
     "flags": "",
@@ -1473,6 +3353,16 @@
       "0.34"
     ]
   },
+  "receipt.fiscal.tse.simulator": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349), tester fixes. Shown only in a development build that uses the card simulator. Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "receipt.fiscal.tse.start_time": {
     "explanation": "",
     "flags": "",
@@ -1754,6 +3644,16 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "receipt.paper.tse.simulator": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349), tester fixes. Shown only in a development build that uses the card simulator. Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
     ]
   },
   "receipt.paper.tse.start": {

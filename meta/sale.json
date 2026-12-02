@@ -1395,6 +1395,358 @@
       "main"
     ]
   },
+  "notifications.action.open_help": {
+    "explanation": "Button opening a help page from a notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.action.open_plugins": {
+    "explanation": "Button opening Plugins from a notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.action.open_settings": {
+    "explanation": "Button opening Settings from a notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.archive.empty": {
+    "explanation": "Text of the empty Archive.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.critical.ack": {
+    "explanation": "Button a manager presses to acknowledge a critical notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.critical.cashier": {
+    "explanation": "Line in the critical strip for a role that cannot open notifications.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.dismiss": {
+    "explanation": "Button moving a notification to the Archive.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.dismiss.aria": {
+    "explanation": "Accessible name of the Dismiss button, naming the notification.\n\nPlaceholders:\n- %s: the notification title",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.dismissed": {
+    "explanation": "Message shown in place of a dismissed notification, beside Undo.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.drawer.open_unread": {
+    "explanation": "Spoken name of the phone menu button when notifications are unread.\n\nPlaceholders:\n- %d: the number of unread notifications",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.empty.body": {
+    "explanation": "Text of the empty Inbox.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.empty.title": {
+    "explanation": "Heading of the empty Inbox.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.expires": {
+    "explanation": "Expiry date of a notification that has one.\n\nPlaceholders:\n- %s: the expiry date",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_available.body.android": {
+    "explanation": "Body of the update notification on an Android till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_available.body.blocked": {
+    "explanation": "Body of the update notification when automatic updates are blocked on this till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_available.body.can_update": {
+    "explanation": "Body of the update notification when this till can install the update itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_available.body.download": {
+    "explanation": "Body of the update notification when the update is installed by downloading it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_available.body.kiosk": {
+    "explanation": "Body of the update notification on a till that cannot install updates itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_available.title": {
+    "explanation": "Title of the update notification; %s is the new version, such as v0.36.3.\n\nPlaceholders:\n- %s: the new version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_release_notes.body": {
+    "explanation": "Body of the after-update notification; points to the release notes in Settings > About.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_release_notes.title": {
+    "explanation": "Title of the notification shown after an update; %s is the version, such as v0.36.2.\n\nPlaceholders:\n- %s: the installed version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.mark_read": {
+    "explanation": "Button on an unread notification that has no destination; marks it read.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.nav": {
+    "explanation": "Name of the bell in the navigation rail and the Menu tile; spoken when nothing is unread.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.nav.dot": {
+    "explanation": "Spoken name of the bell when only a suggestion dot is shown.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.nav.unread": {
+    "explanation": "Spoken name of the bell when something is unread.\n\nPlaceholders:\n- %d: the number of unread notifications",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.open": {
+    "explanation": "Button opening a message's link when the sender gave no label.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.pinned": {
+    "explanation": "Chip on a notification that stays at the top.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.read_all": {
+    "explanation": "Button that marks every unread notification read without dismissing any.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sender.cloud_notice": {
+    "explanation": "Sender shown on a message from Universal Till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sender.partner": {
+    "explanation": "Sender shown on a message from a partner.\n\nPlaceholders:\n- %s: the partner name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sender.sr": {
+    "explanation": "Screen-reader prefix before the sender of a notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sender.system": {
+    "explanation": "Sender shown on a notification the till raised itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sender.update": {
+    "explanation": "Sender shown on an update notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sev.critical": {
+    "explanation": "Severity word on a notification: critical.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sev.important": {
+    "explanation": "Severity word on a notification: important.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sev.info": {
+    "explanation": "Severity word on a notification: information.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.show_less": {
+    "explanation": "Button collapsing an expanded notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.show_more": {
+    "explanation": "Button expanding a long notification; also marks it read.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.tab.archive": {
+    "explanation": "Tab listing dismissed notifications.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.tab.inbox": {
+    "explanation": "Tab listing notifications that are not dismissed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.target.unavailable": {
+    "explanation": "Muted text shown where a notification's button would be when its destination cannot be opened here.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.title": {
+    "explanation": "Heading of the notification centre page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.undo": {
+    "explanation": "Button restoring a dismissed notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.unread": {
+    "explanation": "Chip on a notification that has not been opened.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "open_orders.age_days": {
     "explanation": "",
     "flags": "placeholders:\"%d\"",
@@ -2479,6 +2831,14 @@
   },
   "refund.error.method_exhausted": {
     "explanation": "Error shown on the refund screen when the sale's payments by the chosen method (e.g. card) have already been refunded so far that less is left than this return needs. Nothing is refunded or recorded; the cashier refunds the rest another way.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.error.other_refund_open": {
+    "explanation": "Error on the refund screen when the cashier starts a different refund (another payment, quantity or method) of a sale whose earlier card refund is still unconfirmed or not recorded. Tells the cashier nothing was refunded, to repeat the same refund from the refund screen, and if that is refused or the till has restarted since (only then is the refund listed there), to ask a manager to check Payments needing attention.",
     "flags": "",
     "labels": [],
     "lines": [

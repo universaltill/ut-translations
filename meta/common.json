@@ -147,6 +147,22 @@
       "0.34"
     ]
   },
+  "common.export.share_failed": {
+    "explanation": "Error notice after an export file could not be handed to the share sheet (the app can save files, this attempt failed). Tells the operator to try again or export a shorter date range.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "common.export.unavailable_here": {
+    "explanation": "Error notice when an export is tried in an app build that cannot save files yet (the native share sheet is switched off). States that nothing was exported and promises no workaround.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "common.keep_editing": {
     "explanation": "Dismiss button on the discard-unsaved-changes question: returns to the unsaved form.",
     "flags": "max-length:24",

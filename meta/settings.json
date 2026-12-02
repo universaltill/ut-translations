@@ -1780,6 +1780,14 @@
       "0.34"
     ]
   },
+  "nav.notifications": {
+    "explanation": "Label of the Notifications tile on the Menu page.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "nav.orders": {
     "explanation": "",
     "flags": "",
@@ -1928,6 +1936,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "page.title.delivery_board": {
+    "explanation": "Browser tab title of the delivery board (Online orders, Delivery view).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "page.title.fiscal_device": {
@@ -2082,6 +2098,14 @@
   },
   "page.title.notices": {
     "explanation": "Browser tab title of the Notices inbox page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "page.title.notifications": {
+    "explanation": "Browser title of the notification centre page.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -2403,6 +2427,14 @@
   },
   "pay.attention.empty": {
     "explanation": "Shown in the card after the last listed payment was dealt with.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.explain.approved_no_sale": {
+    "explanation": "Explain line on a listed card tap whose payment was confirmed (by the payment service or a manager) but whose sale was never saved because the till restarted; tells the manager to check the payment at the provider and refund it there only if it is not already refunded, and that new taps are not paused.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -6472,6 +6504,190 @@
       "0.34"
     ]
   },
+  "settings.fiscal_provider.blocked.export_first": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.blocked.open_sale": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.blocked.open_shift": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.blocked.open_transaction": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.changed": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.choose": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.confirm.pin": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.confirm.submit": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.confirm.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.current": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.fiskaltrust.name": {
+    "explanation": "English source for the hardware signing card screens (ut-docs#7349). Never claims compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.fiskaly.name": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.hardware.desc": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.hardware.name": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.hardware.needs_main_till": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.hardware.unavailable_build": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.intro": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.none.desc": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.none.name": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.not_available": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.satellite_readonly": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.shadow_notice": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.fiscal_signer.missing.install_btn": {
     "explanation": "",
     "flags": "",
@@ -10207,6 +10423,38 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.user_sync.enable": {
+    "explanation": "Checkbox label that switches sign-out of changed users on other tills on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.user_sync.help": {
+    "explanation": "Help text of that card: what it does when a PIN, role or active state changes on the main till, that it is off by default, and that an offline till catches up on its next sync.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.user_sync.save": {
+    "explanation": "Save button of that Settings card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.user_sync.title": {
+    "explanation": "Heading of the Settings card that switches sign-out of changed users on other tills on or off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.value": {

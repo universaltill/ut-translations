@@ -592,6 +592,14 @@
       "0.34"
     ]
   },
+  "catalog.add_btn": {
+    "explanation": "Accessible name and tooltip of the icon-only + button that opens the new-entry form on the catalog page; neutral for every shop type (items, services). Verb only, no noun.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "catalog.add_item_btn": {
     "explanation": "",
     "flags": "",

@@ -1407,7 +1407,15 @@
     ]
   },
   "permissions.action.notices.view": {
-    "explanation": "Name of the permission that lets a role see the Notices bell and inbox, and mark notices read or acknowledged.",
+    "explanation": "Name of the old Notices permission. Migration 139 renames it to Notifications; the label stays only for a grant a replica pulled from a main still on an older version, so the permissions page shows a name instead of a raw key.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "permissions.action.notifications.view": {
+    "explanation": "Name of the permission that lets a role see the notification bell and centre, and mark notifications read, dismissed or acknowledged.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -1621,8 +1629,8 @@
       "0.34"
     ]
   },
-  "permissions.action_desc.notices.view": {
-    "explanation": "One-line description of the Notices permission on the Permissions page.",
+  "permissions.action_desc.notifications.view": {
+    "explanation": "One-line description of the Notifications permission on the Permissions page.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -2872,6 +2880,22 @@
       "0.34"
     ]
   },
+  "users.deactivate_confirm": {
+    "explanation": "Question asked before Deactivate in the Edit user dialog; the verb button is 'Deactivate'.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "users.edit_title": {
+    "explanation": "Title of the Users dialog when an existing user is opened from the list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "users.error.create": {
     "explanation": "",
     "flags": "",
@@ -2990,11 +3014,10 @@
     ]
   },
   "users.new.submit": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -3017,12 +3040,19 @@
     ]
   },
   "users.new_pin": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
+    ]
+  },
+  "users.pin_label": {
+    "explanation": "Visible label of the PIN field in the Edit user dialog (the field keeps no placeholder-only meaning).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "users.pin_set": {
@@ -3041,6 +3071,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "users.promote_confirm": {
+    "explanation": "Question asked before Promote to super admin; the verb button is 'Promote to super admin'.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "users.promote_hint": {
+    "explanation": "Warning above the Promote to super admin button in the Edit user dialog.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "users.promote_super_admin": {
@@ -3095,6 +3141,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "users.search_placeholder": {
+    "explanation": "Placeholder and accessible name of the search box above the Users list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "users.set_pin": {

@@ -36,11 +36,10 @@
     ]
   },
   "bluetoothdevices.candidates_heading": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -89,6 +88,14 @@
       "0.34"
     ]
   },
+  "bluetoothdevices.device_title": {
+    "explanation": "Title of the Bluetooth dialog when a paired device is opened from the list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "bluetoothdevices.disconnected": {
     "explanation": "",
     "flags": "",
@@ -105,6 +112,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "bluetoothdevices.forget_confirm": {
+    "explanation": "Question asked before Forget in the Bluetooth device dialog; the verb button is 'Forget'.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "bluetoothdevices.forget_error": {
@@ -215,6 +230,14 @@
       "0.34"
     ]
   },
+  "bluetoothdevices.new": {
+    "explanation": "Accessible name of the + button and title of the pair-mode dialog on the Bluetooth devices screen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "bluetoothdevices.no_devices_found": {
     "explanation": "",
     "flags": "",
@@ -231,6 +254,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "bluetoothdevices.none_paired_tap_plus": {
+    "explanation": "Empty state of the paired Bluetooth devices list when the + button works (when it is disabled the plain 'none paired' text is used instead).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "bluetoothdevices.not_found": {
@@ -279,11 +310,10 @@
     ]
   },
   "bluetoothdevices.paired_heading": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -357,6 +387,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "bluetoothdevices.search_placeholder": {
+    "explanation": "Placeholder and accessible name of the search box above the paired Bluetooth devices list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "bluetoothdevices.title": {
@@ -629,6 +667,86 @@
   },
   "status.catalog_conflicts.title": {
     "explanation": "Tooltip of the status-bar chip about replaced offline catalogue changes. 'Manage shop' is the cloud portal's section name and 'my.universaltill.com' its address; keep both as is. The ✕ is the chip's close button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.catalog_sync.adopting": {
+    "explanation": "Status-bar chip while this till copies its catalog to the cloud portal. One line in a narrow pill, cut off with an ellipsis, so keep it brief. 'Manage shop' is the cloud portal's section name; keep it as is.",
+    "flags": "max-length:36",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.catalog_sync.adopting_progress": {
+    "explanation": "Status-bar chip with progress while the catalog is copied. {done} and {total} are row counts (items + categories + tax codes); keep both numbers and keep it short, it is cut off with an ellipsis.",
+    "flags": "max-length:40, placeholders:\"{done}\":\"{total}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.catalog_sync.adopting_title": {
+    "explanation": "Tooltip of the copying chip. 'Manage shop' is the cloud portal's section name; keep it as is.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.catalog_sync.dismiss": {
+    "explanation": "Accessible name and tooltip of the close button (a cross) on the copy-catalog status-bar chips. Short.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.catalog_sync.handover": {
+    "explanation": "Status-bar chip shown after the plan stopped including cloud catalog management: an instruction to edit items on this till again, not a status. One line, brief.",
+    "flags": "max-length:36",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.catalog_sync.handover_title": {
+    "explanation": "Tooltip of the chip telling the shop to edit items on this till again. 'Manage shop' is the cloud portal's section name; keep it as is. The ✕ is the chip's close button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.catalog_sync.refused_plural": {
+    "explanation": "Status-bar chip: how many items (also categories and tax codes) could not be copied to the cloud portal ({count} is the number; plural forms per language). 'items' is the plain word for all three. One line, brief.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.catalog_sync.refused_title": {
+    "explanation": "Tooltip of the not-copied chip. 'Manage shop' is the cloud portal's section name and 'my.universaltill.com' its address; keep both as is. The ✕ is the chip's close button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.catalog_sync.waiting": {
+    "explanation": "Status-bar chip when the cloud portal is not ready to take the catalog yet and the till will try again by itself. One line, brief.",
+    "flags": "max-length:36",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.catalog_sync.waiting_title": {
+    "explanation": "Tooltip of the waiting chip. 'Manage shop' is the cloud portal's section name; keep it as is.",
     "flags": "",
     "labels": [],
     "lines": [

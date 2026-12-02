@@ -70,6 +70,7 @@
   "barcode.symbology.UPCA": "UPC-A",
   "barcode.symbology.UPCE": "UPC-E",
   "catalog.active": "Active",
+  "catalog.add_btn": "Add",
   "catalog.add_item_btn": "Add item",
   "catalog.add_photo": "Add photo",
   "catalog.age_restricted": "Age restricted (ID check at the till)",
