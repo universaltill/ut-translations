@@ -1434,11 +1434,10 @@
     ]
   },
   "status.update_failed": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -1449,6 +1448,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "status.update_not_finished": {
+    "explanation": "Status-bar update button label after an update attempt failed. Tapping it starts the update again; the reason is shown in the banner. Short, one line: the status-bar chip does not wrap and clips beyond about 34 characters at phone width.",
+    "flags": "max-length:34",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "status.update_now": {
@@ -3647,6 +3654,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tills.pairing.error.queue_full": {
+    "explanation": "Shown on a joining till when the main till already holds the most pending pair requests it keeps (20); says where to answer them.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tills.pairing.error.refused": {

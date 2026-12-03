@@ -309,6 +309,22 @@
       "main"
     ]
   },
+  "backoffice.problems.main_restored_resending.next": {
+    "explanation": "Back office, Recent problems card: next step for the re-send after a main-till restore; nothing to do, the message clears by itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.problems.main_restored_resending.reason": {
+    "explanation": "Back office, Recent problems card: plain reason when this additional till learned that the main till was restored from an older backup and is sending its recent sales again.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "backoffice.problems.next_label": {
     "explanation": "Back office, Recent problems card: label before the suggested next step of a problem, followed by the step sentence.",
     "flags": "",
@@ -7034,6 +7050,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "items.more.hint": {
+    "explanation": "One small line inside the opened More item tools fold-out on the Items page, above the tucked-away sections. It tells the shop owner why they are here and that nothing is switched off. It may be about one section or several, so avoid a wording that needs a plural.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "items.more.label": {
+    "explanation": "Label of the fold-out at the end of the section list on the Items page. It holds the sections (for example Modifiers, Option sets) that the shop type template tucked away. {count} is how many sections are inside, shown as a number in brackets. The same words are used open and closed. Keep it short: it sits in a narrow side list.",
+    "flags": "max-length:40, placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "items.option_sets.name": {

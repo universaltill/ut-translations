@@ -198,8 +198,8 @@
     ]
   },
   "basket.col.price": {
-    "explanation": "",
-    "flags": "",
+    "explanation": "Column heading above the unit prices in the sell-screen basket. Shown in capitals in a narrow column (about 4rem); keep it one short word. A longer word is cut off with an ellipsis.",
+    "flags": "max-length:8",
     "labels": [],
     "lines": [
       "main",
@@ -216,8 +216,8 @@
     ]
   },
   "basket.col.total": {
-    "explanation": "",
-    "flags": "",
+    "explanation": "Column heading above the line totals in the sell-screen basket. Shown in capitals in a narrow column (about 4rem); keep it one short word. A longer word is cut off with an ellipsis.",
+    "flags": "max-length:8",
     "labels": [],
     "lines": [
       "main",
@@ -3665,9 +3665,17 @@
       "main"
     ]
   },
-  "tap.reader.till_id.help": {
-    "explanation": "Help line under the main till's id: when to use it.",
+  "tap.reader.till_id.auto": {
+    "explanation": "Muted line in the Phone card readers box: a phone normally finds the main till by itself.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reader.till_id.details": {
+    "explanation": "Summary of the closed Details section in the Phone card readers box that holds the till id.",
+    "flags": "max-length:20",
     "labels": [],
     "lines": [
       "main"
@@ -3675,6 +3683,14 @@
   },
   "tap.reader.till_id.label": {
     "explanation": "Label before the main till's id on the Tills page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reader.till_id.manual": {
+    "explanation": "Help line inside Details: when to type the till id by hand on a phone.",
     "flags": "",
     "labels": [],
     "lines": [

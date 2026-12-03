@@ -1156,6 +1156,14 @@
       "main"
     ]
   },
+  "elevation.summary.shop_details": {
+    "explanation": "Manager PIN prompt summary when a cashier saves the Settings Shop details card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "elevation.summary.shop_type": {
     "explanation": "",
     "flags": "placeholders:\"%s\"",

@@ -311,6 +311,7 @@
   "plugins.store.action.download": "Download",
   "plugins.store.action.install": "Install",
   "plugins.store.all": "All",
+  "plugins.store.appstore_note": "This app offers themes and language packs. Card payments with Stripe and SumUp are built in: turn them on under Plugins.",
   "plugins.store.browse": "Browse by category",
   "plugins.store.catalog_error": "catalog unavailable (offline?)",
   "plugins.store.content_guidelines": "Marketplace content guidelines",

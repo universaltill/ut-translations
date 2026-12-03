@@ -131,6 +131,7 @@
   "elevation.summary.sale_discount": "Raise the sale discount from %s to %s.",
   "elevation.summary.setting_upsert": "Set the setting \"%s\" to \"%s\".",
   "elevation.summary.shift_slip_print": "Print the shift close slip for %s.",
+  "elevation.summary.shop_details": "Save the shop's town or city and contact details.",
   "elevation.summary.shop_type": "Change the shop type to %s.",
   "elevation.summary.staff_languages": "Set the languages shown to staff to: %s",
   "elevation.summary.store_name": "Rename the shop to \"%s\".",

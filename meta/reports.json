@@ -2256,9 +2256,25 @@
       "main"
     ]
   },
+  "reports.tips.payee_forbidden": {
+    "explanation": "Refusal when the user lacks the worker allocation permission for the tips payee or suggestion request.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.tips.payee_former_name": {
     "explanation": "Name stored in place of a removed payout-only worker's name; %s is a short code from its id.\n\nPlaceholders:\n- %s: a short code",
     "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_key_held": {
+    "explanation": "Refusal when a till login user already holds the payee key for the name of a new payee.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"

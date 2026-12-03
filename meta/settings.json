@@ -3233,46 +3233,6 @@
       "0.34"
     ]
   },
-  "registration.notice.availability": {
-    "explanation": "Fifth paragraph: selling never waits for the cloud. checkin-notice-v2; legal text.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
-  "registration.notice.body": {
-    "explanation": "First paragraph: what the till sends each start and on updates or plugin changes. checkin-notice-v2; legal text, translate faithfully, do not add or remove a data item.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
-  "registration.notice.controller": {
-    "explanation": "Last paragraph: who is responsible for the data (company name and number stay as written). checkin-notice-v2; legal text.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
-  "registration.notice.fields": {
-    "explanation": "Second paragraph: what is never sent. checkin-notice-v2; legal text.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
   "registration.notice.prompt": {
     "explanation": "Status-bar link on a till set up before the notice existed; opens Settings, Privacy, where the notice is shown. Keep it short.",
     "flags": "max-length:32",
@@ -3281,8 +3241,8 @@
       "main"
     ]
   },
-  "registration.notice.purpose": {
-    "explanation": "Third paragraph: why we use it and the legitimate-interest basis. checkin-notice-v2; legal text.",
+  "registration.notice.v3.availability": {
+    "explanation": "Selling never waits for the cloud. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
     "flags": "",
     "labels": [
       "legal"
@@ -3291,8 +3251,8 @@
       "main"
     ]
   },
-  "registration.notice.retention": {
-    "explanation": "Fourth paragraph: how long the data and the connecting address are kept. checkin-notice-v2; legal text.",
+  "registration.notice.v3.body": {
+    "explanation": "First paragraph: what the till sends and when. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
     "flags": "",
     "labels": [
       "legal"
@@ -3301,8 +3261,8 @@
       "main"
     ]
   },
-  "registration.notice.stop_hint": {
-    "explanation": "Sixth paragraph: how to stop, the person rights, the right to complain to the data protection authority, and the support email. checkin-notice-v2; legal text.",
+  "registration.notice.v3.controller": {
+    "explanation": "Who is responsible for the data (company name and number stay as written). checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
     "flags": "",
     "labels": [
       "legal"
@@ -3311,8 +3271,58 @@
       "main"
     ]
   },
-  "registration.notice.title": {
-    "explanation": "Heading of the notice (setup wizard last screen, Settings Privacy card) that says what the till sends to Universal Till. Owner-approved checkin-notice-v2 text; legal text, translate faithfully.",
+  "registration.notice.v3.fields": {
+    "explanation": "Second paragraph: the shop details are sent only while shared, and what is never sent. 'Settings > Shop details' must match the card title settings.shop_details.title. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "registration.notice.v3.purpose": {
+    "explanation": "Why we use it and the legitimate-interest basis. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "registration.notice.v3.required": {
+    "explanation": "Third paragraph: the four values setup requires. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "registration.notice.v3.retention": {
+    "explanation": "How long the data is kept. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "registration.notice.v3.stop_hint": {
+    "explanation": "The right to object, the stop switch, the person rights, the right to complain and the support email. 'Settings > Privacy' and 'Send usage facts' must match settings.privacy.title and settings.registration.send_usage_facts. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "registration.notice.v3.title": {
+    "explanation": "Heading of the notice (setup wizard last screen, Settings Privacy and Shop details cards, the Name your shop page) that says what the till sends to Universal Till. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
     "flags": "",
     "labels": [
       "legal"
@@ -8845,6 +8855,80 @@
       "0.34"
     ]
   },
+  "settings.shop_details.help": {
+    "explanation": "Help line under the Shop details card title.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.remove_hint": {
+    "explanation": "Muted hint on the Shop details card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_off": {
+    "explanation": "Status line: not shared.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_pending": {
+    "explanation": "Status line: shared on the till, not yet sent.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_shared": {
+    "explanation": "Status line of the Shop details card while the details are shared and the cloud has them. The placeholder is a date and time already formatted for the language.\n\nPlaceholders:\n- %s: the date and time sharing was turned on, already formatted",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_stopped": {
+    "explanation": "Extra status line while the stop switch is off. Must match settings.registration.send_usage_facts and settings.privacy.title.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_withdrawing": {
+    "explanation": "Status line: unticked, the deletion is not yet confirmed by the cloud.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.title": {
+    "explanation": "Title of the Settings card with the town or city and the shop's contact details. Must match 'Settings > Shop details' in registration.notice.fields.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.unshare_confirm": {
+    "explanation": "Says what unticking does, on the Shop details card. shop-details-notice-v1 (ADR-0238, legal record #7716 s.6a); legal text beside the opt-out tick, translate faithfully. Never translate as consent or \"I agree\".",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.shop_type.change_button": {
     "explanation": "Button on the Settings Shop type card that starts changing the shop type.",
     "flags": "",
@@ -9252,6 +9336,14 @@
       "main"
     ]
   },
+  "settings.template.preview.group_hidden_items": {
+    "explanation": "Heading in the shop type change review, above the list of Items page sections that will be tucked into the More item tools fold-out. Use the same words for \"More item tools\" as in items.more.label, without the number.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.template.preview.group_kept": {
     "explanation": "Heading of the list of values the shop set itself, which a shop type change keeps.",
     "flags": "",
@@ -9262,6 +9354,14 @@
   },
   "settings.template.preview.group_shown": {
     "explanation": "Heading of the list of tiles and settings that will be shown after a shop type change.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.group_shown_items": {
+    "explanation": "Heading in the shop type change review, above the list of Items page sections that will leave the More item tools fold-out and show in the main section list again.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -10212,6 +10312,22 @@
       "main"
     ]
   },
+  "settings.update.error.checksums_unreachable_plural": {
+    "explanation": "Banner after Update now failed: the till could not download the update's signed checksum file (the safety check it verifies the update with), even after retrying ({count} = tries; plural forms per language). The till keeps selling. A sentence saying when it tries again follows.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.error.download_unreachable_plural": {
+    "explanation": "Banner after Update now failed: the till could not finish downloading the update file, even after retrying and resuming ({count} = tries; plural forms per language). The till keeps selling. A sentence saying when it tries again follows.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.update.error.failed": {
     "explanation": "Generic message when installing an update failed for any reason without a more specific message; the details go to the till's log.",
     "flags": "max-length:120",
@@ -10223,6 +10339,30 @@
   "settings.update.error.newer_data": {
     "explanation": "Shown when an in-app update is refused because the till runs a test (pre-release/nightly/hand-built) build and the release may be older than its database. Must never suggest deleting or resetting data.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.error.release_unreachable_plural": {
+    "explanation": "Banner after Update now failed: the till could not read the release information from the update server, even after retrying ({count} is how many tries it made; plural forms per language). The till keeps selling. A sentence saying when it tries again follows.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.error.retry_manual": {
+    "explanation": "Second sentence of an update-failure banner when nothing will retry by itself (automatic updates off, an additional till, or a development build). It points at the status-bar update button, whose label changes after a failure, so it does not quote a label.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.error.retry_nightly": {
+    "explanation": "Second sentence of an update-failure banner when automatic updates are on: the till tries again in its nightly update window.\n\nPlaceholders:\n- %s: start of this till's nightly update window, HH:MM\n- %s: end of that window, HH:MM",
+    "flags": "max-length:120, placeholders:\"%s\"",
     "labels": [],
     "lines": [
       "main"

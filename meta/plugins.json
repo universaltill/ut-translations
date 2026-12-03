@@ -2711,6 +2711,14 @@
       "0.34"
     ]
   },
+  "plugins.store.appstore_note": {
+    "explanation": "One muted line in the header of the Plugin Store on the App Store build, which lists only themes and language packs. Tells the shop owner that card payments are built in and where to turn them on (Plugins). No price, plan or purchase wording on this surface.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.store.browse": {
     "explanation": "",
     "flags": "",
