@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-01T16:21:48Z",
-  "source_commit": "1b05077f83b4f61b8de88eee0d1443fbfa3bb6c6",
+  "generated_at": "2026-12-04T09:13:01Z",
+  "source_commit": "515b2c60fc66a0ac300856276f62b5e9de646993",
   "locales": [
     {
       "code": "ar",
@@ -43,7 +43,7 @@
       "english_name": "German",
       "native_name": "Deutsch",
       "published": false,
-      "reason": "website: coverage 0.87 below 0.9",
+      "reason": "website: coverage 0.86 below 0.9",
       "human_reviewed": false,
       "machine_label": true,
       "review_verified": false,
@@ -51,19 +51,20 @@
       "surfaces": {
         "website": {
           "published": false,
-          "approved": 380,
+          "approved": 379,
           "total": 557,
-          "coverage": 0.8656,
+          "coverage": 0.8633,
           "core_ok": false,
           "omitted_broken": 0,
           "omitted_legal": 118,
           "omitted": {
-            "review_no_approval": 2
+            "review_no_approval": 2,
+            "stale_source": 1
           },
           "legal_approved": false,
           "legal_keys": 118,
           "review_verified": true,
-          "reason": "coverage 0.87 below 0.9"
+          "reason": "coverage 0.86 below 0.9"
         }
       }
     },
@@ -335,14 +336,15 @@
       "surfaces": {
         "website": {
           "published": false,
-          "approved": 308,
+          "approved": 307,
           "total": 557,
-          "coverage": 0.7016,
+          "coverage": 0.6993,
           "core_ok": false,
           "omitted_broken": 0,
           "omitted_legal": 118,
           "omitted": {
-            "review_self_approved": 78
+            "review_self_approved": 78,
+            "stale_source": 1
           },
           "legal_approved": false,
           "legal_keys": 118,
@@ -368,13 +370,15 @@
       "surfaces": {
         "website": {
           "published": false,
-          "approved": 322,
+          "approved": 321,
           "total": 557,
-          "coverage": 0.7335,
+          "coverage": 0.7312,
           "core_ok": false,
           "omitted_broken": 0,
           "omitted_legal": 118,
-          "omitted": {},
+          "omitted": {
+            "stale_source": 1
+          },
           "legal_approved": false,
           "legal_keys": 118,
           "review_verified": true,
