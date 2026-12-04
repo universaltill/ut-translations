@@ -2881,6 +2881,14 @@
       "0.34"
     ]
   },
+  "refund.error.already_refunded": {
+    "explanation": "Notice on the refund screen when the cashier submits a refund form that already became a recorded return (for example after going Back to it, or tapping Refund again once the first refund finished). Nothing was refunded again; the screen reloads and tells the cashier to check what is left to refund below.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.error.already_sent": {
     "explanation": "Error on the refund screen when the cashier sends the same refund again and the card provider already sent it back (it is still being recorded, or a manager has already handled it). Tells the cashier not to refund again and where to check.",
     "flags": "",
@@ -3014,6 +3022,14 @@
       "main"
     ]
   },
+  "refund.error.restart_unconfirmed": {
+    "explanation": "Error on the refund screen when a refund was being sent to the card provider while the till restarted, so it is not known whether the money went back. Tells the cashier not to refund again and that a manager must check Payments needing attention.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.error.server": {
     "explanation": "",
     "flags": "",
@@ -3098,6 +3114,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "refund.sending": {
+    "explanation": "Refund screen: short status text next to the disabled Refund button while the refund request is being sent.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "refund.submit": {

@@ -5303,8 +5303,8 @@
     ]
   },
   "settings.diagnostics.log_off": {
-    "explanation": "",
-    "flags": "",
+    "explanation": "Diagnostic mode card, shown instead of a log folder on devices that write no log file (Android, iOS): says the device keeps recent events in memory and how to send them to support.",
+    "flags": "max-length:260",
     "labels": [],
     "lines": [
       "main",
@@ -5345,6 +5345,38 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.diagnostics.ring_copy": {
+    "explanation": "Button that copies the recent warnings and errors list to the clipboard.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.ring_empty": {
+    "explanation": "Shown when the in-memory recent events list is empty.",
+    "flags": "max-length:70",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.ring_heading": {
+    "explanation": "Heading above the list of recent warnings and errors on the Diagnostic mode card.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.ring_note": {
+    "explanation": "Explains what the recent events list holds (time, level, area, short problem type) and that it holds no customer or sales data.",
+    "flags": "max-length:220",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.diagnostics.session_id": {
@@ -9376,7 +9408,7 @@
     ]
   },
   "settings.shop_details.status_not_collected": {
-    "explanation": "Status line: sharing is ticked, but Universal Till's cloud does not collect shop details yet and holds none from this shop. Must not say shared or stored. 'main till' is the shop's main till, as in settings.shop_details.unshare_confirm.",
+    "explanation": "Status line: sharing is ticked, but Universal Till's cloud does not collect these details yet and does not keep what the main till sends. Must not say shared or stored, and must not say the cloud holds nothing from this shop (it holds the city and country). 'main till' is the shop's main till, as in settings.shop_details.unshare_confirm.",
     "flags": "",
     "labels": [],
     "lines": [
