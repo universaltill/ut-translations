@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T09:13:01Z",
-  "source_commit": "515b2c60fc66a0ac300856276f62b5e9de646993",
+  "generated_at": "2026-12-04T18:09:34Z",
+  "source_commit": "aed4d5d900872e424d663924c65c3c40d65f8f76",
   "locales": [
     {
       "code": "ar",
@@ -58,8 +58,7 @@
           "omitted_broken": 0,
           "omitted_legal": 118,
           "omitted": {
-            "review_no_approval": 2,
-            "stale_source": 1
+            "review_no_approval": 2
           },
           "legal_approved": false,
           "legal_keys": 118,
@@ -343,8 +342,7 @@
           "omitted_broken": 0,
           "omitted_legal": 118,
           "omitted": {
-            "review_self_approved": 78,
-            "stale_source": 1
+            "review_self_approved": 78
           },
           "legal_approved": false,
           "legal_keys": 118,
@@ -376,9 +374,7 @@
           "core_ok": false,
           "omitted_broken": 0,
           "omitted_legal": 118,
-          "omitted": {
-            "stale_source": 1
-          },
+          "omitted": {},
           "legal_approved": false,
           "legal_keys": 118,
           "review_verified": true,
