@@ -133,6 +133,32 @@
       "0.34"
     ]
   },
+  "issuereport.contact_email_hint": {
+    "explanation": "Privacy line under the optional email field of the bug-report panel: why the address is asked for, that it is kept only with the report, never used for marketing, and deleted when the shop's cloud data is deleted. Legal record ut-docs legal-reviews/2026-12-03-bug-report-contact-email-7815.md.",
+    "flags": "max-length:200",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "issuereport.contact_email_invalid": {
+    "explanation": "Inline error under the bug-report email field when the address is not valid; says how to fix it or skip the field.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "issuereport.contact_email_label": {
+    "explanation": "Label of the optional email field in the bug-report panel; the field is prefilled with the shop email.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "issuereport.description_required": {
     "explanation": "",
     "flags": "",
@@ -187,20 +213,18 @@
     ]
   },
   "issuereport.mic_error": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "issuereport.my_reports.attached_audio": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -546,6 +570,14 @@
       "0.34"
     ]
   },
+  "issuereport.status.failing_reason.rejected": {
+    "explanation": "Reason line on My reports for a report the cloud refused for good (an old voice-only report). Says it will not be retried.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "issuereport.status.filed": {
     "explanation": "",
     "flags": "",
@@ -601,11 +633,10 @@
     ]
   },
   "issuereport.status.transcribing": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -664,38 +695,34 @@
     ]
   },
   "issuereport.voice_label": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "issuereport.voice_record": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "issuereport.voice_stop": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "issuereport.voice_unsupported": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   }

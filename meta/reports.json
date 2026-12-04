@@ -2280,6 +2280,14 @@
       "main"
     ]
   },
+  "reports.tips.payee_main_till_unreachable": {
+    "explanation": "Shown under the Create payee button on a till that follows a main till when the main till could not be reached, or runs an older version, so the payee was not created anywhere.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.tips.payee_manage_failed": {
     "explanation": "Shown when correcting or removing a payout-only worker failed.",
     "flags": "",
@@ -2382,14 +2390,6 @@
     "labels": [
       "legal"
     ],
-    "lines": [
-      "main"
-    ]
-  },
-  "reports.tips.payee_replica_use_primary": {
-    "explanation": "Shown next to the Create payee button on a till that follows a main till: payout-only workers are created on the main till and sync to this one.",
-    "flags": "",
-    "labels": [],
     "lines": [
       "main"
     ]
@@ -2908,6 +2908,14 @@
       "0.34"
     ]
   },
+  "reports.zpaper.annotation": {
+    "explanation": "Printed end-of-day (Z) report on the receipt printer: footer line with the free-text note the manager typed when closing. The placeholder is that note (up to 200 characters).\n\nPlaceholders:\n- %s: the note typed at close",
+    "flags": "max-length:20, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.zpaper.articles_more": {
     "explanation": "Printed end-of-day (Z) report on the receipt printer: after the top items when the list is cut short; the full list is on the screen.\n\nPlaceholders:\n- %d: how many more items are not printed (a number)",
     "flags": "max-length:42, placeholders:\"%d\"",
@@ -3178,6 +3186,14 @@
       "0.34"
     ]
   },
+  "reports.zpaper.generated_by": {
+    "explanation": "Printed end-of-day (Z) report on the receipt printer: footer line naming who generated the close. The placeholder is a person name or user id.\n\nPlaceholders:\n- %s: name of the person who generated the report",
+    "flags": "max-length:20, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.zpaper.late_cleared": {
     "explanation": "Printed Z report, recorded-late section: indented row label with the count of baskets cleared before payment on one till and received late; their amount follows (not on reports printed before this was recorded).\n\nPlaceholders:\n- %d: number of late cleared baskets from this till",
     "flags": "max-length:20, placeholders:\"%d\"",
@@ -3293,6 +3309,22 @@
       "main"
     ]
   },
+  "reports.zpaper.period": {
+    "explanation": "Printed end-of-day (Z) or shift (X) report on the receipt printer: period line of a close-to-close report. The placeholders are two ISO-8601 timestamps (about 25 characters each); a longer line wraps onto the next paper line.\n\nPlaceholders:\n- %s: start of the period\n- %s: end of the period",
+    "flags": "max-length:24, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.zpaper.period_to": {
+    "explanation": "Printed end-of-day (Z) or shift (X) report on the receipt printer: period line of the till's first-ever close, which has no start. The placeholder is the ISO-8601 end timestamp (about 25 characters).\n\nPlaceholders:\n- %s: end of the period",
+    "flags": "max-length:24, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.zpaper.receipts_range": {
     "explanation": "Printed end-of-day (Z) report on the receipt printer: the first and last receipt numbers in this period. Also printed on the X report (Shifts page).\n\nPlaceholders:\n- %s: the first receipt number\n- %s: the last receipt number",
     "flags": "placeholders:\"%s\"",
@@ -3337,7 +3369,7 @@
     ]
   },
   "reports.zpaper.stornos_note": {
-    "explanation": "Printed end-of-day (Z) report on the receipt printer: explanation in brackets after the fixed German heading STORNOS. At most 31 characters: the whole line must fit 42.",
+    "explanation": "Printed end-of-day (Z) report on the receipt printer: explanation in brackets after the VOIDS heading (reports.zpaper.voids_title). At most 31 characters: the whole line must fit 42.",
     "flags": "max-length:31",
     "labels": [],
     "lines": [
@@ -3372,6 +3404,14 @@
       "0.34"
     ]
   },
+  "reports.zpaper.voids_title": {
+    "explanation": "Printed end-of-day (Z) report on the receipt printer: heading of the section listing sales voided after completion. The placeholder is filled with the short explanation (reports.zpaper.stornos_note). The whole line must fit 42 characters.\n\nPlaceholders:\n- %s: the short explanation in brackets, reports.zpaper.stornos_note",
+    "flags": "max-length:13, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.zpaper.vouchers_adjusted": {
     "explanation": "Printed end-of-day (Z) report on the receipt printer: gift voucher balances corrected by a manager. Printed as a row label in a 20-character column before an amount; a longer label is cut short on paper.\n\nPlaceholders:\n- %d: the number of corrections",
     "flags": "max-length:20, placeholders:\"%d\"",
@@ -3391,7 +3431,7 @@
     ]
   },
   "reports.zpaper.vouchers_issued": {
-    "explanation": "Printed end-of-day (Z) report on the receipt printer: gift vouchers sold in this period, under the fixed heading GUTSCHEINE. Printed as a row label in a 20-character column before an amount; a longer label is cut short on paper.\n\nPlaceholders:\n- %d: the number of vouchers",
+    "explanation": "Printed end-of-day (Z) report on the receipt printer: gift vouchers sold in this period, under the GIFT VOUCHERS heading (reports.zpaper.vouchers_title). Printed as a row label in a 20-character column before an amount; a longer label is cut short on paper.\n\nPlaceholders:\n- %d: the number of vouchers",
     "flags": "max-length:20, placeholders:\"%d\"",
     "labels": [],
     "lines": [
@@ -3406,6 +3446,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "reports.zpaper.vouchers_title": {
+    "explanation": "Printed end-of-day (Z) report on the receipt printer: heading of the gift voucher section (vouchers issued, redeemed, imported, adjusted).",
+    "flags": "max-length:42",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   }
 }

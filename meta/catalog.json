@@ -2437,6 +2437,14 @@
       "0.34"
     ]
   },
+  "catalog.image.gallery_hint": {
+    "explanation": "Hint under the read-only gallery on the catalog Item image tab: the pictures beyond the first are edited on the shop's online account, not on the till. Keep the web address unchanged.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "catalog.image.original": {
     "explanation": "",
     "flags": "",

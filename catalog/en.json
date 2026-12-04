@@ -276,6 +276,7 @@
   "catalog.image.bg_white": "White",
   "catalog.image.cutout_no_subject": "No product found in the photo. Try again with the product in the middle, or use the photo as it is.",
   "catalog.image.cutout_unavailable": "Background removal isn't available right now. You can use the photo as it is.",
+  "catalog.image.gallery_hint": "Add and order pictures on my.universaltill.com.",
   "catalog.image.original": "Original",
   "catalog.image.remove_background": "Remove background",
   "catalog.image.removing": "Removing background…",

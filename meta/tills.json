@@ -1222,6 +1222,54 @@
       "0.34"
     ]
   },
+  "status.gallery.failed_plural": {
+    "explanation": "Status-bar chip: some extra item pictures failed to download ({count} is how many; plural forms per language). Short, one line.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.gallery.paused_disk": {
+    "explanation": "Status-bar chip: downloading extra item pictures is paused because this till's disk is nearly full. It resumes by itself. Short, one line.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.gallery.paused_memory": {
+    "explanation": "Status-bar chip: downloading extra item pictures is paused because this till is short of memory. It resumes by itself. Short, one line.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.gallery.syncing": {
+    "explanation": "Status-bar chip while extra item pictures download in the background. {done} is how many are stored, {total} how many this round has. Short, one line.",
+    "flags": "placeholders:\"{done}\":\"{total}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.gallery.title": {
+    "explanation": "Tooltip of the status-bar chip about the extra item pictures that download in the background. Opens Settings, Diagnostics.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.gallery.waiting_offline": {
+    "explanation": "Status-bar chip: extra item pictures are waiting because the cloud cannot be reached. They download by themselves when the connection is back. Short, one line.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "status.language_pack_update_available": {
     "explanation": "",
     "flags": "",

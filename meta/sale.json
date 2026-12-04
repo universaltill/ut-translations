@@ -1110,6 +1110,134 @@
       "0.34"
     ]
   },
+  "gallery.close": {
+    "explanation": "Accessible name of the icon-only Close button of the gallery viewer frame on the sale screen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.counter": {
+    "explanation": "Position counter under the picture gallery viewer, for example '2 / 4'. {position} is the current picture number, {total} how many pictures there are. Keep it short; the digits follow the language's own numerals.",
+    "flags": "placeholders:\"{position}\":\"{total}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.downloading_tile": {
+    "explanation": "Text shown in the gallery viewer in place of a picture that this till is still downloading in the background.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.empty": {
+    "explanation": "Shown in the gallery viewer when the item has no pictures (for example it was changed meanwhile).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.failed_tile": {
+    "explanation": "Text shown in the gallery viewer in place of a picture that failed to download, or that could not be shown.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.frame_label": {
+    "explanation": "Accessible name of the gallery viewer's frame on the sale screen (a dialog that is not modal).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.next": {
+    "explanation": "Accessible name of the icon-only Next button of the gallery viewer (it shows an arrow, no text).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.not_here_tile": {
+    "explanation": "Text shown in the gallery viewer in place of a picture that is not stored on this till (removed to save space, or not synced yet). It is downloaded again when online.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.open_larger": {
+    "explanation": "Accessible name of the icon-only button that makes the gallery viewer fill the whole screen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.paused_tile": {
+    "explanation": "Text on a picture of the gallery viewer that is not on this till yet while downloads are paused because the till is low on disk space or memory.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.photos_n": {
+    "explanation": "Button on a variant row of the catalog item screen that opens that variant's own pictures. {count} is the number of pictures.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.prev": {
+    "explanation": "Accessible name of the icon-only Previous button of the gallery viewer (it shows an arrow, no text).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.retry": {
+    "explanation": "Button in the gallery viewer, under a picture that failed to download: asks the till to download it again.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.slide_label": {
+    "explanation": "Screen reader name of one picture in the gallery viewer. {position} is the picture number, {total} how many pictures there are.",
+    "flags": "placeholders:\"{position}\":\"{total}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.title": {
+    "explanation": "Heading and accessible name of the picture gallery viewer for one item. {name} is the item's name (or the item and variant name).",
+    "flags": "placeholders:\"{name}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.variant_fallback": {
+    "explanation": "One line above the gallery viewer when a variant has no pictures of its own and the item's pictures are shown instead.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "hold.action": {
     "explanation": "",
     "flags": "",

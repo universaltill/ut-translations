@@ -5195,6 +5195,86 @@
       "0.34"
     ]
   },
+  "settings.diagnostics.gallery_budget": {
+    "explanation": "Settings, Diagnostics, Pictures: the most disk space the extra pictures may use; the least recently viewed are removed first. {megabytes} is a number.",
+    "flags": "placeholders:\"{megabytes}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_failed": {
+    "explanation": "Settings, Diagnostics, Pictures: how many extra pictures failed to download. {count} is a number.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_files": {
+    "explanation": "Settings, Diagnostics, Pictures: how many extra pictures are stored and how much space they use. {files} is a number, {megabytes} the size in megabytes.",
+    "flags": "placeholders:\"{files}\":\"{megabytes}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_heading": {
+    "explanation": "Heading of the Pictures part of Settings, Diagnostics: the state of the extra item pictures that download in the background.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_intro": {
+    "explanation": "Explanation under the Pictures heading in Settings, Diagnostics.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_pending": {
+    "explanation": "Settings, Diagnostics, Pictures: how many extra pictures still have to be downloaded. {count} is a number.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_state_on": {
+    "explanation": "Settings, Diagnostics, Pictures: downloading extra item pictures is running.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_state_paused_disk": {
+    "explanation": "Settings, Diagnostics, Pictures: downloading is paused because the disk is nearly full; it resumes by itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_state_paused_memory": {
+    "explanation": "Settings, Diagnostics, Pictures: downloading is paused because the till is short of memory; it resumes by itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_up_to_date": {
+    "explanation": "Settings, Diagnostics, Pictures: nothing is waiting to download and nothing failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.diagnostics.intro": {
     "explanation": "",
     "flags": "",
@@ -6512,6 +6592,422 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.fiscal_connect.account": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.account_id.invalid": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.account_id.label": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.disclosure": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.environment.invalid": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.environment.label": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.environment.production": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.environment.sandbox": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.failed_mode": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.intro": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.owner_required": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.pin_wrong": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.recover": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.recover.confirm_body": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.recover.confirm_dismiss": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.recover.confirm_ok": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.recover.failed": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.recover.ok": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.remove": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.remove.confirm_body": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.remove.confirm_dismiss": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.remove.confirm_ok": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.removed": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.result": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.satellite_readonly": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.save": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.saved": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.auth": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.busy": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.connect": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.dns": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.http_status": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.no_credential": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.not_permitted": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.parse": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.provider_inactive": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.timeout": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.tls": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.transport": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.test": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.test.failed": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.test.last": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.test.never": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.test.ok": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.test.running": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.title": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.token.help": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.token.label": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.token.required": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.token.stored": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: chip.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.token.too_long": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.unavailable": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.fiscal_provider.blocked.export_first": {
@@ -8871,6 +9367,22 @@
       "main"
     ]
   },
+  "settings.shop_details.status_held_older": {
+    "explanation": "Status line: the cloud still holds an earlier shared copy; the latest edits on the till are not collected yet. Must not say the cloud holds nothing.\n\nPlaceholders:\n- %s: the date and time Universal Till started holding the shared details, already formatted",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_not_collected": {
+    "explanation": "Status line: sharing is ticked, but Universal Till's cloud does not collect shop details yet and holds none from this shop. Must not say shared or stored. 'main till' is the shop's main till, as in settings.shop_details.unshare_confirm.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.shop_details.status_off": {
     "explanation": "Status line: not shared.",
     "flags": "",
@@ -8880,15 +9392,23 @@
     ]
   },
   "settings.shop_details.status_pending": {
-    "explanation": "Status line: shared on the till, not yet sent.",
+    "explanation": "Status line: the details on the till are newer than the cloud's last answer (not sent yet, offline, or not confirmed yet). The main till sends them; do not say 'this till' or 'shared'.",
     "flags": "",
     "labels": [],
     "lines": [
       "main"
     ]
   },
+  "settings.shop_details.status_sent": {
+    "explanation": "Neutral status line: the main till sent the details, the cloud did not say whether it stored them. Must not say shared or stored.\n\nPlaceholders:\n- %s: the date and time the main till's last report was answered, already formatted",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.shop_details.status_shared": {
-    "explanation": "Status line of the Shop details card while the details are shared and the cloud has them. The placeholder is a date and time already formatted for the language.\n\nPlaceholders:\n- %s: the date and time sharing was turned on, already formatted",
+    "explanation": "Status line of the Shop details card when Universal Till's cloud confirmed it stored this shop's current details. Say shared, never 'sent'. The placeholder is a date and time already formatted for the language.\n\nPlaceholders:\n- %s: the date and time Universal Till started holding the shared details, already formatted",
     "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [
