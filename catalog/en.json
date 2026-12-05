@@ -606,6 +606,8 @@
   "import.issue.external_id_invalid": "The ID is missing or not valid.",
   "import.issue.item_already_matched": "Another row in this import already matched the same item.",
   "import.issue.item_linked_elsewhere": "The matching item is already linked to record %s from the other system.",
+  "import.issue.item_type_invalid": "The item type isn't one this till knows (standard or gift voucher).",
+  "import.issue.item_type_mismatch": "This item is already in your catalog as a different type. Imports never change an item's type: change it on the item itself if you need to.",
   "import.issue.name_invalid": "The name is missing or not valid.",
   "import.issue.net_quantity_invalid": "The net quantity is not valid (a whole number above 0 with g, ml or ea).",
   "import.issue.price_invalid": "The price is missing or out of range.",

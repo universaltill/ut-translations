@@ -5371,6 +5371,22 @@
       "0.34"
     ]
   },
+  "import.issue.item_type_invalid": {
+    "explanation": "Import row detail (import from another till system): the row gives an item type the till does not know, so the row is not applied.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "import.issue.item_type_mismatch": {
+    "explanation": "Import row detail (import from another till system): the row says the item is a gift voucher (or a normal product) but the matching item in the catalog is the other type; the row is not applied.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "import.issue.name_invalid": {
     "explanation": "Import row detail: the product name is missing, too long or has forbidden characters.",
     "flags": "",
