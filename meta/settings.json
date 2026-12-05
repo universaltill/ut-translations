@@ -3331,6 +3331,16 @@
       "main"
     ]
   },
+  "registration.notice.v4.receipt": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.about.english_only": {
     "explanation": "",
     "flags": "",
@@ -9387,6 +9397,36 @@
     "explanation": "Help line under the Shop details card title.",
     "flags": "",
     "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.locate": {
+    "explanation": "Button on Settings > Shop details that reads the device position once and fills the address fields. Legal text location-permission-v1 (#7716 s.7): keep the wording.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.locate_explain": {
+    "explanation": "Pre-prompt shown before the button (legal text location-permission-v1, #7716 s.7). Must say: the device tells the till where it is, once; the position goes through our servers to an address lookup service; the shop can check and change the fields; the position is not kept, only the address the shop saves; needs internet. Never call the system permission 'consent'.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.locate_unavailable": {
+    "explanation": "Shown when the location lookup cannot be used (denied, unsupported, offline, no address found or the service is busy). Legal text location-permission-v1 (#7716 s.7). Points to typing the address.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]

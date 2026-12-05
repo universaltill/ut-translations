@@ -1,4 +1,14 @@
 {
+  "fiscal.banner.failed_mode_report": {
+    "explanation": "Persistent banner on the sale screen while the cloud signing service reported a failure state and no recovery receipt has been sent yet (ADR-0241 Decision 4.3). Says what happened and what staff do next; never says the shop is still compliant.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "fiscal.banner.override_active": {
     "explanation": "",
     "flags": "",
@@ -3298,6 +3308,16 @@
       "0.34"
     ]
   },
+  "receipt.fiscal.not_signed_notice": {
+    "explanation": "Line printed on the receipt of a sale that completed without a signature because the signing service could not be reached or failed (the outage kind; a cannot-sign sale and an owner-override sale print their own, more specific line instead, so a sale never carries two notices); ADR-0241 Decision 5.3. German reference wording (Weblate/owner review; open question S3 of the legal review): TSE nicht erreichbar oder ausgefallen. Dieser Beleg wurde nicht signiert. States what happened only; never a compliance claim.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "receipt.fiscal.tse.log_time": {
     "explanation": "",
     "flags": "",
@@ -3419,13 +3439,12 @@
     ]
   },
   "receipt.fiscal.unsigned_signing": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [
       "legal"
     ],
     "lines": [
-      "main",
       "0.34"
     ]
   },

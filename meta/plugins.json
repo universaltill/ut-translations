@@ -1977,6 +1977,14 @@
       "main"
     ]
   },
+  "plugins.permissions.desc.provider_sandbox": {
+    "explanation": "Plain-language line under a provider-scoped network permission on the plugin settings page and store detail, next to the raw name provider:<provider>:net:<host>. Says the address is reachable only while that signing provider is the selected one and its connection is in sandbox (test) mode, never a live address.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.permissions.desc.records_sync": {
     "explanation": "Consent line on the plugin install and permissions screen for the records:sync permission: the plugin may copy its own records from a till to the main till of this shop, and publish small values (such as a staff list) that the shop's other tills read. Shown as a short sentence next to the permission name.",
     "flags": "max-length:80",

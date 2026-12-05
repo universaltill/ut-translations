@@ -3724,6 +3724,166 @@
       "0.34"
     ]
   },
+  "catalog.tags.add": {
+    "explanation": "Button next to the tag text box in the item form: adds the typed tag to the item. Keep it short.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.bad_char": {
+    "explanation": "Error under the tag text box: the typed tag has a comma, a vertical bar (|) or another character that is not allowed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.count": {
+    "explanation": "Small counter under the tag text box, shown when an item is close to its tag limit.\n\nPlaceholders:\n- %s: how many tags the item has now (a number)\n- %s: the maximum number of tags on one item (a number, 20)",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.create": {
+    "explanation": "First row of the suggestion list under the tag text box when the shop has no tag spelled like the typed text: tapping it creates the tag.\n\nPlaceholders:\n- %s: the text the user typed, e.g. 'Summer sale'",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.filter_active": {
+    "explanation": "Screen-reader label and tooltip of the tag filter button while the item list is narrowed to one tag.\n\nPlaceholders:\n- %s: the chosen tag's name, e.g. 'Summer sale'",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.filter_any": {
+    "explanation": "First row of the tag filter popup: shows items whatever their tags (takes the filter off).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.filter_clear": {
+    "explanation": "Label of the control that takes the tag filter off the item list (the x on the chosen tag, and a button in the 'nothing matches' line).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.filter_label": {
+    "explanation": "Screen-reader label, tooltip and popup title of the tag filter button beside the search box of the item list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.filter_search": {
+    "explanation": "Placeholder and screen-reader label of the search box in the tag filter popup (shown for shops with many tags).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.label": {
+    "explanation": "Heading above an item's tags in the item form. A tag is a free-text label an item carries besides its one category (for example 'Summer sale').",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.limit_items": {
+    "explanation": "Shown under the tag text box when an item already has the maximum number of tags, and as the reason when an import leaves a tag out.\n\nPlaceholders:\n- %s: the maximum number of tags on one item (a number, 20)",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.no_match": {
+    "explanation": "Added to the 'nothing matches' line of the item list while a tag filter is on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.placeholder": {
+    "explanation": "Placeholder inside the tag text box in the item form, with an example tag.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.remove": {
+    "explanation": "Screen-reader label and tooltip of the small x button on a tag chip in the item form.\n\nPlaceholders:\n- %s: the tag's name, e.g. 'Summer sale'",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.reserved": {
+    "explanation": "Error under the tag text box: tags starting with the letters 'ut:' are reserved for the system. Keep 'ut:' as it is.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.save_failed": {
+    "explanation": "Error after saving an item when the item itself was stored but its tags could not be.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.suggestions": {
+    "explanation": "Screen-reader name of the suggestion list under the tag text box in the item form.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.too_long": {
+    "explanation": "Error under the tag text box: the typed tag is too long.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.vocab_empty": {
+    "explanation": "Shown in the tag filter popup when no item has a tag.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.vocab_full": {
+    "explanation": "Error when saving an item: the shop has reached the maximum number of different tags, so a new one cannot be created.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "catalog.take_photo": {
     "explanation": "",
     "flags": "",
@@ -5300,6 +5460,14 @@
       "0.34"
     ]
   },
+  "import.issue.tag_invalid": {
+    "explanation": "Import row detail (import from another till system): the row names a tag the till does not accept, so the row is not applied.\n\nPlaceholders:\n- %s: the tag as the other system sent it",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "import.issue.too_many_barcodes": {
     "explanation": "Import row detail: the row lists more barcodes for one product than the till allows.\n\nPlaceholders:\n- %s: the maximum number of barcodes allowed on one item (a number)",
     "flags": "placeholders:\"%s\"",
@@ -5307,6 +5475,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "import.issue.too_many_tags": {
+    "explanation": "Import row detail (import from another till system): the row lists more tags for one product than the till allows.\n\nPlaceholders:\n- %s: the maximum number of tags allowed on one item (a number)",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "import.issue.vat_out_of_range": {
@@ -5791,6 +5967,14 @@
       "0.34"
     ]
   },
+  "import.status.tag_skipped": {
+    "explanation": "Warning on an import row whose file named a tag that could not be added; the item itself was imported. Sits in a narrow table cell after other status text: lower case, no full stop of its own.\n\nPlaceholders:\n- %s: the tag as written in the file, e.g. 'Summer sale'\n- %s: the reason, a full sentence from the item form, e.g. 'A tag can be 40 characters at most.'",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "import.status.tax_code_failed": {
     "explanation": "",
     "flags": "",
@@ -5942,6 +6126,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "import.system.change.tags": {
+    "explanation": "Name of a changed field in an import preview row: the product's tags. Lower case, joined into a list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "import.system.change.vat": {

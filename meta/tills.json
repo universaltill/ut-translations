@@ -1749,6 +1749,14 @@
       "0.34"
     ]
   },
+  "sync.error.lan_access_never": {
+    "explanation": "Error shown in place of the pairing code when a manager presses Show pairing code on a desktop main till whose Allow other tills on this network setting is Never. Names the setting and its Automatic and Always values.",
+    "flags": "max-length:220",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "sync.error.name_taken": {
     "explanation": "",
     "flags": "",

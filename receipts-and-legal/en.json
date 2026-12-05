@@ -1,4 +1,5 @@
 {
+  "fiscal.banner.failed_mode_report": "Signing is failing. Sales are being recorded as not signed. Fix the connection without delay. When it works again, an owner must run Recover.",
   "fiscal.banner.override_active": "TSE override active — sales and refunds are being recorded without a TSE signature until",
   "fiscal.chip_degraded": "Fiscal signing unavailable",
   "fiscal.chip_degraded_title": "The most recent sale on this till completed without a TSE signature",
@@ -316,6 +317,7 @@
   "receipt.fiscal.device.serial": "Device serial",
   "receipt.fiscal.device.title": "Fiscal device receipt",
   "receipt.fiscal.device.z_no": "Z report no.",
+  "receipt.fiscal.not_signed_notice": "Security device (TSE) not reachable or failed. This receipt was not signed.",
   "receipt.fiscal.tse.log_time": "Transaction end",
   "receipt.fiscal.tse.serial_number": "TSE serial number",
   "receipt.fiscal.tse.signature": "Signature",

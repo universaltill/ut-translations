@@ -992,6 +992,14 @@
       "main"
     ]
   },
+  "elevation.summary.notice_read": {
+    "explanation": "Summary line in the manager PIN prompt when confirming that the notice was read.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "elevation.summary.order_no_scheme": {
     "explanation": "",
     "flags": "placeholders:\"%s\"",
