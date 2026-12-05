@@ -133,8 +133,16 @@
       "0.34"
     ]
   },
+  "issuereport.contact_email_check": {
+    "explanation": "Inline error under the bug-report email field when the address is malformed; says how to fix it.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "issuereport.contact_email_hint": {
-    "explanation": "Privacy line under the optional email field of the bug-report panel: why the address is asked for, that it is kept only with the report, never used for marketing, and deleted when the shop's cloud data is deleted. Legal record ut-docs legal-reviews/2026-12-03-bug-report-contact-email-7815.md.",
+    "explanation": "Privacy line under the required email field of the bug-report panel: why the address is asked for, that it is kept only with the report, never used for marketing, and deleted when the shop's cloud data is deleted. Legal record ut-docs legal-reviews/2026-12-03-bug-report-contact-email-7815.md.",
     "flags": "max-length:200",
     "labels": [
       "legal"
@@ -143,16 +151,16 @@
       "main"
     ]
   },
-  "issuereport.contact_email_invalid": {
-    "explanation": "Inline error under the bug-report email field when the address is not valid; says how to fix it or skip the field.",
+  "issuereport.contact_email_required": {
+    "explanation": "Inline error under the bug-report email field when it is empty at Send; says to enter an address and why.",
     "flags": "max-length:100",
     "labels": [],
     "lines": [
       "main"
     ]
   },
-  "issuereport.contact_email_label": {
-    "explanation": "Label of the optional email field in the bug-report panel; the field is prefilled with the shop email.",
+  "issuereport.contact_email_required_label": {
+    "explanation": "Label of the required email field in the bug-report panel; the field is prefilled with the shop email and editable.",
     "flags": "max-length:40",
     "labels": [],
     "lines": [

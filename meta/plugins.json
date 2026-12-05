@@ -1531,11 +1531,10 @@
     ]
   },
   "plugins.manage.confirm_uninstall": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -3270,6 +3269,38 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.uninstall.dialog.delete_now": {
+    "explanation": "Checkbox in the uninstall dialog: also delete the plugin's saved data immediately instead of keeping it for the recovery period; irreversible; reminds the shop that keeping legally required records is its responsibility.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.uninstall.dialog.export_first": {
+    "explanation": "Link in the uninstall dialog to Settings > Data management > Export, shown when the plugin offers an export.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.uninstall.dialog.title": {
+    "explanation": "Heading of the dialog that asks before a plugin is uninstalled.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.uninstall.dialog.warning": {
+    "explanation": "Plain warning in the uninstall dialog: the plugin stops working and its saved data is kept for 30 days and then deleted, and the shop is told to export records it must keep by law.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.uninstall.error.replica_use_primary": {

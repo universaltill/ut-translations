@@ -3311,16 +3311,6 @@
       "main"
     ]
   },
-  "registration.notice.v3.stop_hint": {
-    "explanation": "The right to object, the stop switch, the person rights, the right to complain and the support email. 'Settings > Privacy' and 'Send usage facts' must match settings.privacy.title and settings.registration.send_usage_facts. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
   "registration.notice.v3.title": {
     "explanation": "Heading of the notice (setup wizard last screen, Settings Privacy and Shop details cards, the Name your shop page) that says what the till sends to Universal Till. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
     "flags": "",
@@ -3333,6 +3323,16 @@
   },
   "registration.notice.v4.receipt": {
     "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "registration.notice.v4.stop_hint": {
+    "explanation": "The right to object, the stop switch, the deletion sentence (an unclaimed shop without an account has its shop name, till name and city deleted from the cloud), the person rights and the right to complain. 'Settings > Privacy' and 'Send usage facts' must match settings.privacy.title and settings.registration.send_usage_facts. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
     "flags": "",
     "labels": [
       "legal"

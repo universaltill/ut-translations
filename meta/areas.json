@@ -52,12 +52,12 @@
   "plugins": {
     "name": "Plugins",
     "description": "The plugin marketplace, plugin pages and the assistant.",
-    "keys": 376
+    "keys": 380
   },
   "support": {
     "name": "Support",
     "description": "Help, the user manual links and issue reports.",
-    "keys": 82
+    "keys": 83
   },
   "common": {
     "name": "Common",
