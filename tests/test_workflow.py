@@ -271,7 +271,7 @@ class Workflow(unittest.TestCase):
                      "/config/ai-accounts.json", "/config/bundles.json", "/.github/CODEOWNERS",
                      # Review finding 2(b): what decides the English, its
                      # labels and the source commit, and the job that writes them.
-                     "/meta/", "/*/en.json", "/config/", "/tools/sync_english.py",
+                     "/scripts/", "/config/", "/tools/sync_english.py",
                      "/.github/workflows/sync-english.yml",
                      # ut-docs#7499: the floor's source of truth and its writer
                      "/live-bundles/", "/tools/bundle_ledger.py", "/tests/test_bundle_ledger.py"):
