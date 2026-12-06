@@ -3586,6 +3586,54 @@
       "0.34"
     ]
   },
+  "tills.pair.rejoin.body_enrolled": {
+    "explanation": "Body of the Settings rejoin confirmation: names the identity this till takes and the one it gives up.\n\nPlaceholders:\n- %[1]s: the till name it takes\n- %[2]s: its role\n- %[3]s: the shop it joins\n- %[4]s: this till's current name\n- %[5]s: this till's current shop",
+    "flags": "placeholders:\"%[1]s\":\"%[2]s\":\"%[3]s\":\"%[4]s\":\"%[5]s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pair.rejoin.confirm_btn": {
+    "explanation": "Danger button in the Settings rejoin confirmation; asks for a manager PIN next.\n\nPlaceholders:\n- %s: the till name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pair.rejoin.done": {
+    "explanation": "Status line after a rejoin from Settings: the new name; the shop is syncing.\n\nPlaceholders:\n- %s: the till name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pair.rejoin.error_no_key": {
+    "explanation": "Error in Settings: no approval key on this device, nothing was sent.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pair.rejoin.error_replica": {
+    "explanation": "Error in Settings: this till is a replica of a main till and cannot rejoin as a main till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pair.rejoin.title": {
+    "explanation": "Heading of the confirmation in Settings, Tills & devices, Pair with a shop when the code is an owner rejoin code.\n\nPlaceholders:\n- %s: the till name this till would become",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tills.pair_address_label": {
     "explanation": "",
     "flags": "",

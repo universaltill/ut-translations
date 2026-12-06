@@ -32,12 +32,12 @@
   "tills": {
     "name": "Tills",
     "description": "Tills and devices: sync, pairing, Bluetooth devices, status chips, diagnostics, recovery and uninstall.",
-    "keys": 640
+    "keys": 646
   },
   "setup": {
     "name": "Setup",
     "description": "First-run setup, the guided tour, demo data and onboarding notices.",
-    "keys": 225
+    "keys": 241
   },
   "selforder": {
     "name": "Self-order",

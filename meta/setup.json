@@ -276,6 +276,62 @@
       "0.34"
     ]
   },
+  "setup.cloud.error.rejoin_needs_key": {
+    "explanation": "Inline error: the cloud refused the rejoin because it did not receive this installation's key.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.error.rejoin_needs_owner": {
+    "explanation": "Inline error: an ordinary Add a till code was used to confirm a rejoin.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.error.rejoin_no_key": {
+    "explanation": "Inline error: this device has no approval key, so nothing was sent to the cloud.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.error.rejoin_role_conflict": {
+    "explanation": "Inline error: a different main till of the shop is working, so the rejoin is refused.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.error.rejoin_target_changed": {
+    "explanation": "Inline error: the rejoin code no longer matches the till it was made for.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.error.rejoin_till_online": {
+    "explanation": "Inline error: the till the rejoin code is for was seen in the last 15 minutes, so it cannot be taken over yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.error.rejoin_unsupported": {
+    "explanation": "Inline error: the till confirmed a rejoin but the cloud answered as if it had not.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "setup.cloud.error.replace_main_till_only": {
     "explanation": "Inline error: a replace code was used anywhere but the setup wizard's Main till choice.",
     "flags": "",
@@ -302,6 +358,22 @@
   },
   "setup.cloud.error.replace_unsupported": {
     "explanation": "Inline error: the till confirmed a replacement but the cloud answered as if it had not (a cloud that cannot replace yet). Gives the manual way round: remove the old till on my. and pair with an ordinary 'Add a till' code.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.error.start_over_code_first_till_only": {
+    "explanation": "Inline error: a start-over code was used anywhere but the setup wizard's Main till choice.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.error.start_over_till_online": {
+    "explanation": "Inline error: a start-over code was used while a till of the shop was seen in the last 15 minutes.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -385,6 +457,62 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "setup.cloud.rejoin.body": {
+    "explanation": "Body of the rejoin confirmation in the setup wizard: this device becomes that till again.\n\nPlaceholders:\n- %[1]s: the till name\n- %[2]s: its role, e.g. main till\n- %[3]s: the shop name",
+    "flags": "placeholders:\"%[1]s\":\"%[2]s\":\"%[3]s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.rejoin.cancel_btn": {
+    "explanation": "Button that closes the rejoin confirmation without using the code; the code stays valid until it expires.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.rejoin.confirm_btn": {
+    "explanation": "Primary button that confirms rejoining as that till. Wraps on small screens.\n\nPlaceholders:\n- %s: the till name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.rejoin.role_main": {
+    "explanation": "Role word in the rejoin confirmation for the shop's main till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.rejoin.role_other": {
+    "explanation": "Role word in the rejoin confirmation for any other till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.rejoin.shop_unnamed": {
+    "explanation": "Shop name shown in the rejoin confirmation when the cloud sent none.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "setup.cloud.rejoin.title": {
+    "explanation": "Heading of the rejoin confirmation in the setup wizard: the code the owner made on my. for a till of the shop that was lost, reinstalled or replaced. Names that till.\n\nPlaceholders:\n- %s: the name of the till this device would become",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "setup.cloud.replace.backup": {
