@@ -22,12 +22,12 @@
   "staff": {
     "name": "Staff",
     "description": "Users, permissions, sign-in, PIN elevation and shifts.",
-    "keys": 371
+    "keys": 373
   },
   "settings": {
     "name": "Settings",
     "description": "Settings, admin menus, locations, registers, country settings, translations and the subscription.",
-    "keys": 1410
+    "keys": 1412
   },
   "tills": {
     "name": "Tills",

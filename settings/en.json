@@ -920,6 +920,8 @@
   "settings.language.installing": "Downloading %s… The till keeps working and switches language when it arrives.",
   "settings.language.switching": "%s has arrived. Switching language…",
   "settings.language.title": "Language",
+  "settings.locations_address.hint": "Adds optional street, postcode and city fields to each location, for example the premises address of a shop with several sites. Turning this off hides the fields but keeps the addresses you entered. Applies to the whole shop. See Help.",
+  "settings.locations_address.label": "Record a street address for each location",
   "settings.move.approve": "Approve move",
   "settings.move.confirm_body": "This till belongs to the shop %s. Pairing with code %s asks to move it, with its sales history and products, into the shop on that code; the two become one shop. Nothing moves until a manager or admin approves it on this till.",
   "settings.move.confirm_btn": "Continue",

@@ -112,6 +112,8 @@
   "elevation.summary.launch_on_startup_off": "Turn off launch-on-startup.",
   "elevation.summary.launch_on_startup_on": "Turn on launch-on-startup.",
   "elevation.summary.line_discount": "Raise the discount on %s from %s to %s.",
+  "elevation.summary.locations_address_off": "Stop recording street addresses for locations.",
+  "elevation.summary.locations_address_on": "Record a street address for each location.",
   "elevation.summary.notice_read": "Confirm that you read the notice",
   "elevation.summary.order_no_scheme": "Set the order-number scheme to %s.",
   "elevation.summary.order_type_prompt": "Set the dine-in/takeaway prompt to %s.",

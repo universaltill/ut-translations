@@ -992,6 +992,22 @@
       "main"
     ]
   },
+  "elevation.summary.locations_address_off": {
+    "explanation": "Sentence in the manager-PIN prompt shown when a cashier turns off the per-location street address setting; says what the PIN will approve.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "elevation.summary.locations_address_on": {
+    "explanation": "Sentence in the manager-PIN prompt shown when a cashier turns on the per-location street address setting; says what the PIN will approve.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "elevation.summary.notice_read": {
     "explanation": "Summary line in the manager PIN prompt when confirming that the notice was read.",
     "flags": "",

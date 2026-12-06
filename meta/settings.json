@@ -7901,6 +7901,22 @@
       "0.34"
     ]
   },
+  "settings.locations_address.hint": {
+    "explanation": "Help text under the Settings > Stock checkbox for recording a street address per stock location: what fields appear, that turning it off hides the fields but keeps entered addresses, and that it applies to the whole shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.locations_address.label": {
+    "explanation": "Label of the Settings > Stock checkbox that adds optional street, postcode and city fields to each stock location.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.move.approve": {
     "explanation": "Primary button: approve moving this till into the other shop (asks for a PIN next).",
     "flags": "max-length:24",
