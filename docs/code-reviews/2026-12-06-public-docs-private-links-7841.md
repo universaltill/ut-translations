@@ -37,3 +37,30 @@ APPROVE-WITH-FIXES (shared-file fixes only).
 
 Pre-flight: review record updated; README.md updated; other surfaces n/a
 (no product behaviour change).
+
+## Addendum: ledger seed test
+
+Change: `tests/test_bundle_ledger.py` `Seeds.test_seed_entries` stops pinning
+the es/pt `approved_count`/`version` (the publish bot rewrote es.json on
+2026-12-05: 3940, `2.20261205.43504`, red on clean main and every PR) and
+asserts shape instead.
+
+- Still guards its purpose: the real es/pt ledger files load through
+  `live_entry` with `why == ""`. That already proves schema, locale, a
+  positive-int `approved_count` and `bundle_refresh.VERSION_RE`
+  (`^\d+\.(\d{8})\.(\d{1,5})$`), so the test cannot pass vacuously. The
+  added int/regex asserts repeat that check (the test regex is looser,
+  `\d+` not `\d{1,5}`); harmless.
+- All seven `live-bundles/*.json` stable versions match both regexes.
+- `python3 -m unittest tests.test_bundle_ledger` → 19/19 OK; with the
+  change stashed, `Seeds` fails as reported.
+- Finding (medium, same class): the kept
+  `assertFalse(exists(live-bundles/de.json))` will fail the same way once
+  a de publish records itself, which the README says will happen ("de has no
+  entry until a de publish records itself"). The no-file fallback is already
+  covered in a tempdir by `test_live_entry_misses_say_why`. Fix: drop that
+  line.
+
+Verdict: APPROVE-WITH-FIXES (drop the de.json-absent assertion). Status: fixed — the line is removed; 19/19 OK.
+
+Pre-flight: unchanged.
