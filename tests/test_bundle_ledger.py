@@ -188,11 +188,15 @@ class Ledger(unittest.TestCase):
 
 class Seeds(unittest.TestCase):
     def test_seed_entries(self):
-        e, why = bl.live_entry(ROOT, "es", "stable")
-        self.assertEqual((why, e["approved_count"], e["version"]), ("", 3997, "2.20261116.77033"))
-        p, why = bl.live_entry(ROOT, "pt", "stable")
-        self.assertEqual((why, p["approved_count"], p["version"]), ("", 3985, "2.20261116.77599"))
-        self.assertFalse(os.path.exists(os.path.join(ROOT, "live-bundles", "de.json")))
+        # live-bundles/ is the real ledger: every publish rewrites it, so pin the
+        # shape of the seeds, never their numbers or which locales exist yet (a publish on 2026-12-05 moved
+        # es from 3997 to 3940 and turned this test red; ut-docs#7841).
+        for tag in ("es", "pt"):
+            e, why = bl.live_entry(ROOT, tag, "stable")
+            self.assertEqual(why, "", tag)
+            self.assertIsInstance(e["approved_count"], int, tag)
+            self.assertGreater(e["approved_count"], 0, tag)
+            self.assertRegex(e["version"], r"^\d+\.\d{8}\.\d+$", tag)
 
 
 if __name__ == "__main__":
