@@ -4,7 +4,7 @@
 
 The Git backing of the Universal Till translation workbench — the
 self-hosted Weblate at `translate.universaltill.com`
-([ADR-0160](https://github.com/universaltill/ut-docs/blob/main/adr/0160-language-service-weblate-signed-bundles.md)).
+(ADR-0160).
 
 English is **not** written here. It lives in
 [`universal-till`](https://github.com/universaltill/universal-till)

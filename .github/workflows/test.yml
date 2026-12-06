@@ -35,6 +35,12 @@ jobs:
           [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::meta/source.json main.commit is not a sha"; exit 1; }
           echo "commit=${commit}" >> "$GITHUB_OUTPUT"
 
+      - name: Public docs never link private repos (ut-docs#7841)
+        run: |
+          node --version
+          node scripts/ci/guard-private-repo-links.mjs
+          node --test scripts/ci/guard-private-repo-links_test.mjs
+
       - name: universal-till at source_commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
