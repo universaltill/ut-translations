@@ -4,12 +4,12 @@
   "locale": "es",
   "channels": {
     "stable": {
-      "version": "2.20261205.43504",
-      "approved_count": 3940,
-      "key_count": 6089,
-      "source_commit": "c10e43bf7946fcc1a7127f3b9b728a667f55ea59",
-      "published_at": "2026-12-05T12:05:04Z",
-      "run_id": 47517704065
+      "version": "2.20261206.43392",
+      "approved_count": 3939,
+      "key_count": 6120,
+      "source_commit": "ace52dedafd7877da5859075264c29802f81ae14",
+      "published_at": "2026-12-06T12:03:12Z",
+      "run_id": 47647017055
     }
   }
 }
