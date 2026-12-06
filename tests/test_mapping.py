@@ -59,6 +59,50 @@ class PlaceholderTokens(unittest.TestCase):
         )
 
 
+class JavaPositional(unittest.TestCase):
+    """Java/Android positional specifiers (ut-docs#7501): the grammar of
+    universal-till scripts/ci/guard-android-i18n.sh POSITIONAL."""
+
+    def test_tokens_in_order(self):
+        self.assertEqual(m.placeholder_tokens("%1$s of %2$d"), ["%1$s", "%2$d"])
+
+    def test_flags_width_precision(self):
+        for tok in ("%1$.2f", "%1$,d", "%2$-5s", "%1$05d"):
+            self.assertEqual(m.placeholder_tokens("x " + tok + " y"), [tok], tok)
+
+    def test_percent_literal_next_to_positional(self):
+        self.assertEqual(m.placeholder_tokens("100%% %1$s"), ["%1$s"])
+
+    def test_repeated_positional_is_one_token(self):
+        self.assertEqual(m.placeholder_tokens("%1$s and %1$s"), ["%1$s"])
+
+    def test_argument_tokens_dedupe_by_index(self):
+        self.assertEqual(m.argument_tokens("%1$s and %1$s then %2$d"), ["%1$s", "%2$d"])
+        self.assertEqual(m.argument_tokens("100%% %1$s"), ["%1$s"])
+        # Go's %[1] and Java's %1$ are different arguments, never merged.
+        self.assertEqual(m.argument_tokens("%[1]s %1$s"), ["%[1]s", "%1$s"])
+
+    def test_unit_metadata_flag_and_meanings(self):
+        u = m.unit_metadata("android.x", "%1$s of %2$d",
+                            {"description": "d", "review": "standard", "placeholders": ["name", "count"]}, [])
+        self.assertEqual(u["flags"], 'placeholders:"%1$s":"%2$d"')
+        self.assertIn("- %1$s: name\n- %2$d: count", u["explanation"])
+
+    def test_unit_metadata_repeated_index_pairs_one_meaning(self):
+        u = m.unit_metadata("android.x", "%1$s / %1$s",
+                            {"description": "d", "review": "standard", "placeholders": ["name"]}, [])
+        self.assertIn("- %1$s: name", u["explanation"])
+
+    def test_go_strings_unchanged(self):
+        cases = {
+            "%s": ["%s"], "%[1]s %[1]s": ["%[1]s"], "%d left": ["%d"], "{{.x}} y": ["{{.x}}"],
+            "{0} a": ["{0}"], "{name} b": ["{name}"], "%5.2f%%": ["%5.2f"],
+        }
+        for text, want in cases.items():
+            self.assertEqual(m.placeholder_tokens(text), want, text)
+        self.assertEqual(m.argument_tokens("%[1]s %[1]s %[2]d %s"), ["%[1]s", "%[2]d", "%s"])
+
+
 class Flags(unittest.TestCase):
     def test_format_flags_quotes_values(self):
         self.assertEqual(
