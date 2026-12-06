@@ -734,6 +734,26 @@ class Checks(unittest.TestCase):
         self.assertIsNone(bc.check_string("19%% off", "19%% Rabatt", {}, "Latn"))
         self.assertIsNotNone(bc.check_string("Total", "100%ig", {}, "Latn"))
 
+    def test_java_positional_placeholders(self):
+        ok = lambda en, tr: bc.check_string(en, tr, {}, "Latn")  # noqa: E731
+        en = "%1$s / %2$d"
+        self.assertIsNone(ok(en, "%1$s von %2$d"))
+        self.assertIsNone(ok(en, "%2$d / %1$s"))  # reordered, same multiset
+        for bad in ("%1$s", "%1$s / %2$d / %2$d", "%1$d / %2$d", "%s / %d", "%1$s / %2$s", "x / y"):
+            r = ok(en, bad)
+            self.assertIsNotNone(r, bad)
+            self.assertEqual(r[0], "placeholders", bad)
+        self.assertEqual(ok("%1$s", "%s")[0], "placeholders")
+        self.assertEqual(ok("%1$.2f", "%1$d")[0], "placeholders")
+        self.assertIsNone(ok("100%% %1$,d", "100%% %1$,d"))
+
+    def test_strip_placeholders_removes_java_positional(self):
+        self.assertEqual(bc.strip_placeholders("a %1$s b %2$-5s c").split(), ["a", "b", "c"])
+
+    def test_java_positional_does_not_confuse_till_verbs(self):
+        self.assertEqual(bc.till_verbs("%1$s of %2$d"), [])
+        self.assertEqual(bc.till_verbs("%1$s of %2$d"), bc.till_verbs("%2$d von %1$s"))
+
     def test_icu_argument_names_must_match(self):
         meta = {"flags": "icu-message-format"}
         en = "{count, plural, one {# item} other {# items}}"

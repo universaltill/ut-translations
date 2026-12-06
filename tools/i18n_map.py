@@ -24,9 +24,13 @@ LEGAL_LABEL = "legal"
 
 # The till's verb regex (guard-i18n.sh check 8 / guard-i18n-meta.sh): printf
 # verbs incl. Go's indexed %[1]s, {{template}} and {0}. `%%` is a literal.
+# Also Java/Android positional specifiers (%1$s, %1$.2f, %1$,d, %2$-5s; the
+# grammar of universal-till guard-android-i18n.sh POSITIONAL, ut-docs#7501).
+# Group 1 is Go's index, group 2 Java's. `%%` must stay the first alternative.
 _VERB = (
     r"%%"
     r"|%\[(\d+)\]\d*(?:\.\d+)?[vTtbcdoOqxXUeEfFgGspw](?![A-Za-z])"
+    r"|%(\d+)\$[-#+ 0,(<]*\d*(?:\.\d+)?[a-zA-Z]"
     r"|%\d*(?:\.\d+)?[vTtbcdoOqxXUeEfFgGspw](?![A-Za-z])"
     r"|\{\{[^{}]*\}\}"
     r"|\{\d+\}"
@@ -81,10 +85,11 @@ def argument_tokens(text):
         tok = m.group(0)
         if tok == "%%":
             continue
-        if m.group(1):
-            if m.group(1) in seen:
+        idx = m.group(1) or (m.group(2) and "j" + m.group(2))  # Go %[n]s / Java %n$s
+        if idx:
+            if idx in seen:
                 continue
-            seen.add(m.group(1))
+            seen.add(idx)
         out.append(tok)
     return out
 
