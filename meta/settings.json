@@ -1732,6 +1732,14 @@
       "0.34"
     ]
   },
+  "nav.customers": {
+    "explanation": "Menu tile and page title for the Customers page: the shop's own customers with their visits and notes. One short word.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "nav.designer": {
     "explanation": "",
     "flags": "",

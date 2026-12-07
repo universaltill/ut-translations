@@ -1617,7 +1617,7 @@
     ]
   },
   "permissions.action_desc.data_management": {
-    "explanation": "",
+    "explanation": "One-line description under the Data management permission in the role permissions list (Users, Permissions). Says what a role holding it can do: back up and restore data, clean up or reset stored data, and see customers with their visits and notes. Clean-ups and resets still ask for a PIN.",
     "flags": "",
     "labels": [],
     "lines": [

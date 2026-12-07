@@ -183,7 +183,7 @@
   "permissions.action_desc.audit": "Read the audit trail (who changed what, and when), including the reasons given for cash adjustments.",
   "permissions.action_desc.cash_adjustment": "Take cash out of the drawer (a payout, or a skim to the safe when closing a shift) without a manager PIN. Without this, taking cash out asks for a manager's PIN; paying cash in never does.",
   "permissions.action_desc.catalog_management": "Add and edit items, categories, modifiers and the quick buttons on the sale screen.",
-  "permissions.action_desc.data_management": "Back up and restore data, and clean up or reset stored data. Each of these still asks for a PIN.",
+  "permissions.action_desc.data_management": "Back up and restore data, clean up or reset stored data, and see customers with their visits and notes. Each clean-up or reset still asks for a PIN.",
   "permissions.action_desc.eod_report": "Run, print and export the end-of-day report.",
   "permissions.action_desc.fiscal_tse_override": "Owner-level fiscal decisions: keep selling for a limited time while the signing device (TSE) is down, and confirm or remove a fiscal device by hand.",
   "permissions.action_desc.import_export": "Import products and other data from a file, such as an export from your previous till system.",
