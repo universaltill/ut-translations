@@ -182,6 +182,7 @@
   "delivery.offline.title": "This till is offline. Orders may not arrive and your answers are sent when it reconnects.",
   "delivery.pickup_code": "Pickup code",
   "delivery.platform.not_answering": "The platform is not answering.",
+  "delivery.platform.unknown": "Delivery platform",
   "delivery.ready_by": "Ready by {time}",
   "delivery.reject.busy": "Too busy",
   "delivery.reject.closing_early": "Closing early",

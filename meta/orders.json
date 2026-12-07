@@ -1504,6 +1504,14 @@
       "main"
     ]
   },
+  "delivery.platform.unknown": {
+    "explanation": "Shown as an order's platform on the delivery strip, board, kitchen display and printed kitchen ticket when the platform sent no name of its own. Printed in capitals on the ticket.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "delivery.ready_by": {
     "explanation": "When an accepted delivery order should be ready; {time} is a clock time.",
     "flags": "placeholders:\"{time}\"",

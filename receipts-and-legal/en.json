@@ -354,6 +354,7 @@
   "receipt.paper.tse.start": "TSE transaction start: %s",
   "receipt.paper.tse.transaction_no": "TSE transaction no.: %s",
   "receipt.paper.vat_no": "VAT No: %s",
+  "receipt.paper.vat_number": "VAT Number: %s",
   "receipt.payments": "Payments",
   "receipt.print": "Print",
   "receipt.printer.ask_manager": "Ask a manager to set up a receipt printer.",

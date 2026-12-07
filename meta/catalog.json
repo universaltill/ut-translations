@@ -4744,6 +4744,22 @@
       "0.34"
     ]
   },
+  "designer.receipt.logo_align": {
+    "explanation": "Label of the choice, in the receipt designer, for where the shop logo sits at the top of the receipt.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "designer.receipt.logo_center": {
+    "explanation": "Option: logo in the middle of the receipt (the default).",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "designer.receipt.logo_help": {
     "explanation": "",
     "flags": "",
@@ -4760,6 +4776,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "designer.receipt.logo_left": {
+    "explanation": "Option: logo at the left edge of the receipt.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "designer.receipt.logo_remove": {
@@ -4789,6 +4813,14 @@
       "0.34"
     ]
   },
+  "designer.receipt.logo_right": {
+    "explanation": "Option: logo at the right edge of the receipt.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "designer.receipt.logo_saved": {
     "explanation": "",
     "flags": "",
@@ -4805,6 +4837,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "designer.receipt.logo_too_big": {
+    "explanation": "Shown under the logo upload when the picture has more pixels than the receipt designer accepts (over 4096 by 4096).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "designer.receipt.logo_upload": {
@@ -4879,6 +4919,14 @@
       "0.34"
     ]
   },
+  "designer.receipt.show_staff": {
+    "explanation": "Checkbox in the receipt designer: print the name of the staff member who did each item next to it on the receipt. Off by default.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "designer.receipt.show_tax": {
     "explanation": "",
     "flags": "",
@@ -4895,6 +4943,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "designer.receipt.show_vat": {
+    "explanation": "Checkbox in the receipt designer: print the shop's VAT number on the last line of the receipt when one has been entered under Invoices.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "designer.receipt.title": {
@@ -7507,6 +7563,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "menulayout.rail_icon": {
+    "explanation": "Small note after a name on the Hidden menu tiles page, saying this hidden item is an icon on the left-side bar rather than a Menu tile.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "menulayout.rehide": {

@@ -422,7 +422,17 @@
     ]
   },
   "backup.cloud.key.blocked": {
-    "explanation": "Shown when the shop owner switched the cloud copy of the key off on my.universaltill.com; says backups still go to the cloud under the till's own key (legal wording).",
+    "explanation": "Shown when the shop owner switched the cloud copy of the key off on my.universaltill.com; says only that the till does not send one (legal wording).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.key.blocked_uploads": {
+    "explanation": "Second sentence after backup.cloud.key.blocked, shown only while this till holds a key and the card is not in the needs-link state: backups still go to the cloud under the till's own key (legal wording).",
     "flags": "",
     "labels": [
       "legal"
@@ -682,9 +692,21 @@
     ]
   },
   "backup.cloud.key.status_on": {
-    "explanation": "Status in the Cloud backups card when the cloud copy of the key is on.",
+    "explanation": "Status in the Cloud backups card when the copy is on and the cloud holds it (legal wording).",
     "flags": "",
-    "labels": [],
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.key.status_on_pending": {
+    "explanation": "Status in the Cloud backups card when the copy is on but the till has no confirmation that the cloud holds it (not sent, or the send failed); the till retries with its next cloud backup; carries the full exposure sentence because the cloud may already hold it (legal wording).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]
@@ -729,8 +751,8 @@
       "main"
     ]
   },
-  "backup.cloud.privacy": {
-    "explanation": "Short privacy note in the Cloud backups card, always shown: the off-site copy is encrypted on the till, and who can approve a restore. Makes no claim about a cloud copy of the key; that is backup.cloud.privacy_copy (legal wording).",
+  "backup.cloud.privacy_copy": {
+    "explanation": "Privacy note in the Cloud backups card shown only while the plan includes cloud backups and the cloud holds a wrapped copy of the backup key (confirmed by the cloud, or the till's own send, or assumed after choosing No): we could technically decrypt, and an account takeover could approve a restore (legal wording).",
     "flags": "",
     "labels": [
       "legal"
@@ -739,8 +761,28 @@
       "main"
     ]
   },
-  "backup.cloud.privacy_copy": {
-    "explanation": "Privacy note in the Cloud backups card shown only while the cloud holds, or the owner asked it to hold, a wrapped copy of the backup key: we could technically decrypt, and an account takeover could approve a restore (legal wording).",
+  "backup.cloud.privacy_copy_lapsed": {
+    "explanation": "Privacy note in the Cloud backups card when the plan no longer includes cloud backups and the cloud held, or may hold, a wrapped copy of the key; makes no deletion-date promise, only that the owner can delete it on my. (legal wording).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.privacy_key_here": {
+    "explanation": "Sentence after backup.cloud.privacy_restore, shown only while this till holds the backup key and the card is not in the needs-link state: the till encrypts without asking the cloud for the key (legal wording).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.privacy_restore": {
+    "explanation": "Privacy note in the Cloud backups card, always shown: copies are encrypted on the till, and a restore needs the shop owner's approval on my. with a fresh sign-in and second factor; the owner (not the reader) is sent an email. Makes no claim about the key copy; see backup.cloud.privacy_copy (legal wording).",
     "flags": "",
     "labels": [
       "legal"
@@ -4205,7 +4247,7 @@
     ]
   },
   "settings.cloud_staff.help": {
-    "explanation": "Help text of the manager-only Settings card for per-staff sales in cloud reports: staff are identified by staff ID, never by name, and it is off by default.",
+    "explanation": "Help text of the manager-only Settings card for per-cashier sales in cloud reports: cashiers are identified by staff ID, never by name, and it is off by default; the Staff list (who did each line) shows names to the owner only.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -9016,6 +9058,38 @@
   },
   "settings.privacy.title": {
     "explanation": "Title of the Settings card (and its sidebar row) holding the usage-facts switch and the registration notice. Must match the card name quoted in registration.notice.stop_hint (checkin-notice-v2): Settings > Privacy.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.receipt_designer.help": {
+    "explanation": "Explains what the receipt designer controls (header, footer, logo, item codes, staff names, subtotal, barcode) and that changes apply to every new receipt, on screen and printed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.receipt_designer.manager_only": {
+    "explanation": "Shown instead of the open button to a signed-in user who is not a manager.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.receipt_designer.open": {
+    "explanation": "Button on the Settings > Receipts & printers card that opens the receipt designer page.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.receipt_designer.title": {
+    "explanation": "Title of the Settings > Receipts & printers card that leads to the receipt designer, and its menu entry.",
     "flags": "max-length:24",
     "labels": [],
     "lines": [

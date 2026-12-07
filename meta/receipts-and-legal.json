@@ -3708,6 +3708,16 @@
       "0.34"
     ]
   },
+  "receipt.paper.vat_number": {
+    "explanation": "Last line of a receipt: the shop's VAT number. %s is the number. Printed only when the shop has entered one. Use the local name of the tax and the local order of words.\n\nPlaceholders:\n- %s: the shop's VAT number, such as GB123456789",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "receipt.payments": {
     "explanation": "",
     "flags": "",

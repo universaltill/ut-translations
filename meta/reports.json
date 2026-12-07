@@ -340,6 +340,14 @@
       "0.34"
     ]
   },
+  "journal.detail.refund_line": {
+    "explanation": "Button at the end of each item row on a sale's detail page: opens the refund screen with only that item set to be refunded.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "journal.detail.service_charge": {
     "explanation": "",
     "flags": "",
