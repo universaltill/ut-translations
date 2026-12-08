@@ -52,7 +52,7 @@
   "plugins": {
     "name": "Plugins",
     "description": "The plugin marketplace, plugin pages and the assistant.",
-    "keys": 380
+    "keys": 383
   },
   "support": {
     "name": "Support",

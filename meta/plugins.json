@@ -1089,6 +1089,22 @@
       "0.34"
     ]
   },
+  "plugins.install.error.bundle_invalid": {
+    "explanation": "Error on a Plugin Store listing page and store tile when the marketplace's stored copy of this plugin version is damaged (fails the marketplace's integrity check; permanent). 'Download' is the button label.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.install.error.bundle_unavailable": {
+    "explanation": "Error on a Plugin Store listing page and store tile when the marketplace reports it has no downloadable file for this plugin version (permanent; retry does not help). 'Download' is the button label.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.install.error.code_refused_appstore": {
     "explanation": "Message shown when a plugin install, import or update is refused because the App Store build of the app cannot download or import code (Apple guideline 2.5.2). Names the built-in card payment plugins as the alternative.",
     "flags": "",
@@ -1116,6 +1132,14 @@
   },
   "plugins.install.error.download_failed": {
     "explanation": "Error on a Plugin Store listing page when pressing Download failed for a reason with no more specific message; 'Download' is the button label on that page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.install.error.download_unavailable": {
+    "explanation": "Error on a Plugin Store listing page and store tile when the marketplace's download service has a temporary server problem; retry later. 'Download' is the button label.",
     "flags": "",
     "labels": [],
     "lines": [
