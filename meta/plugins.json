@@ -514,6 +514,30 @@
       "0.34"
     ]
   },
+  "plugin.view.date_placeholder": {
+    "explanation": "Placeholder of a plugin form's date field, seen only where the browser shows a plain text box instead of a date picker. Keep the ISO year-month-day form; translate the letters only if the locale writes them differently.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.view.overlay_only": {
+    "explanation": "Shown in place of a plugin page that can only be opened from a button on the sell screen (overlay-only), when someone reaches its address directly, from a bookmark or the browser history. Says why and what to do next; a Back to sale button sits beneath it.",
+    "flags": "max-length:140",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.view.overlay_only_title": {
+    "explanation": "Page heading shown when someone reaches a plugin screen that can only be opened from a button on the sell screen (not from the menu). Short; the explanation and next step are in the message under it.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugin.view.page_failed": {
     "explanation": "Notice above a plugin's panel on a till screen (Reports, item dialog, end-of-day, Settings) when tapping Next/Previous under the panel's table fails or takes too long. The panel keeps showing the page the operator was already on, so the text must not say nothing is shown. 'Page' means a page of rows in that table, not a web page.",
     "flags": "max-length:120",
@@ -574,6 +598,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugin.view.row_action_name": {
+    "explanation": "Accessible name of a per-row button in a plugin table: the button's own label, then the row's first text cell, so identical buttons can be told apart by a screen reader or voice control.\n\nPlaceholders:\n- %[1]s: the button label, such as Decommission\n- %[2]s: the first text cell of that row, such as a register name",
+    "flags": "max-length:120, placeholders:\"%[1]s\":\"%[2]s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.view.row_actions": {
+    "explanation": "Visually hidden column heading above the per-row buttons in a plugin table (read by screen readers only). One word.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugin.view.step_done": {
@@ -1049,6 +1089,22 @@
       "0.34"
     ]
   },
+  "plugins.install.error.bundle_invalid": {
+    "explanation": "Error on a Plugin Store listing page and store tile when the marketplace's stored copy of this plugin version is damaged (fails the marketplace's integrity check; permanent). 'Download' is the button label.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.install.error.bundle_unavailable": {
+    "explanation": "Error on a Plugin Store listing page and store tile when the marketplace reports it has no downloadable file for this plugin version (permanent; retry does not help). 'Download' is the button label.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.install.error.code_refused_appstore": {
     "explanation": "Message shown when a plugin install, import or update is refused because the App Store build of the app cannot download or import code (Apple guideline 2.5.2). Names the built-in card payment plugins as the alternative.",
     "flags": "",
@@ -1076,6 +1132,14 @@
   },
   "plugins.install.error.download_failed": {
     "explanation": "Error on a Plugin Store listing page when pressing Download failed for a reason with no more specific message; 'Download' is the button label on that page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.install.error.download_unavailable": {
+    "explanation": "Error on a Plugin Store listing page and store tile when the marketplace's download service has a temporary server problem; retry later. 'Download' is the button label.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -1491,11 +1555,10 @@
     ]
   },
   "plugins.manage.confirm_uninstall": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -1932,6 +1995,14 @@
   "plugins.permissions.desc.payout_suggest": {
     "explanation": "Consent line on the plugin install and permissions screen for the payout:suggest permission: the plugin may suggest per-person tip amounts that pre-fill the tip payout form; the manager confirms or edits each one and the plugin never writes the payout record. Shown as a short sentence next to the permission name.",
     "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.provider_sandbox": {
+    "explanation": "Plain-language line under a provider-scoped network permission on the plugin settings page and store detail, next to the raw name provider:<provider>:net:<host>. Says the address is reachable only while that signing provider is the selected one and its connection is in sandbox (test) mode, never a live address.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"
@@ -2524,6 +2595,54 @@
       "0.34"
     ]
   },
+  "plugins.settings.test.failed": {
+    "explanation": "Shown on a plugin's settings page when the plugin reports its check failed but gave no reason of its own. The settings stay saved.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.settings.test.not_run": {
+    "explanation": "Shown next to a plugin's Test connection button when the form could not be saved because fields are invalid, so the check was not run.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.settings.test.ok": {
+    "explanation": "Shown after a check mark when a plugin reports that its saved settings work (for example the connection to its service) and gave no message of its own.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.settings.test.retry": {
+    "explanation": "Button next to a Test connection result that could not be run; it runs the check again without saving the form again.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.settings.test.running": {
+    "explanation": "Status beside a plugin's Test connection button while the till asks the plugin to check its saved settings. Nothing is saved or changed by the check.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.settings.test.unavailable": {
+    "explanation": "Shown when the plugin did not answer its Test connection check (too slow, stopped, or not listening). It is not an error in what was typed; the settings stay saved.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.settings.title": {
     "explanation": "",
     "flags": "",
@@ -2621,6 +2740,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.store.appstore_note": {
+    "explanation": "One muted line in the header of the Plugin Store on the App Store build, which lists only themes and language packs. Tells the shop owner that card payments are built in and where to turn them on (Plugins). No price, plan or purchase wording on this surface.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.store.browse": {
@@ -3166,6 +3293,38 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.uninstall.dialog.delete_now": {
+    "explanation": "Checkbox in the uninstall dialog: also delete the plugin's saved data immediately instead of keeping it for the recovery period; irreversible; reminds the shop that keeping legally required records is its responsibility.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.uninstall.dialog.export_first": {
+    "explanation": "Link in the uninstall dialog to Settings > Data management > Export, shown when the plugin offers an export.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.uninstall.dialog.title": {
+    "explanation": "Heading of the dialog that asks before a plugin is uninstalled.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.uninstall.dialog.warning": {
+    "explanation": "Plain warning in the uninstall dialog: the plugin stops working and its saved data is kept for 30 days and then deleted, and the shop is told to export records it must keep by law.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.uninstall.error.replica_use_primary": {

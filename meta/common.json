@@ -147,6 +147,22 @@
       "0.34"
     ]
   },
+  "common.export.share_failed": {
+    "explanation": "Error notice after an export file could not be handed to the share sheet (the app can save files, this attempt failed). Tells the operator to try again or export a shorter date range.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "common.export.unavailable_here": {
+    "explanation": "Error notice when an export is tried in an app build that cannot save files yet (the native share sheet is switched off). States that nothing was exported and promises no workaround.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "common.keep_editing": {
     "explanation": "Dismiss button on the discard-unsaved-changes question: returns to the unsaved form.",
     "flags": "max-length:24",
@@ -321,6 +337,266 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "notice.read.banner": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.banner_cta": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "max-length:20",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.changed": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.\n\nPlaceholders:\n- %s: a short summary of what changed in the notice",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.choice_heading": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.confirm": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "max-length:24",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.done": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.edit_details": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.effect": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.full_heading": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.later": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "max-length:24",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.later_hint": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.lead": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.never": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.never_heading": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.no_details": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.receipt": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.receipt_setup": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.sent": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.sent_heading": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.sent_wizard": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.stop_heading": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.stop_v2": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.stop_wizard_v2": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.title": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.why": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notice.read.why_heading": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
     ]
   }
 }

@@ -1096,9 +1096,489 @@
       "0.34"
     ]
   },
+  "delivery.action.accept": {
+    "explanation": "Main button on a new delivery order: accepts it and tells the platform it will be ready in {minutes} minutes.",
+    "flags": "placeholders:\"{minutes}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.accept_short": {
+    "explanation": "Short form of the accept button for narrow screens.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.back": {
+    "explanation": "Closes the reject or time panel of a delivery order without doing anything.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.change_time": {
+    "explanation": "Opens the preparation time choices of a delivery order.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.collected": {
+    "explanation": "Button that marks a ready delivery order as handed to the courier or customer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.dismiss": {
+    "explanation": "Hides an ended delivery order from the list under the board.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.minutes": {
+    "explanation": "A preparation time choice in minutes; {minutes} is the number.",
+    "flags": "placeholders:\"{minutes}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.minutes_minus": {
+    "explanation": "Button that lowers the chosen preparation time by 5 minutes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.minutes_plus": {
+    "explanation": "Button that raises the chosen preparation time by 5 minutes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.ready": {
+    "explanation": "Button that marks a delivery order as ready for the courier or customer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.refused": {
+    "explanation": "Shown when the platform refused the till's answer on a delivery order.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.reject": {
+    "explanation": "Button that opens the reasons to reject a delivery order.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.retry": {
+    "explanation": "Sends the same answer again after the platform did not accept it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.sending": {
+    "explanation": "Chip on a delivery order while the till's answer waits to reach the platform.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.action.start": {
+    "explanation": "Button that marks an accepted delivery order as being prepared.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.attention.writeback_failed": {
+    "explanation": "Shown on a delivery order whose answer the platform did not confirm.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.board.empty": {
+    "explanation": "Shown on the delivery board when there are no delivery orders.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.board.tab_all": {
+    "explanation": "Link at the top of Online orders that shows the list of every online order (web shop and delivery).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.board.tab_delivery": {
+    "explanation": "Link at the top of Online orders that shows the delivery board.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.board.title": {
+    "explanation": "Heading of the delivery board: delivery-platform orders arranged in columns by progress.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.col.collected": {
+    "explanation": "Delivery board column: orders handed over in the last 20 minutes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.col.ended": {
+    "explanation": "Heading of the list under the delivery board of orders that ended (cancelled, rejected, expired).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.col.new": {
+    "explanation": "Delivery board column: orders waiting to be accepted or rejected.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.col.preparing": {
+    "explanation": "Delivery board column: accepted orders being prepared.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.col.ready": {
+    "explanation": "Delivery board column: orders ready for the courier or customer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.contact_platform": {
+    "explanation": "Advice to contact the delivery platform directly (its own app or support).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.countdown.expired": {
+    "explanation": "Shown when the platform's accept deadline has passed; the order can still be accepted if the platform allows it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.countdown.label": {
+    "explanation": "Label before the countdown to the platform's accept deadline on a new delivery order.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.countdown.none": {
+    "explanation": "Shown on a new delivery order whose platform gave no accept deadline.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.countdown.remaining": {
+    "explanation": "Countdown to the accept deadline; {time} is minutes and seconds, for example 01:30.",
+    "flags": "placeholders:\"{time}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.countdown.urgent": {
+    "explanation": "Shown next to the countdown when under a minute remains to accept a delivery order.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.err.actions_blocked": {
+    "explanation": "Shown when the till's answers to delivery orders are held (for example after this till stopped being the main till).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.err.invalid_transition": {
+    "explanation": "Shown when a tap on a delivery order no longer fits its state.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.err.save_failed": {
+    "explanation": "Shown when the till could not save a tap on a delivery order.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.err.window_expired": {
+    "explanation": "Shown when the platform refused an answer because its deadline passed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.expired": {
+    "explanation": "Status of a delivery order nobody answered in time.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.expired_by_platform": {
+    "explanation": "Status of a delivery order the platform itself let expire or ended; nothing more to do on the till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.late_cancel": {
+    "explanation": "Warning on a delivery order the platform cancelled after the shop accepted it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.line_note": {
+    "explanation": "Label of a customer note attached to one item of a delivery order.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.main_only": {
+    "explanation": "Shown on an additional till, which can see delivery orders but not answer them.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.more_items_plural": {
+    "explanation": "Opens the rest of a long item list on a delivery order; {count} is how many items are hidden.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.note.erased": {
+    "explanation": "Replaces a delivery order's customer note once the till erased it under this till's note retention setting; {hours} is that setting in hours.",
+    "flags": "placeholders:\"{hours}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.note.erased_plain": {
+    "explanation": "Replaces a delivery order's customer note once it was erased for another reason (time limit or the customer's data was erased).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.note.has_note": {
+    "explanation": "Pill on a delivery order (and the alert strip) saying the customer left a note.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.note.heading": {
+    "explanation": "Heading of the customer's note on a delivery order after it was accepted.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.note.no_auto": {
+    "explanation": "Line under the customer's note on a new delivery order.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "delivery.note_label": {
     "explanation": "Heading of the customer's free-text note on a delivery order; tells staff to read it before accepting (it may be an allergy).",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.offline.deadline": {
+    "explanation": "Second line of the offline banner on the delivery board.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.offline.title": {
+    "explanation": "Banner on the delivery board when the till has not reached the cloud recently.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.pickup_code": {
+    "explanation": "Label of the code the courier or customer quotes to collect a ready delivery order.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.platform.not_answering": {
+    "explanation": "Shown when the till's answer on a delivery order has waited more than a minute.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.platform.unknown": {
+    "explanation": "Shown as an order's platform on the delivery strip, board, kitchen display and printed kitchen ticket when the platform sent no name of its own. Printed in capitals on the ticket.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.ready_by": {
+    "explanation": "When an accepted delivery order should be ready; {time} is a clock time.",
+    "flags": "placeholders:\"{time}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.reject.busy": {
+    "explanation": "Reject reason: the shop is too busy.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.reject.closing_early": {
+    "explanation": "Reject reason: the shop is closing early.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.reject.final": {
+    "explanation": "Warning in the reject panel: one tap on a reason rejects the order for good.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.reject.item_unavailable": {
+    "explanation": "Reject reason: an item on the order is not available.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.reject.other": {
+    "explanation": "Reject reason: any other reason.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.reject.reason_label": {
+    "explanation": "Shown on a rejected delivery order; {reason} is the reject reason text.",
+    "flags": "placeholders:\"{reason}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.reject.title": {
+    "explanation": "Question above the reject reasons of a delivery order.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.scheduled_at": {
+    "explanation": "A scheduled delivery order: when preparation should start; {time} is a clock time.",
+    "flags": "placeholders:\"{time}\"",
     "labels": [],
     "lines": [
       "main"
@@ -1115,6 +1595,142 @@
   "delivery.service.delivery": {
     "explanation": "Order service type: the platform's courier delivers the order.",
     "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.settings.retention_max": {
+    "explanation": "Rule shown for the delivery note retention setting: the shop picks a whole number of hours from 1 to 72; a larger value is refused.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.silent.since": {
+    "explanation": "Follows the silent-till alert; {time} is a clock time or date and time.",
+    "flags": "placeholders:\"{time}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.silent.title": {
+    "explanation": "Alert strip when this till has not heard from the cloud for a while, even with no order waiting.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.sound": {
+    "explanation": "Toggle on the delivery board: this till chimes when a delivery order arrives.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.sound.enable": {
+    "explanation": "Button on the delivery alert strip when the browser blocked the chime until someone taps the screen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.sound.mute": {
+    "explanation": "Button on the delivery alert strip that silences the chime until the next new order.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.status.failed": {
+    "explanation": "Status of a delivery order the platform marked as failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.strip.from": {
+    "explanation": "Alert strip: which order is nearest its deadline. {platform} is the delivery platform's name, {number} the platform's order number.",
+    "flags": "placeholders:\"{platform}\":\"{number}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.strip.many_plural": {
+    "explanation": "Alert strip at the top of every till screen when several delivery orders wait for an answer; {count} is how many.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.strip.one": {
+    "explanation": "Alert strip at the top of every till screen when one delivery order waits for an answer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.strip.open": {
+    "explanation": "Button on the delivery alert strip that opens the delivery board at the order.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.ticket.header_collection": {
+    "explanation": "Printed on the kitchen ticket of an order the customer collects at the shop; printed in capitals.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.ticket.header_delivery": {
+    "explanation": "Printed on the kitchen ticket of a delivery order (a courier collects it); printed in capitals.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.ticket.not_printed": {
+    "explanation": "Status on a delivery order whose kitchen ticket failed to print; the order itself is not affected.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.ticket.note_box": {
+    "explanation": "Label printed in capitals at the top of the boxed customer note on a delivery kitchen ticket (it may be an allergy).",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.ticket.reprint": {
+    "explanation": "Button on a delivery order: print its kitchen ticket again (for example after the printer was out of paper).",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "delivery.ticket.via": {
+    "explanation": "Printed on a delivery kitchen ticket after the marketplace name: the service that relayed the order; %s is its short id, for example deliverect.\n\nPlaceholders:\n- %s: the relaying service's short id",
+    "flags": "max-length:24, placeholders:\"%s\"",
     "labels": [],
     "lines": [
       "main"
@@ -2002,6 +2618,14 @@
       "0.34"
     ]
   },
+  "tables.deactivate_confirm": {
+    "explanation": "Question asked before Deactivate in the table dialog; the verb button is 'Deactivate'.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tables.edit.done": {
     "explanation": "",
     "flags": "",
@@ -2027,6 +2651,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tables.edit_title": {
+    "explanation": "Title of the table dialog when an existing table is opened from the list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tables.error.create": {
@@ -2191,12 +2823,19 @@
       "0.34"
     ]
   },
-  "tables.new.submit": {
-    "explanation": "",
+  "tables.new.help_placed": {
+    "explanation": "Create-table dialog help line shown when the dialog was opened by tapping the floor plan (position already chosen).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
+      "main"
+    ]
+  },
+  "tables.new.submit": {
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
+    "flags": "",
+    "labels": [],
+    "lines": [
       "0.34"
     ]
   },
@@ -2219,12 +2858,19 @@
     ]
   },
   "tables.none": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
+    ]
+  },
+  "tables.none_tap_plus": {
+    "explanation": "Empty state of the Tables list (replaces the 'add below' wording now the form is a dialog).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tables.plan_aria": {
@@ -2234,6 +2880,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tables.qr.aria": {
+    "explanation": "Accessible name of a table's QR button in the Tables list, so several QR buttons are told apart; %s is the table name.\n\nPlaceholders:\n- %s: the table name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tables.qr.button": {
@@ -2313,12 +2967,19 @@
     ]
   },
   "tables.save": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
+    ]
+  },
+  "tables.search_placeholder": {
+    "explanation": "Placeholder and accessible name of the search box above the Tables list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tables.seats_n": {

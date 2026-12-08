@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "plugin_id": "com.universaltill.language-ms",
+  "locale": "ms",
+  "channels": {
+    "stable": {
+      "version": "2.20261207.49400",
+      "approved_count": 3881,
+      "key_count": 6182,
+      "source_commit": "1c60a750875c6a6642382f9bd8d21fb039e93fbb",
+      "published_at": "2026-12-07T13:43:20Z",
+      "run_id": 47833538531
+    }
+  }
+}

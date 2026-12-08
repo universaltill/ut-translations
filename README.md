@@ -4,7 +4,7 @@
 
 The Git backing of the Universal Till translation workbench — the
 self-hosted Weblate at `translate.universaltill.com`
-([ADR-0160](https://github.com/universaltill/ut-docs/blob/main/adr/0160-language-service-weblate-signed-bundles.md)).
+(ADR-0160).
 
 English is **not** written here. It lives in
 [`universal-till`](https://github.com/universaltill/universal-till)
@@ -76,7 +76,7 @@ invite limits a Weblate team to those components (ADR-0160 §3).
 |---|---|
 | `description` | the source string's **explanation** |
 | `placeholders` (one meaning per argument) | appended to the explanation (`- %s: the barcode …`) |
-| tokens in the English text: `%s`, `%[1]d`, `{{.X}}`, `{0}`, `{name}` | flag `placeholders:"%s":"{name}"` (enforced check) |
+| tokens in the English text: `%s`, `%[1]d`, Java/Android `%1$s`, `{{.X}}`, `{0}`, `{name}` | flag `placeholders:"%s":"{name}"` (enforced check) |
 | `max_length` | flag `max-length:N` (enforced check) |
 | `plural`, or ICU `plural`/`select`/`number` in the text | flag `icu-message-format` (enforced; the brace syntax is then checked by the ICU check, not listed as placeholders) |
 | `review: legal`, or any key in a `legal_namespaces` namespace without a reviewed `review_exception` (deny by default) | label **`legal`** — the publish step (ut-docs#4367) needs a `human-reviewers` approval for these |

@@ -98,6 +98,14 @@
       "0.34"
     ]
   },
+  "auth.error.pin_change_limit": {
+    "explanation": "Error shown on the change-PIN screen, and when a manager sets a staff PIN, once that person's PIN has been changed 5 times in the last 24 hours. Nothing was changed; suggests asking a manager or trying again tomorrow.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "auth.error.pin_format": {
     "explanation": "",
     "flags": "",
@@ -984,6 +992,30 @@
       "main"
     ]
   },
+  "elevation.summary.locations_address_off": {
+    "explanation": "Sentence in the manager-PIN prompt shown when a cashier turns off the per-location street address setting; says what the PIN will approve.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "elevation.summary.locations_address_on": {
+    "explanation": "Sentence in the manager-PIN prompt shown when a cashier turns on the per-location street address setting; says what the PIN will approve.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "elevation.summary.notice_read": {
+    "explanation": "Summary line in the manager PIN prompt when confirming that the notice was read.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "elevation.summary.order_no_scheme": {
     "explanation": "",
     "flags": "placeholders:\"%s\"",
@@ -1143,6 +1175,14 @@
   "elevation.summary.shift_slip_print": {
     "explanation": "Sentence in the manager-PIN prompt shown when a cashier prints the shift close slip after closing a shift: names the register whose shift the approver is allowing to be printed.\n\nPlaceholders:\n- %s: the register's name",
     "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "elevation.summary.shop_details": {
+    "explanation": "Manager PIN prompt summary when a cashier saves the Settings Shop details card.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"
@@ -1399,7 +1439,15 @@
     ]
   },
   "permissions.action.notices.view": {
-    "explanation": "Name of the permission that lets a role see the Notices bell and inbox, and mark notices read or acknowledged.",
+    "explanation": "Name of the old Notices permission. Migration 139 renames it to Notifications; the label stays only for a grant a replica pulled from a main still on an older version, so the permissions page shows a name instead of a raw key.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "permissions.action.notifications.view": {
+    "explanation": "Name of the permission that lets a role see the notification bell and centre, and mark notifications read, dismissed or acknowledged.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -1569,7 +1617,7 @@
     ]
   },
   "permissions.action_desc.data_management": {
-    "explanation": "",
+    "explanation": "One-line description under the Data management permission in the role permissions list (Users, Permissions). Says what a role holding it can do: back up and restore data, clean up or reset stored data, and see customers with their visits and notes. Clean-ups and resets still ask for a PIN.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -1613,8 +1661,8 @@
       "0.34"
     ]
   },
-  "permissions.action_desc.notices.view": {
-    "explanation": "One-line description of the Notices permission on the Permissions page.",
+  "permissions.action_desc.notifications.view": {
+    "explanation": "One-line description of the Notifications permission on the Permissions page.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -2792,6 +2840,270 @@
       "main"
     ]
   },
+  "staffroster.activate": {
+    "explanation": "Button that puts a deactivated staff member back on the 'who did it' picker.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.add.button": {
+    "explanation": "Label of the submit button that adds a new person to the staff list on the Staff settings page.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.add.label": {
+    "explanation": "Label above the field for the name of a new staff member.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.ask.help": {
+    "explanation": "Help text under the shop-wide 'ask who did it' switch.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.ask.off": {
+    "explanation": "Status chip next to the shop-wide 'ask who did it' switch when it is off.",
+    "flags": "max-length:8",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.ask.on": {
+    "explanation": "Status chip next to the shop-wide 'ask who did it' switch when it is on.",
+    "flags": "max-length:8",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.ask.title": {
+    "explanation": "Heading of the shop-wide switch on the Staff page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.ask.turn_off": {
+    "explanation": "Button that turns the shop-wide 'ask who did it' switch off.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.ask.turn_on": {
+    "explanation": "Button that turns the shop-wide 'ask who did it' switch on.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.chip.aria": {
+    "explanation": "Accessible name of the small name tag on a basket line showing which staff member did it. {name} is the staff member's name.",
+    "flags": "placeholders:\"{name}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.deactivate": {
+    "explanation": "Button that takes a staff member off the 'who did it' picker. Nothing is deleted: past sales keep their name.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.error.load_failed": {
+    "explanation": "Error page text when the staff list could not be read.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.error.name_empty": {
+    "explanation": "Error on the Staff page when the name field was empty.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.error.name_taken": {
+    "explanation": "Error on the Staff page when a staff name already exists (letters are compared without case).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.error.name_too_long": {
+    "explanation": "Error on the Staff page when a staff name is longer than 40 characters.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.error.not_found": {
+    "explanation": "Error when a staff member that was picked or edited no longer exists.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.error.roster_full": {
+    "explanation": "Error on the Staff page when the shop already has 60 staff.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.error.save_failed": {
+    "explanation": "Generic error on the Staff page when a save failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.inactive": {
+    "explanation": "Chip on a staff member who is taken off the 'who did it' picker.",
+    "flags": "max-length:14",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.intro": {
+    "explanation": "Intro text on the Staff settings page explaining that staff are not till users.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.item.always": {
+    "explanation": "Option in the item form: this item always asks which staff member did it.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.item.follow": {
+    "explanation": "Option in the item form: this item asks or not according to the shop-wide 'ask who did it' setting.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.item.label": {
+    "explanation": "Label of the select in the item edit form that sets whether adding this item asks which staff member did it.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.item.never": {
+    "explanation": "Option in the item form: this item never asks which staff member did it.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.list.empty": {
+    "explanation": "Empty state of the staff list: tells the owner to add a name.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.list.title": {
+    "explanation": "Heading above the list of staff on the Staff page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.name": {
+    "explanation": "Accessible label of a staff member's name field (not shown on screen).",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.popup.cancel": {
+    "explanation": "Button in the 'who did it' popup that closes it without adding the item.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.popup.clear": {
+    "explanation": "Button in the change-staff popup that removes the staff member from a basket line.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.popup.skip": {
+    "explanation": "Button in the 'who did it' popup that adds the item without naming anyone.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.popup.title": {
+    "explanation": "Heading of the sell-screen popup that asks which staff member did the item being added.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.save": {
+    "explanation": "Button that saves a renamed staff member.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "staffroster.title": {
+    "explanation": "Page title and menu entry for the shop's list of staff (the people who do the work, not till users).",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "users.activate": {
     "explanation": "",
     "flags": "",
@@ -2864,6 +3176,22 @@
       "0.34"
     ]
   },
+  "users.deactivate_confirm": {
+    "explanation": "Question asked before Deactivate in the Edit user dialog; the verb button is 'Deactivate'.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "users.edit_title": {
+    "explanation": "Title of the Users dialog when an existing user is opened from the list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "users.error.create": {
     "explanation": "",
     "flags": "",
@@ -2891,6 +3219,38 @@
       "0.34"
     ]
   },
+  "users.error.main_till_proof_invalid": {
+    "explanation": "Shown on the Users page or Change PIN page of a till that follows a main till when the main till requires the acting operator's PIN to confirm a user change (ut-docs#7416) and the PIN it received was wrong.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "users.error.main_till_proof_locked": {
+    "explanation": "Shown on the Users page or Change PIN page of a till that follows a main till when the main till is refusing PIN proofs from this till for a while after too many wrong PINs (ut-docs#7416).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "users.error.main_till_proof_required": {
+    "explanation": "Shown on the Users page or Change PIN page of a till that follows a main till when the main till requires the acting operator's PIN to confirm a user change (ut-docs#7416) and none was sent.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "users.error.main_till_tls_required": {
+    "explanation": "Shown on the Users page or Change PIN page of a till that follows a main till when the main till requires the operator's PIN but this till's link to it is not pinned TLS, so no PIN can be sent (ut-docs#7416).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "users.error.main_till_unreachable": {
     "explanation": "",
     "flags": "",
@@ -2907,6 +3267,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "users.error.pin_write_busy": {
+    "explanation": "Shown on the Users page (HTTP 503) when another PIN write on this till holds the PIN-write lock past its short wait, so this PIN change was not saved (ut-docs#7417).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "users.error.promote": {
@@ -2982,11 +3350,10 @@
     ]
   },
   "users.new.submit": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -3009,12 +3376,19 @@
     ]
   },
   "users.new_pin": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
+    ]
+  },
+  "users.pin_label": {
+    "explanation": "Visible label of the PIN field in the Edit user dialog (the field keeps no placeholder-only meaning).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "users.pin_set": {
@@ -3033,6 +3407,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "users.promote_confirm": {
+    "explanation": "Question asked before Promote to super admin; the verb button is 'Promote to super admin'.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "users.promote_hint": {
+    "explanation": "Warning above the Promote to super admin button in the Edit user dialog.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "users.promote_super_admin": {
@@ -3087,6 +3477,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "users.search_placeholder": {
+    "explanation": "Placeholder and accessible name of the search box above the Users list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "users.set_pin": {

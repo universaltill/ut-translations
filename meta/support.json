@@ -133,6 +133,40 @@
       "0.34"
     ]
   },
+  "issuereport.contact_email_check": {
+    "explanation": "Inline error under the bug-report email field when the address is malformed; says how to fix it.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "issuereport.contact_email_hint": {
+    "explanation": "Privacy line under the required email field of the bug-report panel: why the address is asked for, that it is kept only with the report, never used for marketing, and deleted when the shop's cloud data is deleted. Legal record ut-docs legal-reviews/2026-12-03-bug-report-contact-email-7815.md.",
+    "flags": "max-length:200",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "issuereport.contact_email_required": {
+    "explanation": "Inline error under the bug-report email field when it is empty at Send; says to enter an address and why.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "issuereport.contact_email_required_label": {
+    "explanation": "Label of the required email field in the bug-report panel; the field is prefilled with the shop email and editable.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "issuereport.description_required": {
     "explanation": "",
     "flags": "",
@@ -168,6 +202,22 @@
       "main"
     ]
   },
+  "issuereport.include_activity": {
+    "explanation": "Label of the tick box in the Report an issue panel that attaches the till's recent steps (from everyone using it) (pages opened, buttons pressed, their results) to the report. Ticked by default; sits on one line beside the box.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "issuereport.include_activity_hint": {
+    "explanation": "Small print under the activity tick box: says what the trail holds (last 50 pages and buttons used on this till by anyone, with results) and that it never holds typed text, card or customer details.",
+    "flags": "max-length:160",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "issuereport.intro": {
     "explanation": "",
     "flags": "",
@@ -187,20 +237,18 @@
     ]
   },
   "issuereport.mic_error": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "issuereport.my_reports.attached_audio": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -546,6 +594,14 @@
       "0.34"
     ]
   },
+  "issuereport.status.failing_reason.rejected": {
+    "explanation": "Reason line on My reports for a report the cloud refused for good (an old voice-only report). Says it will not be retried.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "issuereport.status.filed": {
     "explanation": "",
     "flags": "",
@@ -601,11 +657,10 @@
     ]
   },
   "issuereport.status.transcribing": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -664,38 +719,34 @@
     ]
   },
   "issuereport.voice_label": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "issuereport.voice_record": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "issuereport.voice_stop": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "issuereport.voice_unsupported": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   }

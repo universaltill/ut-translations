@@ -1,0 +1,6 @@
+{
+  "root": "../..",
+  "exclude": [
+    { "path": "config/surfaces.json", "reason": "machine clone URLs for the sync job (ut-cloud is cloned with a token), never shown to visitors" }
+  ]
+}

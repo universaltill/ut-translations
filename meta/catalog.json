@@ -309,6 +309,22 @@
       "main"
     ]
   },
+  "backoffice.problems.main_restored_resending.next": {
+    "explanation": "Back office, Recent problems card: next step for the re-send after a main-till restore; nothing to do, the message clears by itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.problems.main_restored_resending.reason": {
+    "explanation": "Back office, Recent problems card: plain reason when this additional till learned that the main till was restored from an older backup and is sending its recent sales again.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "backoffice.problems.next_label": {
     "explanation": "Back office, Recent problems card: label before the suggested next step of a problem, followed by the step sentence.",
     "flags": "",
@@ -590,6 +606,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "catalog.add_btn": {
+    "explanation": "Accessible name and tooltip of the icon-only + button that opens the new-entry form on the catalog page; neutral for every shop type (items, services). Verb only, no noun.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "catalog.add_item_btn": {
@@ -2217,6 +2241,14 @@
       "0.34"
     ]
   },
+  "catalog.empty_state": {
+    "explanation": "Empty-catalog message on the catalog page; neutral for every shop type, the + is the icon-only add button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "catalog.error.barcode_attach_failed": {
     "explanation": "",
     "flags": "",
@@ -2403,6 +2435,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "catalog.image.gallery_hint": {
+    "explanation": "Hint under the read-only gallery on the catalog Item image tab: the pictures beyond the first are edited on the shop's online account, not on the till. Keep the web address unchanged.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "catalog.image.original": {
@@ -3543,12 +3583,19 @@
     ]
   },
   "catalog.search_placeholder": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
+    ]
+  },
+  "catalog.search_placeholder_any": {
+    "explanation": "Placeholder and accessible name of the catalog search box; neutral for every shop type.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "catalog.sku_backfill.btn": {
@@ -3675,6 +3722,166 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "catalog.tags.add": {
+    "explanation": "Button next to the tag text box in the item form: adds the typed tag to the item. Keep it short.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.bad_char": {
+    "explanation": "Error under the tag text box: the typed tag has a comma, a vertical bar (|) or another character that is not allowed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.count": {
+    "explanation": "Small counter under the tag text box, shown when an item is close to its tag limit.\n\nPlaceholders:\n- %s: how many tags the item has now (a number)\n- %s: the maximum number of tags on one item (a number, 20)",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.create": {
+    "explanation": "First row of the suggestion list under the tag text box when the shop has no tag spelled like the typed text: tapping it creates the tag.\n\nPlaceholders:\n- %s: the text the user typed, e.g. 'Summer sale'",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.filter_active": {
+    "explanation": "Screen-reader label and tooltip of the tag filter button while the item list is narrowed to one tag.\n\nPlaceholders:\n- %s: the chosen tag's name, e.g. 'Summer sale'",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.filter_any": {
+    "explanation": "First row of the tag filter popup: shows items whatever their tags (takes the filter off).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.filter_clear": {
+    "explanation": "Label of the control that takes the tag filter off the item list (the x on the chosen tag, and a button in the 'nothing matches' line).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.filter_label": {
+    "explanation": "Screen-reader label, tooltip and popup title of the tag filter button beside the search box of the item list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.filter_search": {
+    "explanation": "Placeholder and screen-reader label of the search box in the tag filter popup (shown for shops with many tags).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.label": {
+    "explanation": "Heading above an item's tags in the item form. A tag is a free-text label an item carries besides its one category (for example 'Summer sale').",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.limit_items": {
+    "explanation": "Shown under the tag text box when an item already has the maximum number of tags, and as the reason when an import leaves a tag out.\n\nPlaceholders:\n- %s: the maximum number of tags on one item (a number, 20)",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.no_match": {
+    "explanation": "Added to the 'nothing matches' line of the item list while a tag filter is on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.placeholder": {
+    "explanation": "Placeholder inside the tag text box in the item form, with an example tag.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.remove": {
+    "explanation": "Screen-reader label and tooltip of the small x button on a tag chip in the item form.\n\nPlaceholders:\n- %s: the tag's name, e.g. 'Summer sale'",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.reserved": {
+    "explanation": "Error under the tag text box: tags starting with the letters 'ut:' are reserved for the system. Keep 'ut:' as it is.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.save_failed": {
+    "explanation": "Error after saving an item when the item itself was stored but its tags could not be.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.suggestions": {
+    "explanation": "Screen-reader name of the suggestion list under the tag text box in the item form.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.too_long": {
+    "explanation": "Error under the tag text box: the typed tag is too long.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.vocab_empty": {
+    "explanation": "Shown in the tag filter popup when no item has a tag.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.tags.vocab_full": {
+    "explanation": "Error when saving an item: the shop has reached the maximum number of different tags, so a new one cannot be created.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "catalog.take_photo": {
@@ -4537,6 +4744,22 @@
       "0.34"
     ]
   },
+  "designer.receipt.logo_align": {
+    "explanation": "Label of the choice, in the receipt designer, for where the shop logo sits at the top of the receipt.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "designer.receipt.logo_center": {
+    "explanation": "Option: logo in the middle of the receipt (the default).",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "designer.receipt.logo_help": {
     "explanation": "",
     "flags": "",
@@ -4553,6 +4776,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "designer.receipt.logo_left": {
+    "explanation": "Option: logo at the left edge of the receipt.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "designer.receipt.logo_remove": {
@@ -4582,6 +4813,14 @@
       "0.34"
     ]
   },
+  "designer.receipt.logo_right": {
+    "explanation": "Option: logo at the right edge of the receipt.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "designer.receipt.logo_saved": {
     "explanation": "",
     "flags": "",
@@ -4598,6 +4837,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "designer.receipt.logo_too_big": {
+    "explanation": "Shown under the logo upload when the picture has more pixels than the receipt designer accepts (over 4096 by 4096).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "designer.receipt.logo_upload": {
@@ -4672,6 +4919,14 @@
       "0.34"
     ]
   },
+  "designer.receipt.show_staff": {
+    "explanation": "Checkbox in the receipt designer: print the name of the staff member who did each item next to it on the receipt. Off by default.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "designer.receipt.show_tax": {
     "explanation": "",
     "flags": "",
@@ -4688,6 +4943,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "designer.receipt.show_vat": {
+    "explanation": "Checkbox in the receipt designer: print the shop's VAT number on the last line of the receipt when one has been entered under Invoices.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "designer.receipt.title": {
@@ -5164,6 +5427,22 @@
       "0.34"
     ]
   },
+  "import.issue.item_type_invalid": {
+    "explanation": "Import row detail (import from another till system): the row gives an item type the till does not know, so the row is not applied.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "import.issue.item_type_mismatch": {
+    "explanation": "Import row detail (import from another till system): the row says the item is a gift voucher (or a normal product) but the matching item in the catalog is the other type; the row is not applied.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "import.issue.name_invalid": {
     "explanation": "Import row detail: the product name is missing, too long or has forbidden characters.",
     "flags": "",
@@ -5253,6 +5532,14 @@
       "0.34"
     ]
   },
+  "import.issue.tag_invalid": {
+    "explanation": "Import row detail (import from another till system): the row names a tag the till does not accept, so the row is not applied.\n\nPlaceholders:\n- %s: the tag as the other system sent it",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "import.issue.too_many_barcodes": {
     "explanation": "Import row detail: the row lists more barcodes for one product than the till allows.\n\nPlaceholders:\n- %s: the maximum number of barcodes allowed on one item (a number)",
     "flags": "placeholders:\"%s\"",
@@ -5260,6 +5547,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "import.issue.too_many_tags": {
+    "explanation": "Import row detail (import from another till system): the row lists more tags for one product than the till allows.\n\nPlaceholders:\n- %s: the maximum number of tags allowed on one item (a number)",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "import.issue.vat_out_of_range": {
@@ -5744,6 +6039,14 @@
       "0.34"
     ]
   },
+  "import.status.tag_skipped": {
+    "explanation": "Warning on an import row whose file named a tag that could not be added; the item itself was imported. Sits in a narrow table cell after other status text: lower case, no full stop of its own.\n\nPlaceholders:\n- %s: the tag as written in the file, e.g. 'Summer sale'\n- %s: the reason, a full sentence from the item form, e.g. 'A tag can be 40 characters at most.'",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "import.status.tax_code_failed": {
     "explanation": "",
     "flags": "",
@@ -5895,6 +6198,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "import.system.change.tags": {
+    "explanation": "Name of a changed field in an import preview row: the product's tags. Lower case, joined into a list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "import.system.change.vat": {
@@ -7013,6 +7324,22 @@
       "0.34"
     ]
   },
+  "items.more.hint": {
+    "explanation": "One small line inside the opened More item tools fold-out on the Items page, above the tucked-away sections. It tells the shop owner why they are here and that nothing is switched off. It may be about one section or several, so avoid a wording that needs a plural.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "items.more.label": {
+    "explanation": "Label of the fold-out at the end of the section list on the Items page. It holds the sections (for example Modifiers, Option sets) that the shop type template tucked away. {count} is how many sections are inside, shown as a number in brackets. The same words are used open and closed. Keep it short: it sits in a narrow side list.",
+    "flags": "max-length:40, placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "items.option_sets.name": {
     "explanation": "",
     "flags": "",
@@ -7236,6 +7563,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "menulayout.rail_icon": {
+    "explanation": "Small note after a name on the Hidden menu tiles page, saying this hidden item is an icon on the left-side bar rather than a Menu tile.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "menulayout.rehide": {

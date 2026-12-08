@@ -871,6 +871,24 @@
       "main"
     ]
   },
+  "dl.win.store": {
+    "explanation": "Download link label: opens the app's Microsoft Store listing (Windows card). Keep the brand name 'Microsoft Store' unchanged.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "dl.win.store.note": {
+    "explanation": "Muted line under the Microsoft Store link: the Store listing is available in the United Kingdom only; elsewhere visitors use the installer above. Keep the availability statement exact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "dl.win.zip": {
     "explanation": "Download link label: portable Windows build. '.zip' is an extension, keep it.",
     "flags": "",

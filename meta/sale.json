@@ -198,8 +198,8 @@
     ]
   },
   "basket.col.price": {
-    "explanation": "",
-    "flags": "",
+    "explanation": "Column heading above the unit prices in the sell-screen basket. Shown in capitals in a narrow column (about 4rem); keep it one short word. A longer word is cut off with an ellipsis.",
+    "flags": "max-length:8",
     "labels": [],
     "lines": [
       "main",
@@ -216,8 +216,8 @@
     ]
   },
   "basket.col.total": {
-    "explanation": "",
-    "flags": "",
+    "explanation": "Column heading above the line totals in the sell-screen basket. Shown in capitals in a narrow column (about 4rem); keep it one short word. A longer word is cut off with an ellipsis.",
+    "flags": "max-length:8",
     "labels": [],
     "lines": [
       "main",
@@ -1074,6 +1074,262 @@
       "main"
     ]
   },
+  "customers.col.last_visit": {
+    "explanation": "Column heading for the date of the customer's most recent completed sale in the Customers list.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.col.name": {
+    "explanation": "Column heading for the customer's name in the Customers list.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.col.phone": {
+    "explanation": "Column heading for the customer's phone number in the Customers list.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.detail.back": {
+    "explanation": "Link at the top of a customer's page that goes back to the full Customers list.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.detail.contact": {
+    "explanation": "Heading of the card on a customer's page that lists their phone, email and address.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.empty": {
+    "explanation": "Empty state of the Customers list when the till has no customers at all. Says where customers come from (an import into the shop, or sample data) and that none can be typed in on this page yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.erase_link": {
+    "explanation": "Link at the bottom of a customer's page to Settings, Data management, where the customer's personal data can be erased. The arrow marks the menu path.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.error.not_found": {
+    "explanation": "Error page text when a customer's page is opened for a customer that does not exist on this till (for example, erased).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.error.replica_use_primary": {
+    "explanation": "Error shown on an additional till when someone tries to save customer notes. Starts with Not saved; customer data is changed on the main till only.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.field.address": {
+    "explanation": "Label for the customer's postal address on a customer's page.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.field.created": {
+    "explanation": "Label for the date the customer was added to this till, on a customer's page.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.field.email": {
+    "explanation": "Label for the customer's email address on a customer's page.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.field.phone": {
+    "explanation": "Label for the customer's phone number on a customer's page.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.field.postcode": {
+    "explanation": "Label for the customer's postcode (postal code) on a customer's page.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.intro": {
+    "explanation": "One-line intro at the top of the Customers page, above the search box. Says the list is the customers known on this till and that tapping a name opens their visits and notes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.load_more": {
+    "explanation": "Button under the Customers list that shows the next 50 customers.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.no_match": {
+    "explanation": "Empty state of the Customers list when the search matches nobody.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.no_visits": {
+    "explanation": "Shown in the Last visit column of the Customers list when the customer has no completed sale yet.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.notes.error.invalid": {
+    "explanation": "Error shown under the notes box when the notes contain bytes that are not valid text and so cannot be stored. Nothing was saved; the stored notes stay as they were.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.notes.error.max_length": {
+    "explanation": "Error shown under the notes box when the notes are longer than the limit. %d is that limit (a number of characters). Nothing was saved.\n\nPlaceholders:\n- %d: the maximum number of characters, such as 2000",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.notes.help": {
+    "explanation": "Help text above the notes box on a customer's page. The notes are private to staff, for example hair-cut preferences, and are never printed or shown to the customer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.notes.save": {
+    "explanation": "Button under the notes box on a customer's page that saves the notes.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.notes.saved": {
+    "explanation": "Confirmation shown next to the notes box after the notes were saved.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.notes.title": {
+    "explanation": "Heading of the card on a customer's page with the staff's private notes about the customer.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.replica_note": {
+    "explanation": "Status banner on the Customers pages of an additional till (one that follows a main till). Explains that only visits rung up on this till are shown and that notes are changed on the main till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.search": {
+    "explanation": "Label of the search box on the Customers list.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.search_ph": {
+    "explanation": "Placeholder inside the search box on the Customers page. The box finds customers by name or phone number.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.visits.empty": {
+    "explanation": "Empty state of a customer's visit list: they have no completed sale yet. Explains when a visit appears.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.visits.more": {
+    "explanation": "Note under a customer's visit list saying older visits exist but only the most recent are shown.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.visits.return": {
+    "explanation": "Small tag on a visit in a customer's history for a return (a refund of earlier goods) rather than a sale.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.visits.title": {
+    "explanation": "Heading of the card on a customer's page that lists their past sales (visits), newest first.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.visits.voided": {
+    "explanation": "Small tag on a visit in a customer's history for a sale that was voided (cancelled after it was completed).",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "filter.category_active": {
     "explanation": "",
     "flags": "",
@@ -1108,6 +1364,134 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "gallery.close": {
+    "explanation": "Accessible name of the icon-only Close button of the gallery viewer frame on the sale screen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.counter": {
+    "explanation": "Position counter under the picture gallery viewer, for example '2 / 4'. {position} is the current picture number, {total} how many pictures there are. Keep it short; the digits follow the language's own numerals.",
+    "flags": "placeholders:\"{position}\":\"{total}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.downloading_tile": {
+    "explanation": "Text shown in the gallery viewer in place of a picture that this till is still downloading in the background.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.empty": {
+    "explanation": "Shown in the gallery viewer when the item has no pictures (for example it was changed meanwhile).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.failed_tile": {
+    "explanation": "Text shown in the gallery viewer in place of a picture that failed to download, or that could not be shown.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.frame_label": {
+    "explanation": "Accessible name of the gallery viewer's frame on the sale screen (a dialog that is not modal).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.next": {
+    "explanation": "Accessible name of the icon-only Next button of the gallery viewer (it shows an arrow, no text).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.not_here_tile": {
+    "explanation": "Text shown in the gallery viewer in place of a picture that is not stored on this till (removed to save space, or not synced yet). It is downloaded again when online.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.open_larger": {
+    "explanation": "Accessible name of the icon-only button that makes the gallery viewer fill the whole screen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.paused_tile": {
+    "explanation": "Text on a picture of the gallery viewer that is not on this till yet while downloads are paused because the till is low on disk space or memory.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.photos_n": {
+    "explanation": "Button on a variant row of the catalog item screen that opens that variant's own pictures. {count} is the number of pictures.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.prev": {
+    "explanation": "Accessible name of the icon-only Previous button of the gallery viewer (it shows an arrow, no text).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.retry": {
+    "explanation": "Button in the gallery viewer, under a picture that failed to download: asks the till to download it again.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.slide_label": {
+    "explanation": "Screen reader name of one picture in the gallery viewer. {position} is the picture number, {total} how many pictures there are.",
+    "flags": "placeholders:\"{position}\":\"{total}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.title": {
+    "explanation": "Heading and accessible name of the picture gallery viewer for one item. {name} is the item's name (or the item and variant name).",
+    "flags": "placeholders:\"{name}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "gallery.variant_fallback": {
+    "explanation": "One line above the gallery viewer when a variant has no pictures of its own and the item's pictures are shown instead.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "hold.action": {
@@ -1389,6 +1773,358 @@
   },
   "notices.unread.sr": {
     "explanation": "Screen-reader-only word placed before the title of an unread notice.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.action.open_help": {
+    "explanation": "Button opening a help page from a notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.action.open_plugins": {
+    "explanation": "Button opening Plugins from a notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.action.open_settings": {
+    "explanation": "Button opening Settings from a notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.archive.empty": {
+    "explanation": "Text of the empty Archive.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.critical.ack": {
+    "explanation": "Button a manager presses to acknowledge a critical notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.critical.cashier": {
+    "explanation": "Line in the critical strip for a role that cannot open notifications.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.dismiss": {
+    "explanation": "Button moving a notification to the Archive.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.dismiss.aria": {
+    "explanation": "Accessible name of the Dismiss button, naming the notification.\n\nPlaceholders:\n- %s: the notification title",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.dismissed": {
+    "explanation": "Message shown in place of a dismissed notification, beside Undo.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.drawer.open_unread": {
+    "explanation": "Spoken name of the phone menu button when notifications are unread.\n\nPlaceholders:\n- %d: the number of unread notifications",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.empty.body": {
+    "explanation": "Text of the empty Inbox.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.empty.title": {
+    "explanation": "Heading of the empty Inbox.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.expires": {
+    "explanation": "Expiry date of a notification that has one.\n\nPlaceholders:\n- %s: the expiry date",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_available.body.android": {
+    "explanation": "Body of the update notification on an Android till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_available.body.blocked": {
+    "explanation": "Body of the update notification when automatic updates are blocked on this till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_available.body.can_update": {
+    "explanation": "Body of the update notification when this till can install the update itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_available.body.download": {
+    "explanation": "Body of the update notification when the update is installed by downloading it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_available.body.kiosk": {
+    "explanation": "Body of the update notification on a till that cannot install updates itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_available.title": {
+    "explanation": "Title of the update notification; %s is the new version, such as v0.36.3.\n\nPlaceholders:\n- %s: the new version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_release_notes.body": {
+    "explanation": "Body of the after-update notification; points to the release notes in Settings > About.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.update_release_notes.title": {
+    "explanation": "Title of the notification shown after an update; %s is the version, such as v0.36.2.\n\nPlaceholders:\n- %s: the installed version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.mark_read": {
+    "explanation": "Button on an unread notification that has no destination; marks it read.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.nav": {
+    "explanation": "Name of the bell in the navigation rail and the Menu tile; spoken when nothing is unread.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.nav.dot": {
+    "explanation": "Spoken name of the bell when only a suggestion dot is shown.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.nav.unread": {
+    "explanation": "Spoken name of the bell when something is unread.\n\nPlaceholders:\n- %d: the number of unread notifications",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.open": {
+    "explanation": "Button opening a message's link when the sender gave no label.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.pinned": {
+    "explanation": "Chip on a notification that stays at the top.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.read_all": {
+    "explanation": "Button that marks every unread notification read without dismissing any.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sender.cloud_notice": {
+    "explanation": "Sender shown on a message from Universal Till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sender.partner": {
+    "explanation": "Sender shown on a message from a partner.\n\nPlaceholders:\n- %s: the partner name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sender.sr": {
+    "explanation": "Screen-reader prefix before the sender of a notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sender.system": {
+    "explanation": "Sender shown on a notification the till raised itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sender.update": {
+    "explanation": "Sender shown on an update notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sev.critical": {
+    "explanation": "Severity word on a notification: critical.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sev.important": {
+    "explanation": "Severity word on a notification: important.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.sev.info": {
+    "explanation": "Severity word on a notification: information.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.show_less": {
+    "explanation": "Button collapsing an expanded notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.show_more": {
+    "explanation": "Button expanding a long notification; also marks it read.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.tab.archive": {
+    "explanation": "Tab listing dismissed notifications.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.tab.inbox": {
+    "explanation": "Tab listing notifications that are not dismissed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.target.unavailable": {
+    "explanation": "Muted text shown where a notification's button would be when its destination cannot be opened here.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.title": {
+    "explanation": "Heading of the notification centre page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.undo": {
+    "explanation": "Button restoring a dismissed notification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.unread": {
+    "explanation": "Chip on a notification that has not been opened.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -1707,6 +2443,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "pos.error.discount_negative": {
+    "explanation": "Error returned by the sale API when a payment request carries a negative sale discount. Nothing was charged and the basket is unchanged.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "pos.error.discount_not_permitted": {
@@ -2081,6 +2825,14 @@
       "0.34"
     ]
   },
+  "pos.toast.noncash_overtender": {
+    "explanation": "Sale screen error toast: the sale was not completed because a card or other non-cash payment was entered for more than the amount still due. Nothing was charged; the cashier lowers that amount or takes the rest as cash.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.toast.payment_cancelled": {
     "explanation": "Toast on the cashier till when the cashier cancelled a card tap and the payment service confirmed nothing was charged: the sale stays open.",
     "flags": "",
@@ -2350,6 +3102,14 @@
       "0.34"
     ]
   },
+  "pos.toast.zero_total_with_tax": {
+    "explanation": "Toast on the cashier till when a basket that comes to 0.00 would still record VAT, so the no-payment sale was refused: nothing is recorded and the basket is kept.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.col.refund_qty": {
     "explanation": "",
     "flags": "",
@@ -2375,6 +3135,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "refund.error.already_refunded": {
+    "explanation": "Notice on the refund screen when the cashier submits a refund form that already became a recorded return (for example after going Back to it, or tapping Refund again once the first refund finished). Nothing was refunded again; the screen reloads and tells the cashier to check what is left to refund below.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "refund.error.already_sent": {
@@ -2461,6 +3229,14 @@
       "main"
     ]
   },
+  "refund.error.other_refund_open": {
+    "explanation": "Error on the refund screen when the cashier starts a different refund (another payment, quantity or method) of a sale whose earlier card refund is still unconfirmed or not recorded. Tells the cashier nothing was refunded, to repeat the same refund from the refund screen, and if that is refused or the till has restarted since (only then is the refund listed there), to ask a manager to check Payments needing attention.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.error.outcome_unknown": {
     "explanation": "Error shown on the refund screen when the card provider could not confirm whether a refund was sent to the customer. Tells the cashier it may already have been sent, that nothing is recorded yet, to tap Refund again on the same screen, and not to use another method or reload.",
     "flags": "",
@@ -2471,6 +3247,14 @@
   },
   "refund.error.partial": {
     "explanation": "Error shown on the refund screen when a refund over several card payments was sent back on some of them but failed on the rest. Tells the cashier nothing is recorded yet, to tap Refund again on the same screen to finish, and not to use another method or reload.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.error.payment_exhausted": {
+    "explanation": "Error shown on the refund screen when the card (or other traced) payment the cashier chose to refund to has less left to refund than the return needs. Nothing was refunded or recorded; suggests another method or checking the amount.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -2488,6 +3272,14 @@
   },
   "refund.error.refunded_not_recorded": {
     "explanation": "Error on the refund screen when the card provider sent the money back to the customer but the till could not record the return. Tells the cashier not to refund again and that a manager must check Payments needing attention.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.error.restart_unconfirmed": {
+    "explanation": "Error on the refund screen when a refund was being sent to the card provider while the till restarted, so it is not known whether the money went back. Tells the cashier not to refund again and that a manager must check Payments needing attention.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -2578,6 +3370,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "refund.sending": {
+    "explanation": "Refund screen: short status text next to the disabled Refund button while the refund request is being sent.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "refund.submit": {
@@ -3273,9 +4073,17 @@
       "main"
     ]
   },
-  "tap.reader.till_id.help": {
-    "explanation": "Help line under the main till's id: when to use it.",
+  "tap.reader.till_id.auto": {
+    "explanation": "Muted line in the Phone card readers box: a phone normally finds the main till by itself.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reader.till_id.details": {
+    "explanation": "Summary of the closed Details section in the Phone card readers box that holds the till id.",
+    "flags": "max-length:20",
     "labels": [],
     "lines": [
       "main"
@@ -3283,6 +4091,14 @@
   },
   "tap.reader.till_id.label": {
     "explanation": "Label before the main till's id on the Tills page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reader.till_id.manual": {
+    "explanation": "Help line inside Details: when to type the till id by hand on a phone.",
     "flags": "",
     "labels": [],
     "lines": [

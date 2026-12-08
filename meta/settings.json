@@ -422,7 +422,17 @@
     ]
   },
   "backup.cloud.key.blocked": {
-    "explanation": "Shown when the shop owner switched the cloud copy of the key off on my.universaltill.com; says backups still go to the cloud under the till's own key (legal wording).",
+    "explanation": "Shown when the shop owner switched the cloud copy of the key off on my.universaltill.com; says only that the till does not send one (legal wording).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.key.blocked_uploads": {
+    "explanation": "Second sentence after backup.cloud.key.blocked, shown only while this till holds a key and the card is not in the needs-link state: backups still go to the cloud under the till's own key (legal wording).",
     "flags": "",
     "labels": [
       "legal"
@@ -682,9 +692,21 @@
     ]
   },
   "backup.cloud.key.status_on": {
-    "explanation": "Status in the Cloud backups card when the cloud copy of the key is on.",
+    "explanation": "Status in the Cloud backups card when the copy is on and the cloud holds it (legal wording).",
     "flags": "",
-    "labels": [],
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.key.status_on_pending": {
+    "explanation": "Status in the Cloud backups card when the copy is on but the till has no confirmation that the cloud holds it (not sent, or the send failed); the till retries with its next cloud backup; carries the full exposure sentence because the cloud may already hold it (legal wording).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]
@@ -729,8 +751,8 @@
       "main"
     ]
   },
-  "backup.cloud.privacy": {
-    "explanation": "Short privacy note in the Cloud backups card, always shown: the off-site copy is encrypted on the till, and who can approve a restore. Makes no claim about a cloud copy of the key; that is backup.cloud.privacy_copy (legal wording).",
+  "backup.cloud.privacy_copy": {
+    "explanation": "Privacy note in the Cloud backups card shown only while the plan includes cloud backups and the cloud holds a wrapped copy of the backup key (confirmed by the cloud, or the till's own send, or assumed after choosing No): we could technically decrypt, and an account takeover could approve a restore (legal wording).",
     "flags": "",
     "labels": [
       "legal"
@@ -739,8 +761,28 @@
       "main"
     ]
   },
-  "backup.cloud.privacy_copy": {
-    "explanation": "Privacy note in the Cloud backups card shown only while the cloud holds, or the owner asked it to hold, a wrapped copy of the backup key: we could technically decrypt, and an account takeover could approve a restore (legal wording).",
+  "backup.cloud.privacy_copy_lapsed": {
+    "explanation": "Privacy note in the Cloud backups card when the plan no longer includes cloud backups and the cloud held, or may hold, a wrapped copy of the key; makes no deletion-date promise, only that the owner can delete it on my. (legal wording).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.privacy_key_here": {
+    "explanation": "Sentence after backup.cloud.privacy_restore, shown only while this till holds the backup key and the card is not in the needs-link state: the till encrypts without asking the cloud for the key (legal wording).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "backup.cloud.privacy_restore": {
+    "explanation": "Privacy note in the Cloud backups card, always shown: copies are encrypted on the till, and a restore needs the shop owner's approval on my. with a fresh sign-in and second factor; the owner (not the reader) is sent an email. Makes no claim about the key copy; see backup.cloud.privacy_copy (legal wording).",
     "flags": "",
     "labels": [
       "legal"
@@ -1419,6 +1461,46 @@
       "0.34"
     ]
   },
+  "locations.address.city": {
+    "explanation": "Label of the city/town field in the Locations edit dialog.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "locations.address.legend": {
+    "explanation": "Legend of the optional address group in the Locations edit dialog. The address is not required.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "locations.address.postcode": {
+    "explanation": "Label of the postcode field in the Locations edit dialog. Postal code of the premises.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "locations.address.street": {
+    "explanation": "Label of the street field in the Locations edit dialog (first line of the premises address).",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "locations.col.address": {
+    "explanation": "Column heading on the Locations list for the optional premises address (street, postcode, city). Shown only when the address option is on.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "locations.col.name": {
     "explanation": "",
     "flags": "",
@@ -1480,6 +1562,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "locations.error.address": {
+    "explanation": "Error shown in the Locations edit dialog when the address could not be stored. If the name was changed in the same save, it was kept; saving again repeats both.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "locations.error.create": {
@@ -1642,6 +1732,14 @@
       "0.34"
     ]
   },
+  "nav.customers": {
+    "explanation": "Menu tile and page title for the Customers page: the shop's own customers with their visits and notes. One short word.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "nav.designer": {
     "explanation": "",
     "flags": "",
@@ -1730,6 +1828,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "nav.notifications": {
+    "explanation": "Label of the Notifications tile on the Menu page.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "nav.orders": {
@@ -1880,6 +1986,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "page.title.delivery_board": {
+    "explanation": "Browser tab title of the delivery board (Online orders, Delivery view).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "page.title.fiscal_device": {
@@ -2034,6 +2148,14 @@
   },
   "page.title.notices": {
     "explanation": "Browser tab title of the Notices inbox page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "page.title.notifications": {
+    "explanation": "Browser title of the notification centre page.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -2355,6 +2477,14 @@
   },
   "pay.attention.empty": {
     "explanation": "Shown in the card after the last listed payment was dealt with.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.explain.approved_no_sale": {
+    "explanation": "Explain line on a listed card tap whose payment was confirmed (by the payment service or a manager) but whose sale was never saved because the till restarted; tells the manager to check the payment at the provider and refund it there only if it is not already refunded, and that new taps are not paused.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -3153,46 +3283,6 @@
       "0.34"
     ]
   },
-  "registration.notice.availability": {
-    "explanation": "Fifth paragraph: selling never waits for the cloud. checkin-notice-v2; legal text.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
-  "registration.notice.body": {
-    "explanation": "First paragraph: what the till sends each start and on updates or plugin changes. checkin-notice-v2; legal text, translate faithfully, do not add or remove a data item.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
-  "registration.notice.controller": {
-    "explanation": "Last paragraph: who is responsible for the data (company name and number stay as written). checkin-notice-v2; legal text.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
-  "registration.notice.fields": {
-    "explanation": "Second paragraph: what is never sent. checkin-notice-v2; legal text.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
   "registration.notice.prompt": {
     "explanation": "Status-bar link on a till set up before the notice existed; opens Settings, Privacy, where the notice is shown. Keep it short.",
     "flags": "max-length:32",
@@ -3201,8 +3291,8 @@
       "main"
     ]
   },
-  "registration.notice.purpose": {
-    "explanation": "Third paragraph: why we use it and the legitimate-interest basis. checkin-notice-v2; legal text.",
+  "registration.notice.v3.availability": {
+    "explanation": "Selling never waits for the cloud. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
     "flags": "",
     "labels": [
       "legal"
@@ -3211,8 +3301,8 @@
       "main"
     ]
   },
-  "registration.notice.retention": {
-    "explanation": "Fourth paragraph: how long the data and the connecting address are kept. checkin-notice-v2; legal text.",
+  "registration.notice.v3.body": {
+    "explanation": "First paragraph: what the till sends and when. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
     "flags": "",
     "labels": [
       "legal"
@@ -3221,8 +3311,8 @@
       "main"
     ]
   },
-  "registration.notice.stop_hint": {
-    "explanation": "Sixth paragraph: how to stop, the person rights, the right to complain to the data protection authority, and the support email. checkin-notice-v2; legal text.",
+  "registration.notice.v3.controller": {
+    "explanation": "Who is responsible for the data (company name and number stay as written). checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
     "flags": "",
     "labels": [
       "legal"
@@ -3231,8 +3321,68 @@
       "main"
     ]
   },
-  "registration.notice.title": {
-    "explanation": "Heading of the notice (setup wizard last screen, Settings Privacy card) that says what the till sends to Universal Till. Owner-approved checkin-notice-v2 text; legal text, translate faithfully.",
+  "registration.notice.v3.fields": {
+    "explanation": "Second paragraph: the shop details are sent only while shared, and what is never sent. 'Settings > Shop details' must match the card title settings.shop_details.title. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "registration.notice.v3.purpose": {
+    "explanation": "Why we use it and the legitimate-interest basis. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "registration.notice.v3.required": {
+    "explanation": "Third paragraph: the four values setup requires. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "registration.notice.v3.retention": {
+    "explanation": "How long the data is kept. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "registration.notice.v3.title": {
+    "explanation": "Heading of the notice (setup wizard last screen, Settings Privacy and Shop details cards, the Name your shop page) that says what the till sends to Universal Till. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "registration.notice.v4.receipt": {
+    "explanation": "Legal text notice-read-v1 / checkin-notice-v4 (ADR-0238 amendment 2026-12-04, #7716). Translate faithfully. Never translate as agree, accept or consent; the button is a statement of fact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "registration.notice.v4.stop_hint": {
+    "explanation": "The right to object, the stop switch, the deletion sentence (an unclaimed shop without an account has its shop name, till name and city deleted from the cloud), the person rights and the right to complain. 'Settings > Privacy' and 'Send usage facts' must match settings.privacy.title and settings.registration.send_usage_facts. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
     "flags": "",
     "labels": [
       "legal"
@@ -4105,7 +4255,7 @@
     ]
   },
   "settings.cloud_staff.help": {
-    "explanation": "Help text of the manager-only Settings card for per-staff sales in cloud reports: staff are identified by staff ID, never by name, and it is off by default.",
+    "explanation": "Help text of the manager-only Settings card for per-cashier sales in cloud reports: cashiers are identified by staff ID, never by name, and it is off by default; the Staff list (who did each line) shows names to the owner only.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -5105,6 +5255,86 @@
       "0.34"
     ]
   },
+  "settings.diagnostics.gallery_budget": {
+    "explanation": "Settings, Diagnostics, Pictures: the most disk space the extra pictures may use; the least recently viewed are removed first. {megabytes} is a number.",
+    "flags": "placeholders:\"{megabytes}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_failed": {
+    "explanation": "Settings, Diagnostics, Pictures: how many extra pictures failed to download. {count} is a number.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_files": {
+    "explanation": "Settings, Diagnostics, Pictures: how many extra pictures are stored and how much space they use. {files} is a number, {megabytes} the size in megabytes.",
+    "flags": "placeholders:\"{files}\":\"{megabytes}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_heading": {
+    "explanation": "Heading of the Pictures part of Settings, Diagnostics: the state of the extra item pictures that download in the background.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_intro": {
+    "explanation": "Explanation under the Pictures heading in Settings, Diagnostics.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_pending": {
+    "explanation": "Settings, Diagnostics, Pictures: how many extra pictures still have to be downloaded. {count} is a number.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_state_on": {
+    "explanation": "Settings, Diagnostics, Pictures: downloading extra item pictures is running.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_state_paused_disk": {
+    "explanation": "Settings, Diagnostics, Pictures: downloading is paused because the disk is nearly full; it resumes by itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_state_paused_memory": {
+    "explanation": "Settings, Diagnostics, Pictures: downloading is paused because the till is short of memory; it resumes by itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.gallery_up_to_date": {
+    "explanation": "Settings, Diagnostics, Pictures: nothing is waiting to download and nothing failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.diagnostics.intro": {
     "explanation": "",
     "flags": "",
@@ -5133,8 +5363,8 @@
     ]
   },
   "settings.diagnostics.log_off": {
-    "explanation": "",
-    "flags": "",
+    "explanation": "Diagnostic mode card, shown instead of a log folder on devices that write no log file (Android, iOS): says the device keeps recent events in memory and how to send them to support.",
+    "flags": "max-length:260",
     "labels": [],
     "lines": [
       "main",
@@ -5175,6 +5405,38 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.diagnostics.ring_copy": {
+    "explanation": "Button that copies the recent warnings and errors list to the clipboard.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.ring_empty": {
+    "explanation": "Shown when the in-memory recent events list is empty.",
+    "flags": "max-length:70",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.ring_heading": {
+    "explanation": "Heading above the list of recent warnings and errors on the Diagnostic mode card.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.ring_note": {
+    "explanation": "Explains what the recent events list holds (time, level, area, short problem type) and that it holds no customer or sales data.",
+    "flags": "max-length:220",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.diagnostics.session_id": {
@@ -6424,6 +6686,606 @@
       "0.34"
     ]
   },
+  "settings.fiscal_connect.account": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.account_id.invalid": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.account_id.label": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.disclosure": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.environment.invalid": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.environment.label": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.environment.production": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.environment.sandbox": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.failed_mode": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.intro": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.owner_required": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.pin_wrong": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.recover": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.recover.confirm_body": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.recover.confirm_dismiss": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.recover.confirm_ok": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.recover.failed": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.recover.ok": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.remove": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.remove.confirm_body": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.remove.confirm_dismiss": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.remove.confirm_ok": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.removed": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.result": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.satellite_readonly": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.save": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.saved": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.auth": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.busy": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.connect": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.dns": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.http_status": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.no_credential": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.not_permitted": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.parse": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.provider_inactive": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.timeout": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.tls": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.transport": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.test": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.test.failed": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.test.last": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.test.never": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.test.ok": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.test.running": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.title": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.token.help": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.token.label": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.token.required": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.token.stored": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: chip.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.token.too_long": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.unavailable": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.blocked.export_first": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.blocked.open_sale": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.blocked.open_shift": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.blocked.open_transaction": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.changed": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.choose": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.confirm.pin": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.confirm.submit": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.confirm.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.current": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.fiskaltrust.name": {
+    "explanation": "English source for the hardware signing card screens (ut-docs#7349). Never claims compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.fiskaly.name": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.hardware.desc": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.hardware.name": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.hardware.needs_main_till": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.hardware.unavailable_build": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.intro": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.none.desc": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.none.name": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.not_available": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.satellite_readonly": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.shadow_notice": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.title": {
+    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.fiscal_signer.missing.install_btn": {
     "explanation": "",
     "flags": "",
@@ -7087,6 +7949,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.locations_address.hint": {
+    "explanation": "Help text under the Settings > Stock checkbox for recording a street address per stock location: what fields appear, that turning it off hides the fields but keeps entered addresses, and that it applies to the whole shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.locations_address.label": {
+    "explanation": "Label of the Settings > Stock checkbox that adds optional street, postcode and city fields to each stock location.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.move.approve": {
@@ -8194,6 +9072,38 @@
       "main"
     ]
   },
+  "settings.receipt_designer.help": {
+    "explanation": "Explains what the receipt designer controls (header, footer, logo, item codes, staff names, subtotal, barcode) and that changes apply to every new receipt, on screen and printed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.receipt_designer.manager_only": {
+    "explanation": "Shown instead of the open button to a signed-in user who is not a manager.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.receipt_designer.open": {
+    "explanation": "Button on the Settings > Receipts & printers card that opens the receipt designer page.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.receipt_designer.title": {
+    "explanation": "Title of the Settings > Receipts & printers card that leads to the receipt designer, and its menu entry.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.registration.last_checkin": {
     "explanation": "Line in the Settings Privacy card: when the cloud last answered this till. The placeholder is a date and time already formatted for the language.\n\nPlaceholders:\n- %s: the date and time of the last check-in, already formatted",
     "flags": "placeholders:\"%s\"",
@@ -8579,6 +9489,134 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.shop_details.help": {
+    "explanation": "Help line under the Shop details card title.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.locate": {
+    "explanation": "Button on Settings > Shop details that reads the device position once and fills the address fields. Legal text location-permission-v1 (#7716 s.7): keep the wording.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.locate_explain": {
+    "explanation": "Pre-prompt shown before the button (legal text location-permission-v1, #7716 s.7). Must say: the device tells the till where it is, once; the position goes through our servers to an address lookup service; the shop can check and change the fields; the position is not kept, only the address the shop saves; needs internet. Never call the system permission 'consent'.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.locate_unavailable": {
+    "explanation": "Shown when the location lookup cannot be used (denied, unsupported, offline, no address found or the service is busy). Legal text location-permission-v1 (#7716 s.7). Points to typing the address.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.remove_hint": {
+    "explanation": "Muted hint on the Shop details card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_held_older": {
+    "explanation": "Status line: the cloud still holds an earlier shared copy; the latest edits on the till are not collected yet. Must not say the cloud holds nothing.\n\nPlaceholders:\n- %s: the date and time Universal Till started holding the shared details, already formatted",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_not_collected": {
+    "explanation": "Status line: sharing is ticked, but Universal Till's cloud does not collect these details yet and does not keep what the main till sends. Must not say shared or stored, and must not say the cloud holds nothing from this shop (it holds the city and country). 'main till' is the shop's main till, as in settings.shop_details.unshare_confirm.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_off": {
+    "explanation": "Status line: not shared.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_pending": {
+    "explanation": "Status line: the details on the till are newer than the cloud's last answer (not sent yet, offline, or not confirmed yet). The main till sends them; do not say 'this till' or 'shared'.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_sent": {
+    "explanation": "Neutral status line: the main till sent the details, the cloud did not say whether it stored them. Must not say shared or stored.\n\nPlaceholders:\n- %s: the date and time the main till's last report was answered, already formatted",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_shared": {
+    "explanation": "Status line of the Shop details card when Universal Till's cloud confirmed it stored this shop's current details. Say shared, never 'sent'. The placeholder is a date and time already formatted for the language.\n\nPlaceholders:\n- %s: the date and time Universal Till started holding the shared details, already formatted",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_stopped": {
+    "explanation": "Extra status line while the stop switch is off. Must match settings.registration.send_usage_facts and settings.privacy.title.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.status_withdrawing": {
+    "explanation": "Status line: unticked, the deletion is not yet confirmed by the cloud.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.title": {
+    "explanation": "Title of the Settings card with the town or city and the shop's contact details. Must match 'Settings > Shop details' in registration.notice.fields.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.unshare_confirm": {
+    "explanation": "Says what unticking does, on the Shop details card. shop-details-notice-v1 (ADR-0238, legal record #7716 s.6a); legal text beside the opt-out tick, translate faithfully. Never translate as consent or \"I agree\".",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
     ]
   },
   "settings.shop_type.change_button": {
@@ -8988,6 +10026,14 @@
       "main"
     ]
   },
+  "settings.template.preview.group_hidden_items": {
+    "explanation": "Heading in the shop type change review, above the list of Items page sections that will be tucked into the More item tools fold-out. Use the same words for \"More item tools\" as in items.more.label, without the number.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.template.preview.group_kept": {
     "explanation": "Heading of the list of values the shop set itself, which a shop type change keeps.",
     "flags": "",
@@ -8998,6 +10044,14 @@
   },
   "settings.template.preview.group_shown": {
     "explanation": "Heading of the list of tiles and settings that will be shown after a shop type change.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.group_shown_items": {
+    "explanation": "Heading in the shop type change review, above the list of Items page sections that will leave the More item tools fold-out and show in the main section list again.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -9127,6 +10181,14 @@
   "settings.template.undo.banner": {
     "explanation": "Undo banner text after a shop type change; {type} is the new shop type label.",
     "flags": "placeholders:\"{type}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.undo.card_note": {
+    "explanation": "Note on the Shop type card while a dismissed undo is still possible; {date} is the last day Undo works.",
+    "flags": "placeholders:\"{date}\"",
     "labels": [],
     "lines": [
       "main"
@@ -9940,6 +11002,22 @@
       "main"
     ]
   },
+  "settings.update.error.checksums_unreachable_plural": {
+    "explanation": "Banner after Update now failed: the till could not download the update's signed checksum file (the safety check it verifies the update with), even after retrying ({count} = tries; plural forms per language). The till keeps selling. A sentence saying when it tries again follows.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.error.download_unreachable_plural": {
+    "explanation": "Banner after Update now failed: the till could not finish downloading the update file, even after retrying and resuming ({count} = tries; plural forms per language). The till keeps selling. A sentence saying when it tries again follows.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.update.error.failed": {
     "explanation": "Generic message when installing an update failed for any reason without a more specific message; the details go to the till's log.",
     "flags": "max-length:120",
@@ -9951,6 +11029,30 @@
   "settings.update.error.newer_data": {
     "explanation": "Shown when an in-app update is refused because the till runs a test (pre-release/nightly/hand-built) build and the release may be older than its database. Must never suggest deleting or resetting data.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.error.release_unreachable_plural": {
+    "explanation": "Banner after Update now failed: the till could not read the release information from the update server, even after retrying ({count} is how many tries it made; plural forms per language). The till keeps selling. A sentence saying when it tries again follows.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.error.retry_manual": {
+    "explanation": "Second sentence of an update-failure banner when nothing will retry by itself (automatic updates off, an additional till, or a development build). It points at the status-bar update button, whose label changes after a failure, so it does not quote a label.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.error.retry_nightly": {
+    "explanation": "Second sentence of an update-failure banner when automatic updates are on: the till tries again in its nightly update window.\n\nPlaceholders:\n- %s: start of this till's nightly update window, HH:MM\n- %s: end of that window, HH:MM",
+    "flags": "max-length:120, placeholders:\"%s\"",
     "labels": [],
     "lines": [
       "main"
@@ -10151,6 +11253,38 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.user_sync.enable": {
+    "explanation": "Checkbox label that switches sign-out of changed users on other tills on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.user_sync.help": {
+    "explanation": "Help text of that card: what it does when a PIN, role or active state changes on the main till, that it is off by default, and that an offline till catches up on its next sync.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.user_sync.save": {
+    "explanation": "Save button of that Settings card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.user_sync.title": {
+    "explanation": "Heading of the Settings card that switches sign-out of changed users on other tills on or off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.value": {
