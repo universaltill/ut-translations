@@ -884,8 +884,32 @@
       "main"
     ]
   },
+  "status.cloud_heal.ask_manager_short": {
+    "explanation": "Visible words in the status-bar chip, after the problem words, for a signed-in person who may not open Settings (a cashier) when the till needs a person to fix its shop connection. Never a button.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.btn_check_again": {
+    "explanation": "Button on a deleted-shop notice that asks the cloud again now whether the shop was restored.",
+    "flags": "max-length:28",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "status.cloud_heal.btn_code": {
     "explanation": "Link in the status-bar chip that opens this till's page to connect with a pairing code.",
+    "flags": "max-length:28",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.btn_download_data": {
+    "explanation": "Button on a deleted-shop notice that opens the till's backup download.",
     "flags": "max-length:28",
     "labels": [],
     "lines": [
@@ -1108,6 +1132,34 @@
       "main"
     ]
   },
+  "status.cloud_heal.shop_deleted_until": {
+    "explanation": "DRAFT, review: legal. Sentence for a till whose shop was deleted but can still be restored by the owner; the placeholder is the last day of the 30-day undo window.\n\nPlaceholders:\n- %s: the date the owner can restore the shop until",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.shop_purged": {
+    "explanation": "DRAFT, review: legal. Sentence for a till whose shop was permanently deleted after the undo window: nothing can be restored, the till's own data stays.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.shop_purged_short": {
+    "explanation": "Short words in the status-bar chip on a till whose shop was permanently deleted.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "status.cloud_heal.unnamed_shop": {
     "explanation": "Fallback name in the 'now belongs to' chip when the cloud did not give the other shop's name.",
     "flags": "",
@@ -1117,7 +1169,15 @@
     ]
   },
   "status.cloud_heal.waiting": {
-    "explanation": "Full sentence (chip tooltip, Tills banner, Settings notice)  when a till must wait for a date (a new key is not yet trusted, or a daily limit was reached) before it reconnects by itself.\n\nPlaceholders:\n- %s: the date and time it reconnects",
+    "explanation": "Full sentence (chip tooltip, Tills banner, Settings notice)  when a till must wait until another day (a new key is not yet trusted, or a daily limit was reached) before it reconnects by itself. Used only for another day; later today uses status.cloud_heal.waiting_at.\n\nPlaceholders:\n- %s: the date and time it reconnects",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.waiting_at": {
+    "explanation": "Full sentence (chip tooltip, Tills banner, Settings notice) when a till will reconnect to its shop by itself later today. The placeholder is a clock time such as 14:30.\n\nPlaceholders:\n- %s: the time of day it reconnects",
     "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [
@@ -1125,7 +1185,15 @@
     ]
   },
   "status.cloud_heal.waiting_short": {
-    "explanation": "Short words in the status-bar chip when a till will reconnect to its shop by itself at a later time.\n\nPlaceholders:\n- %s: the date and time it reconnects",
+    "explanation": "Short words in the status-bar chip when a till will reconnect to its shop by itself on another day. Later today uses status.cloud_heal.waiting_short_at.\n\nPlaceholders:\n- %s: the date and time it reconnects",
+    "flags": "max-length:32, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.waiting_short_at": {
+    "explanation": "Short words in the status-bar chip when a till will reconnect to its shop by itself later today. The placeholder is a clock time such as 14:30.\n\nPlaceholders:\n- %s: the time of day it reconnects",
     "flags": "max-length:32, placeholders:\"%s\"",
     "labels": [],
     "lines": [
@@ -1304,6 +1372,14 @@
       "0.34"
     ]
   },
+  "status.no_internet_reason": {
+    "explanation": "Tooltip of the red status-bar No internet chip: names why the till's last check of the cloud failed. %s is a short technical code (dns, timeout, refused, no_route, tls, proxy, blocked, other); keep the code as is. One line.\n\nPlaceholders:\n- %s: a short technical failure code such as dns or timeout, shown as is",
+    "flags": "max-length:120, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "status.offline": {
     "explanation": "",
     "flags": "",
@@ -1408,6 +1484,38 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "status.report_archive.not_main": {
+    "explanation": "Status-bar chip: the cloud keeps the shop's main-till reports only from the till set as main till, so this till's reports stay on it. One line, brief. States a fact only; no claim about compliance.",
+    "flags": "max-length:48",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.report_archive.not_main_hint": {
+    "explanation": "Tooltip of that chip: why, what stays, and the one way out (make this till the main till on my.universaltill.com; keep that address as is). States a fact only; no claim about compliance.",
+    "flags": "max-length:260",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.report_archive.parked_hint": {
+    "explanation": "Tooltip of the parked-reports chip: the cloud copy never changes, so these reports are kept on this till and not sent again; it also points to the export under Settings, Report retention. States a fact only; no claim about compliance.",
+    "flags": "max-length:260",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.report_archive.parked_plural": {
+    "explanation": "Status-bar chip: reports that differ from the copy already stored in the cloud for the same day; they stay on this till ({count} is the number of reports; plural forms per language). Short, one line; it sits in a narrow pill.",
+    "flags": "max-length:100, icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "status.report_archive.refused": {

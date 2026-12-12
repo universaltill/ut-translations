@@ -2,7 +2,7 @@
   "sale": {
     "name": "Sale",
     "description": "The sale screen: basket, scanning, payment, holds, refunds and the quick-button grid.",
-    "keys": 675
+    "keys": 695
   },
   "catalog": {
     "name": "Catalog",
@@ -17,22 +17,22 @@
   "reports": {
     "name": "Reports",
     "description": "Reports, the journal, end of day and the audit trail.",
-    "keys": 393
+    "keys": 394
   },
   "staff": {
     "name": "Staff",
     "description": "Users, permissions, sign-in, PIN elevation and shifts.",
-    "keys": 406
+    "keys": 414
   },
   "settings": {
     "name": "Settings",
     "description": "Settings, admin menus, locations, registers, country settings, translations and the subscription.",
-    "keys": 1421
+    "keys": 1527
   },
   "tills": {
     "name": "Tills",
     "description": "Tills and devices: sync, pairing, Bluetooth devices, status chips, diagnostics, recovery and uninstall.",
-    "keys": 654
+    "keys": 667
   },
   "setup": {
     "name": "Setup",
@@ -52,7 +52,7 @@
   "plugins": {
     "name": "Plugins",
     "description": "The plugin marketplace, plugin pages and the assistant.",
-    "keys": 383
+    "keys": 408
   },
   "support": {
     "name": "Support",
@@ -62,6 +62,6 @@
   "common": {
     "name": "Common",
     "description": "Shared words and messages used across many screens.",
-    "keys": 65
+    "keys": 68
   }
 }

@@ -2093,6 +2093,14 @@
       "0.34"
     ]
   },
+  "reports.tips.error.worker_not_target": {
+    "explanation": "Refusal (409) when a payout names someone who cannot receive payouts (a deactivated user or a built-in till identity).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.tips.error.worker_retired": {
     "explanation": "Refusal (409) when a payout names a payout-only worker that was removed or retired.",
     "flags": "",
@@ -2272,9 +2280,9 @@
       "main"
     ]
   },
-  "reports.tips.payee_former_name": {
-    "explanation": "Name stored in place of a removed payout-only worker's name; %s is a short code from its id.\n\nPlaceholders:\n- %s: a short code",
-    "flags": "placeholders:\"%s\"",
+  "reports.tips.payee_former_name_code": {
+    "explanation": "Shown in reports, the export and the Worker filter in place of a removed payout-only worker's name. {code} is the first six characters of its id.",
+    "flags": "placeholders:\"{code}\"",
     "labels": [],
     "lines": [
       "main"

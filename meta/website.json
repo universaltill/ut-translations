@@ -413,6 +413,42 @@
       "main"
     ]
   },
+  "contact.partnerde.contract": {
+    "explanation": "Legal statement of who the customer contracts with: the Universal Till account and paid plan with Task Runner Technology Ltd (our terms and price list set what they include), the distributor's own services with HAAFT-IT. HAAFT-IT, Universal Till and Task Runner Technology Ltd are proper nouns: do not translate.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "contact.partnerde.country": {
+    "explanation": "Country line of the German distributor's postal address on the Contact page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "contact.partnerde.role": {
+    "explanation": "What our German distributor HAAFT-IT does (sales, setup, local support, German regulatory matters for us), and that Universal Till is not yet ready for fiscal use in Germany (pilots only). No claim of certification, approval, legal or tax advice, or availability: do not add one. HAAFT-IT is a proper noun: do not translate.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "contact.partnerde.t": {
+    "explanation": "Heading of the card naming our distributor in Germany on the Contact page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "contact.partners.d": {
     "explanation": "Short text of the partners card.",
     "flags": "",
@@ -906,7 +942,7 @@
     ]
   },
   "faq.a2": {
-    "explanation": "FAQ answer 2: the till is free forever on own hardware, open source under the MIT licence, no monthly fee for the core; paid plans only cover cloud and services. Pricing and licence claims, keep exact.",
+    "explanation": "FAQ answer 2: the till is free forever on own hardware, open source under the MIT licence, no monthly fee for the core; paid plans have no minimum term on monthly billing; optional cloud extras and the card provider's own fees may cost extra; in Germany the shop also needs a TSE (certified fiscal security device), a separate product that is not part of any plan price. Must not say or imply that we do not sell a TSE or that we supply one free. Pricing and licence claims, keep exact.",
     "flags": "",
     "labels": [
       "legal"
@@ -1109,7 +1145,7 @@
     ]
   },
   "free.pay": {
-    "explanation": "Sentence under the free list: anything running in the shop is free; the shop only pays for our cloud and our people. Pricing claim.",
+    "explanation": "Sentence under the free list: our software is free when it runs in the shop; the shop only pays for our cloud and our people. Says software on purpose: a device the shop buys (for example a German TSE) is not covered. Pricing claim.",
     "flags": "",
     "labels": [
       "legal"
@@ -1351,7 +1387,7 @@
     ]
   },
   "hero.lede": {
-    "explanation": "Hero paragraph on the home page: never stops selling, runs on hardware the shop already owns, costs nothing to start, no minimum term on monthly billing except Germany's managed TSE line (the exception stays in the same sentence). Pricing claims, keep exact.",
+    "explanation": "Hero paragraph on the home page: never stops selling, runs on hardware the shop already owns, costs nothing to start, no minimum term on monthly billing, no card-machine tie-in. Pricing claims, keep exact.",
     "flags": "",
     "labels": [
       "legal"
@@ -1582,7 +1618,7 @@
     ]
   },
   "meta.home.desc": {
-    "explanation": "Meta description (search snippet) of the home page: free EPOS and till, no monthly fee for the core, no minimum term on monthly billing (Germany's managed TSE line excepted). Pricing claims, keep exact. At most 160 characters (seo-prerender test).",
+    "explanation": "Meta description (search snippet) of the home page: free EPOS and till, no monthly fee for the core, no minimum term on monthly billing. Pricing claims, keep exact. At most 160 characters (seo-prerender test).",
     "flags": "",
     "labels": [
       "legal"
@@ -2350,6 +2386,14 @@
       "main"
     ]
   },
+  "pluginspage.report": {
+    "explanation": "Link text on a plugin page that opens the marketplace form for reporting that plugin listing (illegal, harmful or misleading content).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pluginspage.screenshot": {
     "explanation": "Alt text base for a plugin screenshot image (a number may be appended by the page).",
     "flags": "",
@@ -2655,7 +2699,7 @@
     ]
   },
   "pricing.lede": {
-    "explanation": "Intro paragraph under the Pricing heading. Claims: the app is free on the shop's own hardware, paid features are in the cloud plans, and the software is never charged per till (the German fiscal device line is a separate, clearly shown line).",
+    "explanation": "Intro paragraph under the Pricing heading. Claims: the app is free on the shop's own hardware, paid features are in the cloud plans, the software is never charged per till, and in Germany the shop also needs a fiscal device (TSE), a separate product that is not part of any plan price. Must not say or imply that we do not sell a TSE, or that a plan includes one.",
     "flags": "",
     "labels": [
       "legal"
@@ -2772,8 +2816,48 @@
       "main"
     ]
   },
+  "pricing.tse.ask": {
+    "explanation": "Link under the German TSE price list: opens an email to us to ask for TSE prices.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.tse.cloud": {
+    "explanation": "Row of the German TSE price list: a cloud TSE (signs online, no device at the till), a yearly product; no amount is published yet, so the price is on request. Do not add an amount or a vendor name. Legal and pricing sensitive.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.tse.hw": {
+    "explanation": "Row of the German TSE price list: a hardware TSE (USB or microSD device at the main till), bought once; no amount is published yet, so the price is on request. Do not add an amount or a vendor name. Legal and pricing sensitive.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.tse.own": {
+    "explanation": "Row of the German TSE price list: a shop that uses its own TSE, when we support that TSE, pays us no TSE price (it still pays its plan, if any). Must not say that a TSE from us is free. Legal and pricing sensitive.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "pricing.tse.t": {
-    "explanation": "Heading of the box on the German price list about the managed TSE (certified fiscal security device).",
+    "explanation": "Heading of the box under the German plan prices: the price list for the TSE (certified fiscal security device), which is separate from the plan prices.",
     "flags": "",
     "labels": [
       "legal"
@@ -3013,7 +3097,7 @@
     ]
   },
   "start.lede": {
-    "explanation": "Intro paragraph: pick a device, install one small app, follow the setup wizard; no technical skills needed, and no minimum term on monthly billing except Germany's managed TSE line (contract claim, the exception stays in the same sentence, keep exact).",
+    "explanation": "Intro paragraph: pick a device, install one small app, follow the setup wizard; no technical skills needed, and no minimum term on monthly billing (contract claim, keep exact).",
     "flags": "",
     "labels": [
       "legal"
@@ -3481,7 +3565,7 @@
     ]
   },
   "why.exit.d": {
-    "explanation": "Benefit text: no minimum term on monthly billing, cancel any month, take all data away free of charge; the one exception is Germany's managed TSE line, which has a minimum in months per activated main till (merchant terms clause 6; the number comes from the price file). Contract/pricing claim, keep exact.",
+    "explanation": "Benefit text: no minimum term on monthly billing, cancel any month, take all data away free of charge. No exception is stated (no plan carries a TSE line). Contract/pricing claim, keep exact.",
     "flags": "",
     "labels": [
       "legal"
@@ -3746,19 +3830,9 @@
       "main"
     ]
   },
-  "wiz.n.deowndevice": {
-    "explanation": "Note for Germany: the visitor may stay on the Local or Local Plus plan using their own approved fiscal device. Legal-sensitive.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
   "wiz.n.detsemin": {
-    "explanation": "Note for Germany: law requires a TSE (certified fiscal security device) for every business whatever till is used; Local and Local Plus users bring their own, from Shop a managed one is {tse} per month excluding VAT per main till; that managed line has a minimum term of {months} months for each activated main till and the plan itself has none (merchant terms clause 6); the free app is therefore not zero cost in Germany. {tse} is a formatted amount and {months} a whole number, both supplied by the page. Legal and pricing sensitive.\n\nPlaceholders:\n- 1: {tse} — a ready formatted monthly price for the managed fiscal device, supplied by the page\n- 2: {months} — the whole number of months of the minimum term, supplied by the page from the price file",
-    "flags": "placeholders:\"{tse}\":\"{months}\"",
+    "explanation": "Note for Germany, shown in the wizard result and in the TSE box of the German price list: the law requires a TSE (certified fiscal security device) for a business that uses an electronic till, and having one is the shop's own duty; a TSE is a separate product with its own prices and is not part of any plan price; the shop can get a hardware or a cloud TSE through us, or use its own TSE if we support it (the shop asks us which); fiscal use in Germany is not generally available yet and runs only for shops that agreed it with us, so the shop must ask before relying on it; the free app is therefore not zero total cost in Germany. Must not say or imply that we do not sell a TSE, that a TSE is part of a plan price, or that we supply one free; names no amount and no vendor. Legal and pricing sensitive.",
+    "flags": "",
     "labels": [
       "legal"
     ],
@@ -4238,26 +4312,6 @@
       "main"
     ]
   },
-  "wiz.price.tse": {
-    "explanation": "Extra price line (Germany): the monthly surcharge, excluding VAT, for the managed fiscal device (TSE) per main till. States it is not discounted on annual billing.\n\nPlaceholders:\n- 1: {price} — a ready formatted price with currency symbol, for example £30, supplied by the page",
-    "flags": "placeholders:\"{price}\"",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
-  "wiz.price.tsemin": {
-    "explanation": "Extra price line (Germany), shown under the managed fiscal device (TSE) line: that line (not the plan) has a minimum term in months for each activated main till; if the plan ends earlier, we keep that till's managed fiscal device (TSE) running, and billed, until the minimum is over (merchant terms clause 6). Legal and pricing sensitive.\n\nPlaceholders:\n- 1: {months} — the whole number of months of the minimum term, supplied by the page from the price file",
-    "flags": "placeholders:\"{months}\"",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
   "wiz.price.unpub": {
     "explanation": "Price line when no price is published yet for the visitor's country; invites them to contact us.",
     "flags": "",
@@ -4410,8 +4464,8 @@
       "main"
     ]
   },
-  "wiz.r.defiscal": {
-    "explanation": "Reason bullet for Germany: a managed fiscal device (TSE) is available from the Shop plan for an extra monthly fee per main till.",
+  "wiz.r.deowntse": {
+    "explanation": "Reason bullet for Germany when the visitor ticked the fiscal device need: a fiscal device (TSE) is needed, it is a separate product and not part of any plan price, so the need does not raise the plan. Must not say or imply that we do not sell a TSE, that a TSE is included in a plan, or that we supply one free. Legal and pricing sensitive.",
     "flags": "",
     "labels": [
       "legal"

@@ -1095,6 +1095,202 @@
       "main"
     ]
   },
+  "cloud.connect.email_already_claimed": {
+    "explanation": "Error when the cloud answers 409: this shop already has an owner. Points to the plan under Settings, Subscription (the arrow-free path).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_busy": {
+    "explanation": "Shown while the link email is being requested.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_failed": {
+    "explanation": "Error when the cloud could not send the link email.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_help": {
+    "explanation": "Short explanation under the email button of what the emailed link does: one link, sign in or create the account with that same address. No promise of timing or outcome.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_invalid": {
+    "explanation": "Error when the typed email address is not valid.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_label": {
+    "explanation": "Label of the email field on the Start your cloud page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_mail_unavailable": {
+    "explanation": "Error when the cloud answers 503: email cannot be sent right now; use a pairing code instead.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_placeholder": {
+    "explanation": "Example email shown inside the empty email field.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_rate_limited": {
+    "explanation": "Error when the cloud answers 429 without a wait time: too many requests, try again later.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_rate_limited_wait": {
+    "explanation": "Error when the cloud answers 429 with a wait time: too many requests, try again after the given number of minutes.\n\nPlaceholders:\n- %d: the number of minutes to wait, whole number",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_rejected": {
+    "explanation": "Error when the cloud answers 400: it did not accept the typed email address.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_sent": {
+    "explanation": "Confirmation after the cloud accepted the request: a link was sent to the address, open it and sign in with that address, valid for 1 hour (ADR-0253).\n\nPlaceholders:\n- %s: the email address the link was sent to",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_unavailable": {
+    "explanation": "Error when the cloud does not support email links yet; points to the pairing code below.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.have_code": {
+    "explanation": "Link under the email form for owners who already have an account and use a pairing code instead.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.hero": {
+    "explanation": "One-line pitch at the top of the Start your cloud page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.point_ai": {
+    "explanation": "Bullet: optional use of the shop's own AI assistant account (the shop picks the provider and pays it itself); no till feature depends on it. Never names a plan.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.point_anywhere": {
+    "explanation": "Bullet: manage the shop from a phone.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.point_safe": {
+    "explanation": "Bullet on the Start your cloud page: data is kept in the cloud with backups. Honest wording: no absolute safety claim.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.start_connect": {
+    "explanation": "Same button on stores where trial or purchase wording is not allowed (iOS). Short.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.start_trial": {
+    "explanation": "Main button on the Start your cloud page: emails the owner a link and starts the free trial. Short.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.terms_intro": {
+    "explanation": "Sentence above the terms checkbox saying why the owner must accept the Merchant Terms before the shop is connected to the cloud.",
+    "flags": "max-length:220",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.terms_title": {
+    "explanation": "Heading of the terms box on the Start your cloud page.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.title": {
+    "explanation": "Browser tab title of the simple page where a shop owner starts the cloud for this till.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.via_main": {
+    "explanation": "Note on a till joined to a main till, which handles the cloud connection.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "countrysettings.col.country": {
     "explanation": "",
     "flags": "",
@@ -1419,30 +1615,6 @@
       "0.34"
     ]
   },
-  "layout.salon.services": {
-    "explanation": "Menu tile and Items library label that replaces Items for a barber, salon or service shop: what they sell are services, not products.",
-    "flags": "max-length:20",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "layout.salon.settings_group": {
-    "explanation": "Settings group heading for a barber or salon shop that groups the printer and tills cards together: the equipment.",
-    "flags": "max-length:20",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "layout.salon.settings_group_desc": {
-    "explanation": "One-line description under the Hardware tile on the Settings home for a barber or salon shop: the printer and tills.",
-    "flags": "max-length:80",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "locations.activate": {
     "explanation": "",
     "flags": "",
@@ -1696,6 +1868,54 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "menu.cloud.connect": {
+    "explanation": "Label of the first Menu tile for a local till, inviting the owner to start the cloud.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menu.cloud.connect_sub": {
+    "explanation": "Second line of that tile: start the free trial.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menu.cloud.connect_sub_nobuy": {
+    "explanation": "Second line of that tile on stores where purchase wording is not allowed (iOS).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menu.cloud.plan": {
+    "explanation": "Label of the first Menu tile when a paid plan is active.\n\nPlaceholders:\n- %s: the plan name, such as Shop",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menu.cloud.plan_sub": {
+    "explanation": "Second line of the Menu plan tile.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menu.cloud.plan_sub_nobuy": {
+    "explanation": "Second line of the Menu plan tile on store builds (iOS, Play, App Store) where no purchase wording is allowed: opens the plan details only.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "menu.group.administration": {
@@ -6659,6 +6879,30 @@
       "0.34"
     ]
   },
+  "settings.error.main_till_proof_invalid": {
+    "explanation": "Shown next to a Settings card on a till that follows a main till when the main till requires the operator's PIN to confirm a settings change and the PIN it received was wrong (ut-docs#7905).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.error.main_till_proof_locked": {
+    "explanation": "Shown next to a Settings card on a till that follows a main till when the main till is refusing PIN proofs from this till for a while after too many wrong PINs (ut-docs#7905).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.error.main_till_proof_required": {
+    "explanation": "Shown next to a Settings card on a till that follows a main till when the main till requires the operator's PIN to confirm a settings change, none was sent, and this screen cannot open the PIN dialog (ut-docs#7905, #8095); tells the operator to make the change on the main till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.error.main_till_refused": {
     "explanation": "",
     "flags": "",
@@ -6666,6 +6910,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.error.main_till_tls_required": {
+    "explanation": "Shown next to a Settings card on a till that follows a main till when the main till requires the operator's PIN but this till's link to it is not pinned TLS, so no PIN can be sent (ut-docs#7905).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.error.main_till_unreachable": {
@@ -6688,6 +6940,14 @@
   },
   "settings.fiscal_connect.account": {
     "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.account_id.help": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7925): hint under the CashBox id field saying where the owner finds the id. Plain words; the vendor name is never part of the string. Keep the portal menu path (Configuration > CashBoxes) as the portal shows it.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -7278,6 +7538,94 @@
       "main"
     ]
   },
+  "settings.fiscal_provider.signing.chip_off": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.chip_on": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.chip_paused": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.off_text": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.on_text": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.paused_text": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.title": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.turn_off": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.turn_on": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing_off": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing_on": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.fiscal_provider.title": {
     "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
     "flags": "",
@@ -7311,6 +7659,486 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.fiscal_unsigned.afterwards": {
+    "explanation": "Note under the list: sales a later check confirmed signed. Placeholders: count.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.cancel": {
+    "explanation": "Link leaving the confirmation step.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.clear_destination": {
+    "explanation": "Button removing the saved destination.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.cleared": {
+    "explanation": "Status line after the destination was cleared.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.col.outage": {
+    "explanation": "Column heading: the id of the outage the sale belongs to.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.col.reason": {
+    "explanation": "Column heading: the reason the till recorded for the missing signature.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.col.receipt": {
+    "explanation": "Column heading: receipt number.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.col.state": {
+    "explanation": "Column heading: whether the sale was exported or sent.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.col.total": {
+    "explanation": "Column heading: sale total.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.col.when": {
+    "explanation": "Column heading: when the sale was made.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.confirm_ok": {
+    "explanation": "Verb button that confirms enabling sending.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.confirm_q": {
+    "explanation": "Question of the confirm dialog before enabling sending.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.confirm_text": {
+    "explanation": "Confirmation text before enabling a send; followed by the host.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.count_chip": {
+    "explanation": "Chip showing how many unsigned sales match the date filter. Placeholders: count.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.destination_hint": {
+    "explanation": "Hint under the destination field.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.destination_host": {
+    "explanation": "Label before the host of the saved destination.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.destination_label": {
+    "explanation": "Label of the destination field.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.download_csv": {
+    "explanation": "Link downloading the unsigned sales as a CSV file.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.download_json": {
+    "explanation": "Link downloading the unsigned sales as a JSON file.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.empty": {
+    "explanation": "Empty state of the list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.error.cross_origin": {
+    "explanation": "Error for a request that did not come from the till's own page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.error.date": {
+    "explanation": "Error for an unusable date or export format.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.error.destination": {
+    "explanation": "Error for a destination that is not https or not public.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.error.mode": {
+    "explanation": "Error for an unknown send mode.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.filter": {
+    "explanation": "Button applying the date filter.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.from": {
+    "explanation": "Label of the start-date filter.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.intro": {
+    "explanation": "Intro under the page title. States what the till does; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.last_error": {
+    "explanation": "Label before the last short error code of a send.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.list_title": {
+    "explanation": "Heading of the list card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.mode_auto": {
+    "explanation": "Send mode: the till sends by itself and retries while offline.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.mode_label": {
+    "explanation": "Label of the send mode choice.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.mode_manual": {
+    "explanation": "Send mode: the manager sends with a button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.mode_off": {
+    "explanation": "Send mode: nothing is sent.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.next_page": {
+    "explanation": "Link to the next page of the list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.no_destination": {
+    "explanation": "Plain statement when no destination is set.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.no_destination_chip": {
+    "explanation": "Chip: no destination is set, so nothing is sent.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.count": {
+    "explanation": "Outage log column: how many sales were unsigned during the outage.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.ended": {
+    "explanation": "Outage log column: when signing resumed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.ongoing": {
+    "explanation": "Chip for an outage that has not ended.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.reason": {
+    "explanation": "Outage log column: why signing was skipped.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.reason_breaker": {
+    "explanation": "Outage cause: the signer failed several asks in a row.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.reason_switch": {
+    "explanation": "Outage cause: the owner's signing switch was off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.started": {
+    "explanation": "Outage log column: when signing was first skipped.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage_since": {
+    "explanation": "Prefix before the start time of the outage a sale belongs to.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outages_empty": {
+    "explanation": "Empty state of the outage log.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outages_title": {
+    "explanation": "Heading of the outage log card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.save": {
+    "explanation": "Button saving the send settings.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.saved": {
+    "explanation": "Status line after saving the send settings.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.send_intro": {
+    "explanation": "Intro of the send card; says there is no built-in recipient.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.send_now": {
+    "explanation": "Button sending the queued list now.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.send_off": {
+    "explanation": "Status line when Send now is used while sending is off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.send_title": {
+    "explanation": "Heading of the send card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.sent_failed": {
+    "explanation": "Status line after Send now failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.sent_ok": {
+    "explanation": "Status line after Send now succeeded.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.state.exported": {
+    "explanation": "Chip: the sale was included in a download.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.state.new": {
+    "explanation": "Chip: the sale was not exported or sent yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.state.sent": {
+    "explanation": "Chip: the sale was accepted by the destination.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.stats": {
+    "explanation": "Counts of the send queue. Placeholders: pending, given_up, sent.",
+    "flags": "placeholders:\"{pending}\":\"{given_up}\":\"{sent}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.title": {
+    "explanation": "Page title and menu tile: the list of sales completed while the signer could not be reached or signing was switched off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.to": {
+    "explanation": "Label of the end-date filter.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.home.back": {
@@ -11784,6 +12612,30 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "template.service.services": {
+    "explanation": "Menu tile and Items library label that replaces Items for a barber, salon or service shop: what they sell are services, not products.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "template.service.settings_group": {
+    "explanation": "Settings group heading for a barber or salon shop that groups the printer and tills cards together: the equipment.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "template.service.settings_group_desc": {
+    "explanation": "One-line description under the Hardware tile on the Settings home for a barber or salon shop: the printer and tills.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "translations.col.key": {
