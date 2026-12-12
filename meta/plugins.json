@@ -418,7 +418,7 @@
     ]
   },
   "plugin.secret.get_from_my": {
-    "explanation": "Heading of the row on a plugin's settings page that fetches the plugin's key from my.universaltill.com with a one-time code instead of typing it. 'my.' is the owner's web page for their shop.",
+    "explanation": "Heading of the row on a plugin's settings page that fetches the plugin's key from the shop's cloud account (my.universaltill.com) with a one-time code instead of typing it. Customers call it their cloud account, not 'my.'.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -661,6 +661,62 @@
       "0.34"
     ]
   },
+  "plugins.change_notice.check": {
+    "explanation": "Button in the important-setting notice that opens the plugin's settings page.",
+    "flags": "max-length:25",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.change_notice.check_for": {
+    "explanation": "Screen-reader name of the Check settings button when the notice lists several plugins; %s is the plugin's name.\n\nPlaceholders:\n- %s: the plugin name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.change_notice.dismiss": {
+    "explanation": "Button that hides the important-setting notice. Nothing is lost; the change stays in the till's history.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.change_notice.item_cloud": {
+    "explanation": "One line of that notice: first %s is the setting's name, second %s the date and time. The setting was changed from the shop's my.universaltill.com account. Never shows the value.\n\nPlaceholders:\n- %s: the setting name\n- %s: the date and time",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.change_notice.item_till": {
+    "explanation": "One line of that notice: first %s is the setting's name, second %s the date and time. The setting was changed on this till. Never shows the value.\n\nPlaceholders:\n- %s: the setting name\n- %s: the date and time",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.change_notice.show_all": {
+    "explanation": "Summary of the expandable list that shows the older lines of the important-setting notice.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.change_notice.title": {
+    "explanation": "Heading of the notice on the Plugins page and a plugin's settings page when a setting that plugin marked as important (for example where payments go) was changed.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.current_version": {
     "explanation": "",
     "flags": "",
@@ -696,6 +752,14 @@
   },
   "plugins.data.delete_now.retained": {
     "explanation": "Refusal shown when the plugin's data is under a legal retention period and cannot be deleted yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.data.delete_now.retention_unknown": {
+    "explanation": "Shown in the uninstall dialog and when deleting an uninstalled plugin's data is refused: the plugin's files could not be read to find its legal keep period, so the data is kept with no end date until the plugin is installed again.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -1105,6 +1169,14 @@
       "main"
     ]
   },
+  "plugins.install.error.cloud_only": {
+    "explanation": "Reason recorded when a till is asked to install a plugin that runs in the Universal Till cloud. Neutral: nothing failed and nothing is wrong with the till. Never say 'compatible'.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.install.error.code_refused_appstore": {
     "explanation": "Message shown when a plugin install, import or update is refused because the App Store build of the app cannot download or import code (Apple guideline 2.5.2). Names the built-in card payment plugins as the alternative.",
     "flags": "",
@@ -1206,6 +1278,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.install.error.notice_pending": {
+    "explanation": "Error shown when a plugin install or download needs the till to register with the marketplace, but the Privacy notice has not been shown on this till yet. Settings > Staff & security > Privacy is the page that shows it; 'What this till tells us' is the notice heading there.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.install.error.page_conflict": {
@@ -1328,6 +1408,14 @@
   },
   "plugins.install.error.unreachable": {
     "explanation": "Error on a Plugin Store listing page, and on the store tile after a failed install, when the till could not connect to the plugin marketplace (offline, DNS or timeout).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.install.error.usage_facts_off": {
+    "explanation": "Error shown when a plugin install or download is refused because the shop switched Send usage facts off, so the till does not register with the marketplace by itself. Names the Settings > Staff & security > Privacy switch or pairing with the shop as the way forward.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -2061,6 +2149,14 @@
       "0.34"
     ]
   },
+  "plugins.permissions.desc.view_registers": {
+    "explanation": "Consent line on the plugin install and permissions screen for the view:registers permission: the plugin may read the list of the shop's tills (register names) and the name and address of each till's location. Shown as a short sentence next to the permission name.",
+    "flags": "max-length:140",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.permissions.desc.view_shop": {
     "explanation": "",
     "flags": "",
@@ -2242,6 +2338,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.settings.error.single_line": {
+    "explanation": "Error under a plugin settings text field when the text contains a line break or other control character. Nothing was saved.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.settings.error.stored_invalid": {
@@ -2768,6 +2872,78 @@
       "0.34"
     ]
   },
+  "plugins.store.cloud_badge": {
+    "explanation": "Neutral badge on a Plugin Store listing that runs in the Universal Till cloud and not on this till. Not a warning.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_badge_label": {
+    "explanation": "Screen-reader name of the Cloud badge on a Plugin Store listing.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_filter": {
+    "explanation": "Label of the Plugin Store filter chip that shows only listings that run in the Universal Till cloud.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_neutral": {
+    "explanation": "The only text on a cloud-hosted listing when this till is not paired with a shop, is offline, or may not link out; also the answer of the store download/install API for such a listing (HTTP 409). Neutral: nothing failed. No link is offered. 'my.' is the name of the shop's online account area.",
+    "flags": "max-length:160",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_only_text": {
+    "explanation": "Detail page text of a cloud-hosted listing: where it runs and where a paid shop adds it. 'my.' is the name of the shop's online account area; 'Plugins > Add to my shop' is its menu path.",
+    "flags": "max-length:160",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_open_my": {
+    "explanation": "Link button on a cloud-hosted listing (paired till, plan includes it) that opens the Plugins page of the shop's online account area (my.).",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_plan_missing": {
+    "explanation": "Shown on a cloud-hosted listing when the shop's plan does not include the plugin.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_scan": {
+    "explanation": "Caption above the QR code on a cloud-hosted listing: the same link as the button, for a phone.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_subscribe": {
+    "explanation": "Link button on a cloud-hosted listing that opens the plans and billing page when the shop's plan does not include the plugin.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.store.content_guidelines": {
     "explanation": "Link at the foot of the Plugin Store pages to the marketplace content guidelines on the website. It names a legal document, so keep it as the document's title.",
     "flags": "",
@@ -3124,6 +3300,14 @@
       "0.34"
     ]
   },
+  "plugins.type.channel": {
+    "explanation": "Type label of a cloud-hosted sales channel plugin (online shop or marketplace) on the Plugin Store tile, detail page and filter.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.type.customer_facing": {
     "explanation": "",
     "flags": "",
@@ -3196,6 +3380,14 @@
       "0.34"
     ]
   },
+  "plugins.type.layout": {
+    "explanation": "Type label of a layout plugin (rail and screen arrangement) on the Plugin Store tile, detail page and filter.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.type.notification": {
     "explanation": "",
     "flags": "",
@@ -3203,6 +3395,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.type.other": {
+    "explanation": "Type label shown on the Plugin Store for a plugin whose type this version of the till does not know yet.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.type.page": {

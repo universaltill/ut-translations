@@ -3309,7 +3309,7 @@
     ]
   },
   "receipt.fiscal.not_signed_notice": {
-    "explanation": "Line printed on the receipt of a sale that completed without a signature because the signing service could not be reached or failed (the outage kind; a cannot-sign sale and an owner-override sale print their own, more specific line instead, so a sale never carries two notices); ADR-0241 Decision 5.3. German reference wording (Weblate/owner review; open question S3 of the legal review): TSE nicht erreichbar oder ausgefallen. Dieser Beleg wurde nicht signiert. States what happened only; never a compliance claim.",
+    "explanation": "Line printed on the receipt of a sale that completed without a signature because the signing service could not be reached or failed (the outage kind; a cannot-sign sale and an owner-override sale print their own, more specific line instead, so a sale never carries two notices); ADR-0241 Decision 5.3. German reference wording (Weblate/owner review; open question S3 of the legal review): TSE nicht erreichbar. Dieser Beleg wurde nicht signiert. English wording changed 2026-12-11 at the owner's request (ADR-0241 amendment). States what happened only; never a compliance claim.",
     "flags": "",
     "labels": [
       "legal"

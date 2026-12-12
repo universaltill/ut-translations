@@ -2194,6 +2194,14 @@
       "0.34"
     ]
   },
+  "open_orders.cancel.error.changed": {
+    "explanation": "Error after a manager PIN approved cancelling a held order but the order was edited (for example re-held with other items on another till) before the cancel ran. Nothing was cancelled; the list refreshes. Shown as a toast in the sale screen's Open orders popup and as a banner on the Open orders page.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "open_orders.cancel.error.live": {
     "explanation": "",
     "flags": "",
@@ -2736,6 +2744,14 @@
       "main"
     ]
   },
+  "pos.tender.recovered_receipt": {
+    "explanation": "Non-modal line above the receipt on the sale screen when the till re-shows a completed sale's receipt after the payment's answer was lost on the way to the screen; the sale is recorded and paid.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.tender.scan_refused": {
     "explanation": "Sale-screen error notice when a scan reaches the till while a payment is running; the item was not added to the basket.",
     "flags": "max-length:120",
@@ -3110,6 +3126,126 @@
       "main"
     ]
   },
+  "reader.card_unavailable": {
+    "explanation": "Warning under the disabled 'Card reader / Not available' pay button on the on-reader app when the built-in card reader cannot take a card (not registered, not ready or offline). Tells the cashier to take another payment method. No provider name.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.paying.cancel": {
+    "explanation": "Button on the 'customer paying on the reader' panel: asks the reader to stop collecting the payment. The reader decides the outcome; this only requests it.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.paying.hint": {
+    "explanation": "Instruction under the 'customer paying on the reader' heading: the cashier hands the device over.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.paying.slow": {
+    "explanation": "Quiet hint shown after about twenty seconds of waiting for the customer to pay on the reader; the Cancel button is already on screen.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.paying.title": {
+    "explanation": "Heading of the panel the cashier sees while the customer pays on the payment reader's own screen.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.settings.open_appearance": {
+    "explanation": "Button that opens the payment reader's own appearance settings screen (outside this app). Manager only.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.settings.open_reader": {
+    "explanation": "Button and drawer entry that opens the payment reader's own settings screen (outside this app). Manager only.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.settings.open_register": {
+    "explanation": "Button that opens the payment reader's own registration screen, where a registration code is typed (outside this app). Manager only.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.settings.open_wifi": {
+    "explanation": "Button that opens the payment reader's own Wi-Fi settings screen (outside this app). Manager only.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.settings.title": {
+    "explanation": "Title of the manager page for the built-in card reader on the on-reader app, and the name of the link to it in Settings.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.settings.unavailable": {
+    "explanation": "Reason on the manager's card reader settings page on the on-reader app when the built-in card reader is not available on this device; the buttons below it open the reader's Wi-Fi and registration settings.",
+    "flags": "max-length:150",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.setup.hint": {
+    "explanation": "Short line above the four buttons that open the payment reader's own settings screens.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.setup.passcode_note": {
+    "explanation": "Security note under the reader settings buttons: the reader's settings are protected by an admin passcode whose factory default is public, so the shop should change it.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.start_failed.not_ready": {
+    "explanation": "Heading of the payment panel on the on-reader app when a card payment could not start because the built-in card reader is not ready. Must say nothing was charged.",
+    "flags": "max-length:70",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.start_failed.not_ready_hint": {
+    "explanation": "Line under 'The card reader isn't ready. Nothing was charged.': what the cashier does next (another payment method, or a manager checks the reader).",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.col.refund_qty": {
     "explanation": "",
     "flags": "",
@@ -3468,6 +3604,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "scan.camera.switch": {
+    "explanation": "Button in the barcode camera scan overlay that switches between the back and the front camera of the device.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "scan.camera.title": {
@@ -5035,6 +5179,14 @@
       "0.34"
     ]
   },
+  "tender.back_to_sale": {
+    "explanation": "Button at the top of the payment step on a phone-width screen that closes the payment sheet and returns to the sale. Shown only on phones; keep it short.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tender.card": {
     "explanation": "",
     "flags": "",
@@ -5054,6 +5206,14 @@
   },
   "tender.card_reader": {
     "explanation": "Label of the sale screen payment button that opens the list of card readers, used only when the generic Card button is also shown, so the two read differently.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.card_reader_builtin": {
+    "explanation": "Label of the sale screen's card payment button on the on-reader app (the till running on the payment reader itself): there is one built-in reader, so the button just names it.",
     "flags": "max-length:20",
     "labels": [],
     "lines": [

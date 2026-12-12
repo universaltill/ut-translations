@@ -659,12 +659,19 @@
     ]
   },
   "elevation.summary.cancel_order": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
+    ]
+  },
+  "elevation.summary.cancel_order_detail_plural": {
+    "explanation": "Sentence in the manager-PIN prompt shown when a cashier cancels a held (open) order: {label} is the order's name, {count} the number of items in it (plural forms per language), {total} its total already formatted in the shop's currency. Cancelling removes the order for good.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "elevation.summary.catalog_import_barcode_default_off": {
@@ -807,6 +814,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "elevation.summary.enrol_claim_email": {
+    "explanation": "Sentence in the manager-PIN prompt shown when a cashier presses the Start free trial button on the Start your cloud page: it names the action the approver is allowing (accept the terms and ask the cloud to email a connect link).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "elevation.summary.enrol_new_shop": {
@@ -1321,6 +1336,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "elevation.summary.user_promote_super_admin": {
+    "explanation": "Line in the PIN dialog naming what the PIN confirms when promoting a user to super admin.\n\nPlaceholders:\n- %s: the user's shown name",
+    "flags": "max-length:80, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "elevation.summary.user_role_change": {
@@ -2342,6 +2365,14 @@
       "0.34"
     ]
   },
+  "shifts.error.cashier_not_operator": {
+    "explanation": "Refusal (400) when a shift is opened for someone who is not an active till user (unknown, deactivated or a payout-only worker).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "shifts.expected": {
     "explanation": "",
     "flags": "",
@@ -3236,7 +3267,7 @@
     ]
   },
   "users.error.main_till_proof_required": {
-    "explanation": "Shown on the Users page or Change PIN page of a till that follows a main till when the main till requires the acting operator's PIN to confirm a user change (ut-docs#7416) and none was sent.",
+    "explanation": "Shown on the Users page or Change PIN page of a till that follows a main till when the main till requires the acting operator's PIN to confirm a user change (ut-docs#7416) and no PIN box could be offered (the Users page normally opens the PIN dialog instead, ut-docs#7902).",
     "flags": "",
     "labels": [],
     "lines": [
@@ -3432,6 +3463,38 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "users.proof.hint": {
+    "explanation": "Short line shown in the message area of the Users page or a Settings card while the PIN dialog is open; points the operator to it. Shared by the Users and Settings PIN step-up.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "users.proof.pin_label": {
+    "explanation": "Label of the PIN field in the PIN dialog on the Users page or Settings of a till that follows a main till. Shared by the Users and Settings PIN step-up.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "users.proof.prompt_help": {
+    "explanation": "One-line explanation under the heading of the PIN dialog on the Users page or Settings of a till that follows a main till; says why the PIN is asked. Shared by the Users and Settings PIN step-up.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "users.proof.prompt_title": {
+    "explanation": "Heading of the PIN dialog that opens over the Users page or Settings of a till that follows a main till, when the main till asks the operator to confirm a change with their PIN (ut-docs#7902, #8095). Shared by the Users and Settings PIN step-up.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "users.role.admin": {
