@@ -4,12 +4,12 @@
   "locale": "zh-hans",
   "channels": {
     "stable": {
-      "version": "2.20261208.53325",
+      "version": "2.20261216.52967",
       "approved_count": 3858,
       "key_count": 6218,
       "source_commit": "0cdbeed509d871eb01a283f6c48faddcabd4095b",
-      "published_at": "2026-12-08T14:48:45Z",
-      "run_id": 48085699253
+      "published_at": "2026-12-16T14:42:47Z",
+      "run_id": 49822862737
     }
   }
 }
