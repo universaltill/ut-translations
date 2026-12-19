@@ -598,5 +598,29 @@
     "lines": [
       "main"
     ]
+  },
+  "test_mode.banner": {
+    "explanation": "Text of the persistent banner shown above every page on a test (sandbox) shop, in the sale screen too: this shop uses the providers' test modes and no real money moves.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "test_mode.banner_title": {
+    "explanation": "Tooltip (title) of the TEST shop banner: explains that cards, fiscal and channels use the sandbox and nothing is real money.",
+    "flags": "max-length:200",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "test_mode.receipt_line": {
+    "explanation": "Printed centred and bold near the top and as the last line of every receipt, refund slip, X and Z report (and the on-screen receipt) of a test (sandbox) shop: no real money moved. Keep it short: it must fit one row of 58mm paper.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
   }
 }

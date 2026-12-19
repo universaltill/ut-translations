@@ -1,4 +1,94 @@
 {
+  "address.add_line": {
+    "explanation": "Link that reveals the optional third and fourth address lines.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "address.company": {
+    "explanation": "Label of the optional company or business name above an address.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "address.country": {
+    "explanation": "Label of an address's country field (two-letter code such as GB).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "address.country_code_placeholder": {
+    "explanation": "Placeholder of the plain country box shown until the address data has been downloaded: a two-letter country code. Very short.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "address.line1": {
+    "explanation": "Label of the first address line (house number and street, or the building).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "address.line2": {
+    "explanation": "Label of the optional second address line (flat, floor, building).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "address.line3": {
+    "explanation": "Label of the optional third address line.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "address.line4": {
+    "explanation": "Label of the optional fourth address line.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "address.region": {
+    "explanation": "Label of the optional region, state, province or county of an address.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "address.search_placeholder": {
+    "explanation": "Placeholder of the one search box above the address fields; matching addresses are suggested as the person types.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "address.send_note": {
+    "explanation": "One-line label under the address search box: where the typed text is sent (Universal Till first; OpenStreetMap and Photon when Universal Till cannot answer).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "age_check.badge": {
     "explanation": "",
     "flags": "",
@@ -578,6 +668,14 @@
       "main"
     ]
   },
+  "card_reader.clear": {
+    "explanation": "Button next to a card reader the picker shows as busy: asks the card provider to stop the reader's leftover action so the reader can take a payment again. Nothing is charged.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "card_reader.external.auth_code": {
     "explanation": "Label of the optional approval-code field the cashier copies from their own terminal.",
     "flags": "max-length:24",
@@ -653,6 +751,14 @@
   "card_reader.invalid": {
     "explanation": "Shown when the chosen card reader is no longer set up on this till; no payment was taken.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.kind.builtin": {
+    "explanation": "Short line under the card reader name on the card terminal reader app pay screen: the reader is the device itself. Keep it two words.",
+    "flags": "max-length:20",
     "labels": [],
     "lines": [
       "main"
@@ -762,9 +868,17 @@
       "main"
     ]
   },
-  "card_reader.pick.confirm": {
-    "explanation": "Button that starts the card payment once a reader is chosen. First placeholder is the amount to pay with its currency symbol, second is the reader's name.\n\nPlaceholders:\n- %s: amount to pay, with currency symbol\n- %s: name of the chosen card reader",
-    "flags": "placeholders:\"%s\"",
+  "card_reader.pick.confirm_on": {
+    "explanation": "Second, smaller line of the card-reader Confirm button, under the amount. The word on continues the first line: the payment is taken on that reader. The placeholder is the name of the chosen card reader, which can be long.\n\nPlaceholders:\n- %s: name of the chosen card reader",
+    "flags": "max-length:32, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.pick.confirm_pay": {
+    "explanation": "First line of the card-reader Confirm button, in bold. The placeholder is the amount to pay with its currency symbol.\n\nPlaceholders:\n- %s: amount to pay, with currency symbol",
+    "flags": "max-length:24, placeholders:\"%s\"",
     "labels": [],
     "lines": [
       "main"
@@ -826,6 +940,14 @@
       "main"
     ]
   },
+  "card_reader.settings.empty_title": {
+    "explanation": "Heading of the empty state of Settings, Payments, Card readers when no reader is added yet.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "card_reader.settings.err_in_use": {
     "explanation": "Error on the card readers settings page when a manager tries to remove a reader while a card payment is running on it or is waiting to be retried on it.",
     "flags": "",
@@ -858,6 +980,150 @@
       "main"
     ]
   },
+  "card_reader.settings.find": {
+    "explanation": "Button that asks the card payment provider which readers the shop's account has.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.find_err.invalid_host_credential": {
+    "explanation": "Error after Find readers when the connection token was refused.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.find_err.invalid_location": {
+    "explanation": "Error after Find readers when the location is invalid.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.find_err.invalid_secret_key": {
+    "explanation": "Error after Find readers when the saved key was refused.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.find_err.key_lacks_terminal_read": {
+    "explanation": "Error after Find readers when the key lacks permission to read readers.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.find_err.network_error": {
+    "explanation": "Error after Find readers on a network failure.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.find_err.no_secret_key": {
+    "explanation": "Error after Find readers when no key or connection exists.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.find_err.provider_error": {
+    "explanation": "Error after Find readers when the payment provider's own service reported a problem (the plugin answered <provider>_error).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.find_err.reader_mode_mismatch": {
+    "explanation": "Error after Find readers when a reader is in test mode and the account in live mode, or the other way round.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.find_err.unknown": {
+    "explanation": "Error after Find readers for an unknown problem.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.find_failed": {
+    "explanation": "Error after Find readers when the provider did not answer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.find_no_plugin": {
+    "explanation": "Error after Find readers when no payment plugin for the method is installed or ready to list readers.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.found_added": {
+    "explanation": "Message after a test shop's only online card reader was added by itself. %s is the reader's name.\n\nPlaceholders:\n- %s: the reader's name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.found_already": {
+    "explanation": "Shown instead of the Add button for a found reader that is already in the list.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.found_none": {
+    "explanation": "Shown after Find readers when the provider reports no card reader.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.found_offline": {
+    "explanation": "Tag on a found card reader that is offline.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.found_online": {
+    "explanation": "Tag on a found card reader that is online.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.found_unnamed": {
+    "explanation": "Name shown for a found card reader that has no label.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "card_reader.settings.help": {
     "explanation": "Introduction on the card readers page for managers.",
     "flags": "",
@@ -869,6 +1135,22 @@
   "card_reader.settings.limit_reached": {
     "explanation": "Shown when the till already has the most card readers it allows. The placeholder is that number.\n\nPlaceholders:\n- %d: most readers allowed",
     "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.mode_live": {
+    "explanation": "Tag on a card reader that belongs to the live mode of the card account.",
+    "flags": "max-length:10",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.mode_test": {
+    "explanation": "Tag on a card reader that belongs to the test mode of the card account.",
+    "flags": "max-length:10",
     "labels": [],
     "lines": [
       "main"
@@ -908,6 +1190,14 @@
   },
   "card_reader.settings.no_providers": {
     "explanation": "Shown instead of the add form when no installed payment plugin can work with several readers.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "card_reader.settings.not_reader_id": {
+    "explanation": "Error shown when the typed value is not a card reader ID; found readers are offered to take instead.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -1074,6 +1364,294 @@
       "main"
     ]
   },
+  "customers.add": {
+    "explanation": "Button on the Customers page that opens the form to add a customer by hand.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.add": {
+    "explanation": "Button and page title to add a customer address.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.also_billing": {
+    "explanation": "Tick on a new Delivery address: use the same address as the Billing address.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.current": {
+    "explanation": "Marker on the address that is in use now.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.edit_title": {
+    "explanation": "Page title when fixing a customer address in place.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.error.address": {
+    "explanation": "Error: an address value is too long or has a line break.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.error.contact": {
+    "explanation": "Error: billing contact too long or has a line break.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.error.instructions": {
+    "explanation": "Error: delivery instructions too long.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.error.kind": {
+    "explanation": "Error: no address type chosen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.error.line1": {
+    "explanation": "Error: address line 1 is empty.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.error.many": {
+    "explanation": "Error: the customer has the maximum number of address rows.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.error.phone": {
+    "explanation": "Error: delivery phone number is not valid.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.error.vat_number": {
+    "explanation": "Error: VAT number has characters that are not allowed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.history": {
+    "explanation": "Heading of the list of a customer's earlier addresses on the customer page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.none": {
+    "explanation": "Shown in the Address history tab when the customer has no address.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.orders": {
+    "explanation": "Column heading: how many orders used an address.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.replaces": {
+    "explanation": "Label before the address a new one will replace (moved to history).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.address.type": {
+    "explanation": "Accessible name of the Delivery | Billing choice.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.ask.delete": {
+    "explanation": "Button that starts deleting an address or note.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.ask.no": {
+    "explanation": "Cancels the delete.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.ask.question": {
+    "explanation": "Short question in the red strip that replaces the buttons.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.ask.yes": {
+    "explanation": "Confirms the delete.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.card.add_forbidden": {
+    "explanation": "Error when a staff member without the right to add customers tries to add a customer note at the till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.card.basket_kept": {
+    "explanation": "Reassurance under the visits sheet: opening it or the links does not lose the current basket.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.card.edit_on_page": {
+    "explanation": "Link for managers from the notes sheet to the customer page, where notes can be changed or removed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.card.forbidden": {
+    "explanation": "Error when a staff member without manager rights asks for the notes or visits of a customer who is not attached to the current sale.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.card.history": {
+    "explanation": "Button on the customer card that opens the customer's recent visits (sales and returns).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.card.history_more": {
+    "explanation": "Shown under the visit list on the customer card sheet when older visits exist.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.card.history_title": {
+    "explanation": "Title of the sheet listing a customer's recent sales and returns; followed by a colon and the customer's name.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.card.latest": {
+    "explanation": "Small label before the date of the newest note on the customer card shown on the sale screen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.card.loading": {
+    "explanation": "Shown in the customer notes/visits sheet while it loads.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.card.no_notes": {
+    "explanation": "Shown on the customer card and notes list when the customer has no staff notes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.card.notes": {
+    "explanation": "Button on the customer card that opens all staff notes about the customer; a count may follow in brackets.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.card.notes_title": {
+    "explanation": "Title of the sheet listing staff notes about a customer; followed by a colon and the customer's name.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.card.open_page": {
+    "explanation": "Link for managers from the visits sheet to the full customer page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.col.actions": {
+    "explanation": "Hidden column heading for the Edit and Remove buttons in the Customers list, read by screen readers only.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "customers.col.last_visit": {
     "explanation": "Column heading for the date of the customer's most recent completed sale in the Customers list.",
     "flags": "max-length:24",
@@ -1098,6 +1676,36 @@
       "main"
     ]
   },
+  "customers.consent.label": {
+    "explanation": "Tick box label in the customer form. Always starts unticked and is only ticked when the customer has said yes.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.consent.no": {
+    "explanation": "Shown on a customer's page when the customer has not agreed to receive offers.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.consent.yes": {
+    "explanation": "Shown on a customer's page when the customer agreed to receive offers.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "customers.detail.back": {
     "explanation": "Link at the top of a customer's page that goes back to the full Customers list.",
     "flags": "max-length:24",
@@ -1106,24 +1714,40 @@
       "main"
     ]
   },
-  "customers.detail.contact": {
-    "explanation": "Heading of the card on a customer's page that lists their phone, email and address.",
+  "customers.dup.save_anyway": {
+    "explanation": "Button on the duplicate warning that saves the customer although another customer has the same email or phone.",
     "flags": "max-length:24",
     "labels": [],
     "lines": [
       "main"
     ]
   },
-  "customers.empty": {
-    "explanation": "Empty state of the Customers list when the till has no customers at all. Says where customers come from (an import into the shop, or sample data) and that none can be typed in on this page yet.",
+  "customers.dup.title": {
+    "explanation": "Heading of the duplicate warning on the customer form, followed by the matching customers.",
     "flags": "",
     "labels": [],
     "lines": [
       "main"
     ]
   },
-  "customers.erase_link": {
-    "explanation": "Link at the bottom of a customer's page to Settings, Data management, where the customer's personal data can be erased. The arrow marks the menu path.",
+  "customers.edit": {
+    "explanation": "Button that opens the edit form for one customer, on the Customers list and on a customer's page.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.empty": {
+    "explanation": "Empty state of the Customers list when the till has no customers at all. Points at the Add customer and Import customers buttons shown under it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.empty_hand": {
+    "explanation": "Empty state of the Customers list when the till has no customers at all (customers can be added by hand). Points at the Add customer and Import customers buttons shown under it.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -1138,6 +1762,14 @@
       "main"
     ]
   },
+  "customers.error.replica_add_use_primary": {
+    "explanation": "Error shown when someone tries to add a customer on an additional till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "customers.error.replica_use_primary": {
     "explanation": "Error shown on an additional till when someone tries to save customer notes. Starts with Not saved; customer data is changed on the main till only.",
     "flags": "",
@@ -1146,17 +1778,41 @@
       "main"
     ]
   },
-  "customers.field.address": {
-    "explanation": "Label for the customer's postal address on a customer's page.",
-    "flags": "max-length:24",
+  "customers.field.billing_address": {
+    "explanation": "Label of the billing address field on a customer.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"
     ]
   },
-  "customers.field.created": {
-    "explanation": "Label for the date the customer was added to this till, on a customer's page.",
-    "flags": "max-length:24",
+  "customers.field.billing_contact": {
+    "explanation": "Label of the contact person's name for invoices on the customer form.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.field.delivery_address": {
+    "explanation": "Label of the delivery address field on a customer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.field.delivery_instructions": {
+    "explanation": "Label of the free-text delivery instructions field on a customer, such as a door code or where to leave the parcel.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.field.delivery_phone": {
+    "explanation": "Label of the phone number to use for deliveries, on a customer.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"
@@ -1164,6 +1820,14 @@
   },
   "customers.field.email": {
     "explanation": "Label for the customer's email address on a customer's page.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.field.name": {
+    "explanation": "Label for the customer's name in the add and edit form.",
     "flags": "max-length:24",
     "labels": [],
     "lines": [
@@ -1178,8 +1842,80 @@
       "main"
     ]
   },
-  "customers.field.postcode": {
-    "explanation": "Label for the customer's postcode (postal code) on a customer's page.",
+  "customers.field.vat_number": {
+    "explanation": "Label of the VAT number field on a customer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.form.cancel": {
+    "explanation": "Link that leaves the customer form without saving.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.form.error.changed": {
+    "explanation": "Error shown when a customer was saved on another screen after this form was opened.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.form.error.email": {
+    "explanation": "Error shown on the customer form when the email address is not valid.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.form.error.name": {
+    "explanation": "Error shown on the customer form when the name is empty or too long.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.form.error.phone": {
+    "explanation": "Error shown on the customer form when the phone number has letters or too many characters.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.form.save": {
+    "explanation": "Button that saves the customer form.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.form.title_edit": {
+    "explanation": "Heading of the form to edit a customer.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.form.title_new": {
+    "explanation": "Heading of the form to add a customer by hand.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.import": {
+    "explanation": "Button on the Customers page that opens the import page, to bring in customers from a file.",
     "flags": "max-length:24",
     "labels": [],
     "lines": [
@@ -1218,41 +1954,17 @@
       "main"
     ]
   },
-  "customers.notes.error.invalid": {
-    "explanation": "Error shown under the notes box when the notes contain bytes that are not valid text and so cannot be stored. Nothing was saved; the stored notes stay as they were.",
+  "customers.notes.all": {
+    "explanation": "Link on the customer page that opens the Visits and notes tab.",
     "flags": "",
     "labels": [],
     "lines": [
       "main"
     ]
   },
-  "customers.notes.error.max_length": {
-    "explanation": "Error shown under the notes box when the notes are longer than the limit. %d is that limit (a number of characters). Nothing was saved.\n\nPlaceholders:\n- %d: the maximum number of characters, such as 2000",
-    "flags": "placeholders:\"%d\"",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "customers.notes.help": {
-    "explanation": "Help text above the notes box on a customer's page. The notes are private to staff, for example hair-cut preferences, and are never printed or shown to the customer.",
+  "customers.notes.last": {
+    "explanation": "Heading of the card on the customer page that shows only the newest note.",
     "flags": "",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "customers.notes.save": {
-    "explanation": "Button under the notes box on a customer's page that saves the notes.",
-    "flags": "max-length:24",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "customers.notes.saved": {
-    "explanation": "Confirmation shown next to the notes box after the notes were saved.",
-    "flags": "max-length:24",
     "labels": [],
     "lines": [
       "main"
@@ -1261,6 +1973,278 @@
   "customers.notes.title": {
     "explanation": "Heading of the card on a customer's page with the staff's private notes about the customer.",
     "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.picker.detach": {
+    "explanation": "Button next to the customer's name in the basket that takes the customer off the sale (the customer is kept).",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.picker.duplicate": {
+    "explanation": "Warning in the quick-add form on the sale screen when the phone or email matches an existing customer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.picker.error": {
+    "explanation": "Error in the sale screen's customer dialog when the search or the save failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.picker.forbidden": {
+    "explanation": "Error in the quick-add form when this login may not add customers.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.picker.hint": {
+    "explanation": "Hint in the sale screen's customer dialog before enough has been typed to search.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.picker.none": {
+    "explanation": "Shown in the sale screen's customer dialog when the search finds nobody.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.picker.not_found": {
+    "explanation": "Toast on the sale screen when the chosen customer was removed before it could be attached.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.picker.rate_limited": {
+    "explanation": "Error in the quick-add form when a cashier has added too many customers in an hour.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.picker.replica": {
+    "explanation": "Error in the quick-add form on an additional till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.picker.save_attach": {
+    "explanation": "Button in the quick-add form on the sale screen that saves the new customer and attaches them to the sale.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.picker.search_ph": {
+    "explanation": "Placeholder of the search box in the sale screen's customer dialog.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.picker.title": {
+    "explanation": "Name of the button and dialog on the sale screen that attaches a customer to the sale.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.pickfield.change": {
+    "explanation": "Customer box on a plugin's screen (for example a booking form): button beside the chosen customer's name that clears the choice and opens the search again.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.pickfield.gone": {
+    "explanation": "Error after saving a plugin form whose chosen customer was erased (or never existed) meanwhile.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.pickfield.invalid": {
+    "explanation": "Error after saving a plugin form whose new customer details could not be read.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.pickfield.matches": {
+    "explanation": "Customer box, new customer form: heading above existing customers whose phone number matches what is being typed, so staff can pick the existing customer instead of adding a second one.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.pickfield.needs_review": {
+    "explanation": "Error after saving a plugin form with a new customer whose phone and email match two or more existing customers: nothing was added; staff must pick the right existing customer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.pickfield.new": {
+    "explanation": "Customer box on a plugin's screen: button that opens the short form to add a new customer (name, phone, email).",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.pickfield.new_cancel": {
+    "explanation": "Customer box, new customer form: button that closes the form and goes back to searching existing customers.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.pickfield.new_hint": {
+    "explanation": "Customer box, new customer form: explains that the new customer is created only when the whole form is saved, and that an existing customer with the same phone or email is used instead of creating a duplicate.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.pickfield.not_allowed": {
+    "explanation": "Error after saving a plugin form with a customer, when the plugin's permission to pick customers was turned off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.pickfield.recent": {
+    "explanation": "Customer box on a plugin's screen: small heading above the customers this staff member picked or added in the last day, shown before anything is typed.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.quickadd.help": {
+    "explanation": "Help text of the switch that lets cashier logins add a customer from the sale screen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.quickadd.off": {
+    "explanation": "State chip: cashiers cannot add customers.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.quickadd.on": {
+    "explanation": "State chip: cashiers can add customers.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.quickadd.saved_failed": {
+    "explanation": "Error when the cashier-add switch could not be saved.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.quickadd.title": {
+    "explanation": "Title of the switch that lets cashier logins add a customer from the sale screen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.quickadd.turn_off": {
+    "explanation": "Button that stops cashiers adding customers.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.quickadd.turn_on": {
+    "explanation": "Button that lets cashiers add customers.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.remove": {
+    "explanation": "Danger button that removes one customer, on the Customers list and on a customer's page. Opens a confirmation, then asks for a manager PIN.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.remove.confirm": {
+    "explanation": "Question in the confirmation dialog before a customer is removed. Says exactly what is erased and what stays. A manager PIN is asked for after the answer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.remove.done": {
+    "explanation": "Status shown after a customer was removed from the list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.remove.keep": {
+    "explanation": "Cancel button in the remove-customer dialog.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.remove.ok": {
+    "explanation": "Confirm button in the remove-customer dialog.",
+    "flags": "max-length:16",
     "labels": [],
     "lines": [
       "main"
@@ -1290,8 +2274,80 @@
       "main"
     ]
   },
+  "customers.tab.info": {
+    "explanation": "Tab on the customer page: the general information, the current addresses and the last note.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.tab.visits": {
+    "explanation": "Tab on the customer page: the notes and the list of visits.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.visitnote.add": {
+    "explanation": "Button that saves a note about a customer's visit.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.visitnote.error.invalid": {
+    "explanation": "Message when a visit note was empty or not valid text.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.visitnote.error.long": {
+    "explanation": "Message when a visit note is longer than 1000 characters.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.visitnote.error.many": {
+    "explanation": "Message when a customer has reached the maximum number of visit notes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.visitnote.save": {
+    "explanation": "Saves a note.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "customers.visits.empty": {
     "explanation": "Empty state of a customer's visit list: they have no completed sale yet. Explains when a visit appears.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.visits.in_journal": {
+    "explanation": "Button on a customer's page that opens the journal narrowed to that customer's sales.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "customers.visits.last": {
+    "explanation": "Heading of the customer page card that shows only the newest visit.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -2194,6 +3250,14 @@
       "0.34"
     ]
   },
+  "open_orders.cancel.error.changed": {
+    "explanation": "Error after a manager PIN approved cancelling a held order but the order was edited (for example re-held with other items on another till) before the cancel ran. Nothing was cancelled; the list refreshes. Shown as a toast in the sale screen's Open orders popup and as a banner on the Open orders page.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "open_orders.cancel.error.live": {
     "explanation": "",
     "flags": "",
@@ -2365,6 +3429,14 @@
       "0.34"
     ]
   },
+  "osk.keyboard_language": {
+    "explanation": "On-screen keyboard: name of the globe key (screen readers) and heading of its list of keyboard languages. Choosing one changes only the language the keyboard types in, never the till's own language.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "osk.toggle": {
     "explanation": "",
     "flags": "",
@@ -2411,11 +3483,10 @@
     ]
   },
   "pfand.modal.manager_pin": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -2431,6 +3502,14 @@
   "pfand.recorded": {
     "explanation": "Menu page: brief confirmation shown after a deposit refund (Pfand) payout is recorded; the placeholder is the refunded amount as a formatted currency string.\n\nPlaceholders:\n- %s: refunded amount, formatted currency",
     "flags": "max-length:60, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.basket.till_restarting": {
+    "explanation": "Error (JSON, or the sale screen's toast on a scan) when the cashier changes the basket in the few seconds between an accepted till restart and the restart itself; nothing was changed.",
+    "flags": "max-length:80",
     "labels": [],
     "lines": [
       "main"
@@ -2736,6 +3815,14 @@
       "main"
     ]
   },
+  "pos.tender.recovered_receipt": {
+    "explanation": "Non-modal line above the receipt on the sale screen when the till re-shows a completed sale's receipt after the payment's answer was lost on the way to the screen; the sale is recorded and paid.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.tender.scan_refused": {
     "explanation": "Sale-screen error notice when a scan reaches the till while a payment is running; the item was not added to the basket.",
     "flags": "max-length:120",
@@ -2858,6 +3945,56 @@
       "main"
     ]
   },
+  "pos.toast.payment_declined_connection_refresh": {
+    "explanation": "Shown at the top of the cashier till's payment panel when the card payment connection was refused and will be renewed. Nothing was charged.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_declined_invalid_reader": {
+    "explanation": "Shown at the top of the cashier till's payment panel when the saved reader ID is not a valid card reader ID. Nothing was charged.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_declined_key_missing": {
+    "explanation": "Shown at the top of the cashier till's payment panel when the card payment plugin has no key configured. Nothing was charged.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_declined_key_rejected": {
+    "explanation": "Shown at the top of the cashier till's payment panel when the card payment service refused the configured key. Nothing was charged.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_declined_network": {
+    "explanation": "Shown at the top of the cashier till's payment panel when the card payment plugin could not reach the card payment service. Says only that no payment was recorded on this till (the outcome at the processor is unknown).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.toast.payment_declined_no_reader": {
     "explanation": "Shown at the top of the cashier till's payment panel when a card payment plugin refused because this till has no card reader set up. Nothing was charged; tells the cashier what to do next.",
     "flags": "",
@@ -2866,10 +4003,70 @@
       "main"
     ]
   },
+  "pos.toast.payment_declined_no_reader_chosen": {
+    "explanation": "Shown at the top of the cashier till's payment panel when a card payment had no reader chosen. Nothing was charged. Help is behind the ? topic.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_declined_not_enrolled": {
+    "explanation": "Shown at the top of the cashier till's payment panel when the card payment service does not yet accept this device. Nothing was charged.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_declined_not_onboarded": {
+    "explanation": "Shown at the top of the cashier till's payment panel when the card payment account is not set up. Nothing was charged.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.toast.payment_declined_reader_busy": {
     "explanation": "Shown at the top of the cashier till's payment panel when a card payment plugin refused because the card reader is busy with another payment. Nothing was charged; tells the cashier what to do next.",
     "flags": "",
     "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_declined_reader_mode_mismatch": {
+    "explanation": "Shown at the top of the cashier till's payment panel when the chosen reader is in a different mode (test or live) than the shop's card account. Nothing was charged.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_declined_reader_not_foreground": {
+    "explanation": "Shown at the top of the cashier till's payment panel when the card reader app was not in the foreground. Nothing was charged.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_declined_reader_not_ready": {
+    "explanation": "Shown at the top of the cashier till's payment panel when the card reader could not start (it was not found or would not connect). Nothing was charged.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]
@@ -3105,6 +4302,126 @@
   "pos.toast.zero_total_with_tax": {
     "explanation": "Toast on the cashier till when a basket that comes to 0.00 would still record VAT, so the no-payment sale was refused: nothing is recorded and the basket is kept.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.card_unavailable": {
+    "explanation": "Warning under the disabled 'Card reader / Not available' pay button on the on-reader app when the built-in card reader cannot take a card (not registered, not ready or offline). Tells the cashier to take another payment method. No provider name.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.paying.cancel": {
+    "explanation": "Button on the 'customer paying on the reader' panel: asks the reader to stop collecting the payment. The reader decides the outcome; this only requests it.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.paying.hint": {
+    "explanation": "Instruction under the 'customer paying on the reader' heading: the cashier hands the device over.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.paying.slow": {
+    "explanation": "Quiet hint shown after about twenty seconds of waiting for the customer to pay on the reader; the Cancel button is already on screen.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.paying.title": {
+    "explanation": "Heading of the panel the cashier sees while the customer pays on the payment reader's own screen.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.settings.open_appearance": {
+    "explanation": "Button that opens the payment reader's own appearance settings screen (outside this app). Manager only.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.settings.open_reader": {
+    "explanation": "Button and drawer entry that opens the payment reader's own settings screen (outside this app). Manager only.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.settings.open_register": {
+    "explanation": "Button that opens the payment reader's own registration screen, where a registration code is typed (outside this app). Manager only.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.settings.open_wifi": {
+    "explanation": "Button that opens the payment reader's own Wi-Fi settings screen (outside this app). Manager only.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.settings.title": {
+    "explanation": "Title of the manager page for the built-in card reader on the on-reader app, and the name of the link to it in Settings.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.settings.unavailable": {
+    "explanation": "Reason on the manager's card reader settings page on the on-reader app when the built-in card reader is not available on this device; the buttons below it open the reader's Wi-Fi and registration settings.",
+    "flags": "max-length:150",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.setup.hint": {
+    "explanation": "Short line above the four buttons that open the payment reader's own settings screens.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.setup.passcode_note": {
+    "explanation": "Security note under the reader settings buttons: the reader's settings are protected by an admin passcode whose factory default is public, so the shop should change it.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.start_failed.not_ready": {
+    "explanation": "Heading of the payment panel on the on-reader app when a card payment could not start because the built-in card reader is not ready. Must say nothing was charged.",
+    "flags": "max-length:70",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reader.start_failed.not_ready_hint": {
+    "explanation": "Line under 'The card reader isn't ready. Nothing was charged.': what the cashier does next (another payment method, or a manager checks the reader).",
+    "flags": "max-length:100",
     "labels": [],
     "lines": [
       "main"
@@ -3354,6 +4671,22 @@
       "0.34"
     ]
   },
+  "refund.notice.open_refund_prefilled": {
+    "explanation": "Shown on the refund screen when an earlier refund of the sale is still unconfirmed and the form has been filled in with it. Tells the cashier to tap Refund to ask the payment provider again, and that changing anything makes a different refund, which is refused until the first one is confirmed.",
+    "flags": "max-length:300",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.notice.open_refund_unmatched": {
+    "explanation": "Shown on the refund screen when an earlier refund of the sale is still unconfirmed but the till could not fill the form in with it. Reads \"a refund of <amount> by <payment method>\", and tells the cashier to enter exactly that refund and tap Refund to ask the payment provider again.\n\nPlaceholders:\n- %s: refund amount\n- %s: payment method display name",
+    "flags": "max-length:300, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.original_ref": {
     "explanation": "",
     "flags": "",
@@ -3470,6 +4803,14 @@
       "0.34"
     ]
   },
+  "scan.camera.switch": {
+    "explanation": "Button in the barcode camera scan overlay that switches between the back and the front camera of the device.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "scan.camera.title": {
     "explanation": "",
     "flags": "",
@@ -3566,6 +4907,30 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "suggest.customer_on_sale": {
+    "explanation": "Sell-screen plugin overlay: shown instead of the button that puts a customer on the sale, when that customer is already on it. A short state label.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "suggest.in_basket": {
+    "explanation": "Sell-screen plugin overlay: shown instead of the add button on a suggested line that is already in the basket. A short state label.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "suggest.set_customer": {
+    "explanation": "Sell-screen plugin overlay: tooltip of the button that puts the visit's customer on the current sale (shown on the receipt, loyalty and the customer's history).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "suggest.title": {
@@ -4409,6 +5774,14 @@
       "main"
     ]
   },
+  "tap.settings.btn.choose": {
+    "explanation": "Button that saves the chosen card payment plugin for Tap to Pay on this iPhone.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tap.settings.btn.education": {
     "explanation": "Button that opens Apple's guide to taking a tap.",
     "flags": "max-length:24",
@@ -4418,7 +5791,7 @@
     ]
   },
   "tap.settings.btn.grant": {
-    "explanation": "Button that lets the Stripe payment method start card taps; also the confirm verb.",
+    "explanation": "Button that lets the card payment method start card taps; also the confirm verb.",
     "flags": "max-length:24",
     "labels": [],
     "lines": [
@@ -4433,8 +5806,24 @@
       "main"
     ]
   },
+  "tap.settings.choose_label": {
+    "explanation": "Label of the list where a manager picks which installed card payment plugin takes Tap to Pay card taps on this iPhone (shown only when more than one offers it).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.settings.choose_placeholder": {
+    "explanation": "First, empty option of the Tap to Pay plugin list while no plugin is chosen yet.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tap.settings.connect.check": {
-    "explanation": "Secondary button: re-reads the Stripe account state after the owner finished in the browser.",
+    "explanation": "Secondary button: re-reads the card payment account state after the owner finished in the browser.",
     "flags": "max-length:20",
     "labels": [],
     "lines": [
@@ -4442,7 +5831,7 @@
     ]
   },
   "tap.settings.connect.continue": {
-    "explanation": "Same button once Stripe has the account but needs more: opens the online account to finish.",
+    "explanation": "Same button once the payment provider has the account but needs more: opens the online account to finish.",
     "flags": "max-length:40",
     "labels": [],
     "lines": [
@@ -4450,7 +5839,7 @@
     ]
   },
   "tap.settings.connect.due": {
-    "explanation": "Account step line: Stripe asked for more information before card payments can start.",
+    "explanation": "Account step line: the payment provider asked for more information before card payments can start.",
     "flags": "max-length:60",
     "labels": [],
     "lines": [
@@ -4466,7 +5855,7 @@
     ]
   },
   "tap.settings.connect.open": {
-    "explanation": "Button on Settings > Tap to Pay, account step: opens the shop's online account (my.universaltill.com) in the browser to start Stripe set up.",
+    "explanation": "Button on Settings > Tap to Pay, account step: opens the shop's online account (my.universaltill.com) in the browser to start card payment set up.",
     "flags": "max-length:40",
     "labels": [],
     "lines": [
@@ -4474,7 +5863,7 @@
     ]
   },
   "tap.settings.details": {
-    "explanation": "Label of the collapsed section holding the raw error code, under a failed Set up or the Stripe account line.",
+    "explanation": "Label of the collapsed section holding the raw error code, under a failed Set up or the card payment account line.",
     "flags": "max-length:30",
     "labels": [],
     "lines": [
@@ -4513,8 +5902,16 @@
       "main"
     ]
   },
+  "tap.settings.hint.choose_first": {
+    "explanation": "Reason shown under the disabled Allow card taps button while more than one card payment plugin offers Tap to Pay and none is chosen yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tap.settings.hint.plugin_missing": {
-    "explanation": "Reason shown under the disabled Allow card taps button when the Stripe payment method is not installed or on; Plugins is the menu label (nav.plugins) and must match it.",
+    "explanation": "Reason shown under the disabled Allow card taps button when the card payment method is not installed or on; Plugins is the menu label (nav.plugins) and must match it.",
     "flags": "max-length:90",
     "labels": [],
     "lines": [
@@ -4546,7 +5943,7 @@
     ]
   },
   "tap.settings.mode.test": {
-    "explanation": "Tag shown when the Stripe account answers in test mode.",
+    "explanation": "Tag shown when the card payment account answers in test mode.",
     "flags": "max-length:16",
     "labels": [],
     "lines": [
@@ -4586,7 +5983,7 @@
     ]
   },
   "tap.settings.reason.apple_failed": {
-    "explanation": "Failed Set up reason when Apple or Stripe gave an error code; the code below is the Details for support section.",
+    "explanation": "Failed Set up reason when Apple or the payment provider gave an error code; the code below is the Details for support section.",
     "flags": "max-length:130",
     "labels": [],
     "lines": [
@@ -4626,7 +6023,7 @@
     ]
   },
   "tap.settings.reason.insecure_endpoint": {
-    "explanation": "Failed Set up reason or Stripe account line: the till's cloud address is not secure; the code below is the Details for support section.",
+    "explanation": "Failed Set up reason or card payment account line: the till's cloud address is not secure; the code below is the Details for support section.",
     "flags": "max-length:120",
     "labels": [],
     "lines": [
@@ -4658,7 +6055,7 @@
     ]
   },
   "tap.settings.reason.not_connected": {
-    "explanation": "Failed Set up reason or Stripe account line: no Stripe account is connected to the shop.",
+    "explanation": "Failed Set up reason or card payment account line: no card payment account is connected to the shop.",
     "flags": "max-length:100",
     "labels": [],
     "lines": [
@@ -4666,7 +6063,7 @@
     ]
   },
   "tap.settings.reason.not_enabled": {
-    "explanation": "Failed Set up reason or Stripe account line: card payments are not enabled for this shop.",
+    "explanation": "Failed Set up reason or card payment account line: card payments are not enabled for this shop.",
     "flags": "max-length:110",
     "labels": [],
     "lines": [
@@ -4674,7 +6071,7 @@
     ]
   },
   "tap.settings.reason.not_enrolled": {
-    "explanation": "Failed Set up reason or Stripe account line: this till has no complete enrolment with the shop's online account.",
+    "explanation": "Failed Set up reason or card payment account line: this till has no complete enrolment with the shop's online account.",
     "flags": "max-length:130",
     "labels": [],
     "lines": [
@@ -4698,7 +6095,7 @@
     ]
   },
   "tap.settings.reason.not_onboarded": {
-    "explanation": "Reason on a failed Set up or the Stripe account line: the Stripe account is not ready.",
+    "explanation": "Reason on a failed Set up or the card payment account line: the card payment account is not ready.",
     "flags": "max-length:60",
     "labels": [],
     "lines": [
@@ -4722,7 +6119,7 @@
     ]
   },
   "tap.settings.reason.service_unavailable": {
-    "explanation": "Failed Set up reason or Stripe account line: the payment service answered with an error or not at all; never worded as not set up.",
+    "explanation": "Failed Set up reason or card payment account line: the payment service answered with an error or not at all; never worded as not set up.",
     "flags": "max-length:90",
     "labels": [],
     "lines": [
@@ -4794,7 +6191,7 @@
     ]
   },
   "tap.settings.source.connect": {
-    "explanation": "Line: the connected Stripe account is used.",
+    "explanation": "Line: the connected card payment account is used.",
     "flags": "max-length:70",
     "labels": [],
     "lines": [
@@ -4810,7 +6207,7 @@
     ]
   },
   "tap.settings.source.needs_attention": {
-    "explanation": "Line: the Stripe key needs attention.",
+    "explanation": "Line: the card payment key needs attention.",
     "flags": "max-length:100",
     "labels": [],
     "lines": [
@@ -4818,7 +6215,7 @@
     ]
   },
   "tap.settings.source.not_configured": {
-    "explanation": "Line: the Stripe key is still to be added on the web.",
+    "explanation": "Line: the card payment key is still to be added on the web.",
     "flags": "max-length:120",
     "labels": [],
     "lines": [
@@ -4826,7 +6223,7 @@
     ]
   },
   "tap.settings.source.not_configured_store": {
-    "explanation": "Line: ask the owner to connect Stripe (app store build, no link).",
+    "explanation": "Line: ask the owner to connect card payments (app store build, no link).",
     "flags": "max-length:100",
     "labels": [],
     "lines": [
@@ -4834,7 +6231,7 @@
     ]
   },
   "tap.settings.source.own": {
-    "explanation": "Line: the shop's own Stripe account is used.",
+    "explanation": "Line: the shop's own card payment account is used.",
     "flags": "max-length:60",
     "labels": [],
     "lines": [
@@ -4890,7 +6287,7 @@
     ]
   },
   "tap.settings.step.account": {
-    "explanation": "Name of the checklist step about the Stripe account.",
+    "explanation": "Name of the checklist step about the card payment account.",
     "flags": "max-length:24",
     "labels": [],
     "lines": [
@@ -5035,6 +6432,14 @@
       "0.34"
     ]
   },
+  "tender.back_to_sale": {
+    "explanation": "Button at the top of the payment step on a phone-width screen that closes the payment sheet and returns to the sale. Shown only on phones; keep it short.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tender.card": {
     "explanation": "",
     "flags": "",
@@ -5060,6 +6465,14 @@
       "main"
     ]
   },
+  "tender.card_reader_builtin": {
+    "explanation": "Label of the sale screen's card payment button on the on-reader app (the till running on the payment reader itself): there is one built-in reader, so the button just names it.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tender.cash": {
     "explanation": "",
     "flags": "",
@@ -5069,6 +6482,62 @@
       "0.34"
     ]
   },
+  "tender.cash_given.button": {
+    "explanation": "Pay tab button next to Cash: opens a step that asks how much cash the customer handed over, so the till works out the change. The plain Cash button still pays the exact amount in one tap.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.cash_given.change": {
+    "explanation": "Small label under a quick cash amount in the Cash given step, before the change that amount gives back.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.cash_given.due": {
+    "explanation": "Label before the amount the customer must pay, in the Cash given step. The amount follows it.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.cash_given.exact": {
+    "explanation": "Button in the Cash given step: the customer gave exactly the amount due, no change. The amount is shown under it.",
+    "flags": "max-length:16",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.cash_given.other": {
+    "explanation": "Label of the box where the cashier types the cash the customer handed over, when it is not one of the quick amounts.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.cash_given.take": {
+    "explanation": "Button that completes the sale with the typed cash amount; the till records the change and shows it.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.cash_given.title": {
+    "explanation": "Heading of the Pay tab step that asks how much cash the customer handed over.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tender.change": {
     "explanation": "",
     "flags": "",
@@ -5076,6 +6545,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tender.change_due": {
+    "explanation": "Big line above the receipt after a cash sale where the customer handed over more than the total: the cashier gives this amount back. The amount follows it.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tender.complete_sale": {

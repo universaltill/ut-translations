@@ -31,6 +31,7 @@
   "selforder.decrease": "Decrease quantity",
   "selforder.exit": "Exit kiosk mode (PIN required)",
   "selforder.increase": "Increase quantity",
+  "selforder.more_languages": "More languages",
   "selforder.no_items": "No items found.",
   "selforder.order_type.dine_in": "Dine in",
   "selforder.order_type.label": "Dine in or takeaway",
