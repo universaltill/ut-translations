@@ -17,8 +17,98 @@
       "main"
     ]
   },
-  "about.delete_account_help": {
-    "explanation": "Short note under the About links saying account deletion happens on the Universal Till website.",
+  "about.credit_names": {
+    "explanation": "Label of the credit line for the country names (Unicode CLDR).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "about.credit_names_licence": {
+    "explanation": "Name of the licence of the country names data (Unicode License v3), a link on the About screen.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "about.credit_names_notice": {
+    "explanation": "Unicode copyright notice shown with the country-names credit (required by the Unicode License v3).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "about.credit_names_source": {
+    "explanation": "Name of the country-names data source, shown on the About screen.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "about.credit_places": {
+    "explanation": "Label of the credit line for the place data used by the address finder (GeoNames).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "about.credit_places_licence": {
+    "explanation": "Name of the licence of the place data (Creative Commons Attribution 4.0), a link on the About screen.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "about.credit_places_royalmail": {
+    "explanation": "Royal Mail notice shown with the place data, which holds GB outward postcodes from GeoNames.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "about.credit_places_source": {
+    "explanation": "Name and website of the place data source, a link on the About screen.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "about.credits_title": {
+    "explanation": "Heading of the block on the About screen that credits third-party data.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "about.delete_account_howto": {
+    "explanation": "Short note under the About links saying the Universal Till website explains how to ask for account deletion.",
     "flags": "",
     "labels": [
       "legal"
@@ -1095,6 +1185,202 @@
       "main"
     ]
   },
+  "cloud.connect.email_already_claimed": {
+    "explanation": "Error when the cloud answers 409: this shop already has an owner. Points to the plan under Settings, Subscription (the arrow-free path).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_busy": {
+    "explanation": "Shown while the link email is being requested.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_failed": {
+    "explanation": "Error when the cloud could not send the link email.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_help": {
+    "explanation": "Short explanation under the email button of what the emailed link does: one link, sign in or create the account with that same address. No promise of timing or outcome.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_invalid": {
+    "explanation": "Error when the typed email address is not valid.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_label": {
+    "explanation": "Label of the email field on the Start your cloud page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_mail_unavailable": {
+    "explanation": "Error when the cloud answers 503: email cannot be sent right now; use a pairing code instead.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_placeholder": {
+    "explanation": "Example email shown inside the empty email field.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_rate_limited": {
+    "explanation": "Error when the cloud answers 429 without a wait time: too many requests, try again later.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_rate_limited_wait": {
+    "explanation": "Error when the cloud answers 429 with a wait time: too many requests, try again after the given number of minutes.\n\nPlaceholders:\n- %d: the number of minutes to wait, whole number",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_rejected": {
+    "explanation": "Error when the cloud answers 400: it did not accept the typed email address.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_sent": {
+    "explanation": "Confirmation after the cloud accepted the request: a link was sent to the address, open it and sign in with that address, valid for 1 hour (ADR-0253).\n\nPlaceholders:\n- %s: the email address the link was sent to",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.email_unavailable": {
+    "explanation": "Error when the cloud does not support email links yet; points to the pairing code below.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.have_code": {
+    "explanation": "Link under the email form for owners who already have an account and use a pairing code instead.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.hero": {
+    "explanation": "One-line pitch at the top of the Start your cloud page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.point_ai": {
+    "explanation": "Bullet: optional use of the shop's own AI assistant account (the shop picks the provider and pays it itself); no till feature depends on it. Never names a plan.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.point_anywhere": {
+    "explanation": "Bullet: manage the shop from a phone.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.point_safe": {
+    "explanation": "Bullet on the Start your cloud page: data is kept in the cloud with backups. Honest wording: no absolute safety claim.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.start_connect": {
+    "explanation": "Same button on stores where trial or purchase wording is not allowed (iOS). Short.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.start_trial": {
+    "explanation": "Main button on the Start your cloud page: emails the owner a link and starts the free trial. Short.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.terms_intro": {
+    "explanation": "Sentence above the terms checkbox saying why the owner must accept the Merchant Terms before the shop is connected to the cloud.",
+    "flags": "max-length:220",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.terms_title": {
+    "explanation": "Heading of the terms box on the Start your cloud page.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.title": {
+    "explanation": "Browser tab title of the simple page where a shop owner starts the cloud for this till.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "cloud.connect.via_main": {
+    "explanation": "Note on a till joined to a main till, which handles the cloud connection.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "countrysettings.col.country": {
     "explanation": "",
     "flags": "",
@@ -1419,30 +1705,6 @@
       "0.34"
     ]
   },
-  "layout.salon.services": {
-    "explanation": "Menu tile and Items library label that replaces Items for a barber, salon or service shop: what they sell are services, not products.",
-    "flags": "max-length:20",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "layout.salon.settings_group": {
-    "explanation": "Settings group heading for a barber or salon shop that groups the printer and tills cards together: the equipment.",
-    "flags": "max-length:20",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "layout.salon.settings_group_desc": {
-    "explanation": "One-line description under the Hardware tile on the Settings home for a barber or salon shop: the printer and tills.",
-    "flags": "max-length:80",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "locations.activate": {
     "explanation": "",
     "flags": "",
@@ -1696,6 +1958,62 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "menu.cloud.connect": {
+    "explanation": "Label of the first Menu tile for a local till, inviting the owner to start the cloud.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menu.cloud.connect_sub": {
+    "explanation": "Second line of that tile: start the free trial.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menu.cloud.connect_sub_nobuy": {
+    "explanation": "Second line of that tile on stores where purchase wording is not allowed (iOS).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menu.cloud.plan": {
+    "explanation": "Label of the first Menu tile when a paid plan is active.\n\nPlaceholders:\n- %s: the plan name, such as Shop",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menu.cloud.plan_sub": {
+    "explanation": "Second line of the Menu plan tile.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menu.cloud.plan_sub_nobuy": {
+    "explanation": "Second line of the Menu plan tile on store builds (iOS, Play, App Store) where no purchase wording is allowed: opens the plan details only.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menu.customise": {
+    "explanation": "Link under the Menu grid that opens the page where a manager shows or hides Menu tiles.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "menu.group.administration": {
@@ -5120,6 +5438,46 @@
       "0.34"
     ]
   },
+  "settings.delivery.sound_on": {
+    "explanation": "Option of the delivery chime setting: new delivery orders play a sound. Very short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.delivery.unmapped.help": {
+    "explanation": "Help text of the delivery unmatched-item setting. One short sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.delivery.unmapped.placeholder": {
+    "explanation": "Option of the delivery unmatched-item setting: the order is recorded and the line is flagged for a manager. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.delivery.unmapped.reject": {
+    "explanation": "Option of the delivery unmatched-item setting: the order is rejected with a reason. Very short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.delivery.unmapped.title": {
+    "explanation": "Label of the delivery setting that decides what happens to an order with an item the till cannot match. One short phrase.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.diagnostics.activate_btn": {
     "explanation": "",
     "flags": "",
@@ -5964,6 +6322,158 @@
       "0.34"
     ]
   },
+  "settings.display.till_restart_btn": {
+    "explanation": "Button in Settings > Display that starts the restart after the manager PIN is typed.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_confirm": {
+    "explanation": "Question in the confirmation dialog shown after pressing Restart the till in Settings > Display.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_confirm_ok": {
+    "explanation": "Confirm button of the restart question dialog in Settings > Display; the verb that commits the restart.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_error": {
+    "explanation": "Inline error beside the Restart the till button when the request failed for an unexpected reason.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_help": {
+    "explanation": "Help paragraph under the Restart the till heading in Settings > Display.",
+    "flags": "max-length:260",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_in_progress": {
+    "explanation": "Inline message beside Restart the till when a restart was already accepted a moment ago.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_pin_invalid": {
+    "explanation": "Inline message beside the Restart the till button when the manager PIN is wrong or not a manager's.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_pin_label": {
+    "explanation": "Label of the PIN field in the Restart the till block of Settings > Display.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_pin_required": {
+    "explanation": "Inline message beside the Restart the till button when the PIN field is empty.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_refused_fiscal_busy": {
+    "explanation": "Inline message beside Restart the till while the receipt-signing device check is running; the restart was refused.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_refused_kiosk_order_open": {
+    "explanation": "Inline message beside Restart the till when the self-order screen has an order in progress; the restart was refused.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_refused_payment_in_flight": {
+    "explanation": "Inline message beside Restart the till while a payment or card reader is busy; the restart was refused.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_refused_sale_open": {
+    "explanation": "Inline message beside Restart the till when a sale is open; the restart was refused.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_refused_shift_closing": {
+    "explanation": "Inline message beside Restart the till while a shift close is running; the restart was refused.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_refused_table_order_open": {
+    "explanation": "Inline message beside Restart the till when a table-QR order is open; the restart was refused.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_restarting": {
+    "explanation": "Inline status beside the Restart the till button after the till accepted the restart.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_slow": {
+    "explanation": "Inline status shown when the till has not come back about 30 seconds after a restart.",
+    "flags": "max-length:200",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_title": {
+    "explanation": "Heading of the Settings > Display block that restarts the till app (manager PIN).",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.display.till_restart_unsupported": {
+    "explanation": "Shown instead of the Restart the till form in Settings > Display where the till cannot restart itself (Windows), and as the refusal text of the restart request.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.display.tiny": {
     "explanation": "",
     "flags": "",
@@ -6659,6 +7169,30 @@
       "0.34"
     ]
   },
+  "settings.error.main_till_proof_invalid": {
+    "explanation": "Shown next to a Settings card on a till that follows a main till when the main till requires the operator's PIN to confirm a settings change and the PIN it received was wrong (ut-docs#7905).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.error.main_till_proof_locked": {
+    "explanation": "Shown next to a Settings card on a till that follows a main till when the main till is refusing PIN proofs from this till for a while after too many wrong PINs (ut-docs#7905).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.error.main_till_proof_required": {
+    "explanation": "Shown next to a Settings card on a till that follows a main till when the main till requires the operator's PIN to confirm a settings change, none was sent, and this screen cannot open the PIN dialog (ut-docs#7905, #8095); tells the operator to make the change on the main till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.error.main_till_refused": {
     "explanation": "",
     "flags": "",
@@ -6666,6 +7200,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.error.main_till_tls_required": {
+    "explanation": "Shown next to a Settings card on a till that follows a main till when the main till requires the operator's PIN but this till's link to it is not pinned TLS, so no PIN can be sent (ut-docs#7905).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.error.main_till_unreachable": {
@@ -6688,6 +7230,14 @@
   },
   "settings.fiscal_connect.account": {
     "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.account_id.help": {
+    "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7925): hint under the CashBox id field saying where the owner finds the id. Plain words; the vendor name is never part of the string. Keep the portal menu path (Configuration > CashBoxes) as the portal shows it.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -7150,6 +7700,22 @@
       "main"
     ]
   },
+  "settings.fiscal_provider.cloud.plugins_link": {
+    "explanation": "Link button from the unavailable cloud signing card to the Plugins page, where the add-on can be installed or enabled. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.cloud.reason": {
+    "explanation": "Reason and next step on the cloud signing provider card when no signing add-on answers.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.fiscal_provider.confirm.pin": {
     "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
     "flags": "",
@@ -7192,6 +7758,14 @@
   },
   "settings.fiscal_provider.fiskaly.name": {
     "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.fiskaly.reason": {
+    "explanation": "Reason shown on the managed signing provider card that cannot be chosen yet.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -7278,6 +7852,94 @@
       "main"
     ]
   },
+  "settings.fiscal_provider.signing.chip_off": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.chip_on": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.chip_paused": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.off_text": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.on_text": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.paused_text": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.title": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.turn_off": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing.turn_on": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing_off": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.signing_on": {
+    "explanation": "English source for the signing on/off switch and the automatic pause on the fiscal provider screen (circuit breaker, owner order 2026-12-10). Says what the till does with a sale; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.fiscal_provider.title": {
     "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
     "flags": "",
@@ -7311,6 +7973,662 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.fiscal_unsigned.afterwards": {
+    "explanation": "Note under the list: sales a later check confirmed signed. Placeholders: count.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.cancel": {
+    "explanation": "Link leaving the confirmation step.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.clear_destination": {
+    "explanation": "Button removing the saved destination.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.cleared": {
+    "explanation": "Status line after the destination was cleared.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.col.outage": {
+    "explanation": "Column heading: the id of the outage the sale belongs to.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.col.reason": {
+    "explanation": "Column heading: the reason the till recorded for the missing signature.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.col.receipt": {
+    "explanation": "Column heading: receipt number.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.col.state": {
+    "explanation": "Column heading: whether the sale was exported or sent.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.col.total": {
+    "explanation": "Column heading: sale total.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.col.when": {
+    "explanation": "Column heading: when the sale was made.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.confirm_ok": {
+    "explanation": "Verb button that confirms enabling sending.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.confirm_q": {
+    "explanation": "Question of the confirm dialog before enabling sending.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.confirm_text": {
+    "explanation": "Confirmation text before enabling a send; followed by the host.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.count_chip": {
+    "explanation": "Chip showing how many unsigned sales match the date filter. Placeholders: count.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.destination_hint": {
+    "explanation": "Hint under the destination field.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.destination_host": {
+    "explanation": "Label before the host of the saved destination.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.destination_label": {
+    "explanation": "Label of the destination field.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.download_csv": {
+    "explanation": "Link downloading the unsigned sales as a CSV file.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.download_json": {
+    "explanation": "Link downloading the unsigned sales as a JSON file.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.empty": {
+    "explanation": "Empty state of the list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.error.cross_origin": {
+    "explanation": "Error for a request that did not come from the till's own page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.error.date": {
+    "explanation": "Error for an unusable date or export format.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.error.destination": {
+    "explanation": "Error for a destination that is not https or not public.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.error.mode": {
+    "explanation": "Error for an unknown send mode.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.filter": {
+    "explanation": "Button applying the date filter.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.from": {
+    "explanation": "Label of the start-date filter.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.intro": {
+    "explanation": "Intro under the page title. States what the till does; never claims compliance or certification.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.last_error": {
+    "explanation": "Label before the last short error code of a send.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.list_title": {
+    "explanation": "Heading of the list card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.mode_auto": {
+    "explanation": "Send mode: the till sends by itself and retries while offline.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.mode_label": {
+    "explanation": "Label of the send mode choice.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.mode_manual": {
+    "explanation": "Send mode: the manager sends with a button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.mode_off": {
+    "explanation": "Send mode: nothing is sent.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.next_page": {
+    "explanation": "Link to the next page of the list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.no_destination": {
+    "explanation": "Plain statement when no destination is set.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.no_destination_chip": {
+    "explanation": "Chip: no destination is set, so nothing is sent.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.count": {
+    "explanation": "Outage log column: how many sales were unsigned during the outage.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.duration": {
+    "explanation": "Outage log column: how long the outage lasted.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.duration_hm": {
+    "explanation": "Length of an outage of an hour or more. Placeholders: hours, minutes (whole numbers).",
+    "flags": "placeholders:\"{hours}\":\"{minutes}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.duration_lt_min": {
+    "explanation": "Length of an outage shorter than a minute.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.duration_m": {
+    "explanation": "Length of an outage under an hour. Placeholders: minutes (whole number).",
+    "flags": "placeholders:\"{minutes}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.ended": {
+    "explanation": "Outage log column: when signing resumed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.ongoing": {
+    "explanation": "Chip for an outage that has not ended.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.reason": {
+    "explanation": "Outage log column: why signing was skipped.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.reason_breaker": {
+    "explanation": "Outage cause: the signer failed several asks in a row.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.reason_offline": {
+    "explanation": "Outage cause: the till was offline, so signing was skipped.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.reason_signer_error": {
+    "explanation": "Outage cause: the signer answered, but the answer was not usable.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.reason_signer_unreachable": {
+    "explanation": "Outage cause: the signer did not answer in time.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.reason_switch": {
+    "explanation": "Outage cause: the owner's signing switch was off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.reason_unknown": {
+    "explanation": "Outage cause label for an unrecognised stored cause.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.started": {
+    "explanation": "Outage log column: when signing was first skipped.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage_since": {
+    "explanation": "Prefix before the start time of the outage a sale belongs to.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outages_empty": {
+    "explanation": "Empty state of the outage log.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outages_title": {
+    "explanation": "Heading of the outage log card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.save": {
+    "explanation": "Button saving the send settings.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.saved": {
+    "explanation": "Status line after saving the send settings.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.send_intro": {
+    "explanation": "Intro of the send card; says there is no built-in recipient.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.send_now": {
+    "explanation": "Button sending the queued list now.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.send_off": {
+    "explanation": "Status line when Send now is used while sending is off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.send_title": {
+    "explanation": "Heading of the send card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.sent_failed": {
+    "explanation": "Status line after Send now failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.sent_ok": {
+    "explanation": "Status line after Send now succeeded.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.state.exported": {
+    "explanation": "Chip: the sale was included in a download.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.state.new": {
+    "explanation": "Chip: the sale was not exported or sent yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.state.sent": {
+    "explanation": "Chip: the sale was accepted by the destination.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.stats": {
+    "explanation": "Counts of the send queue. Placeholders: pending, given_up, sent.",
+    "flags": "placeholders:\"{pending}\":\"{given_up}\":\"{sent}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.title": {
+    "explanation": "Page title and menu tile: the list of sales completed while the signer could not be reached or signing was switched off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.to": {
+    "explanation": "Label of the end-date filter.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.appearance": {
+    "explanation": "Group title in the admin's shop type defaults: look of the till. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.backup": {
+    "explanation": "Group title in the admin's shop type defaults: backup settings. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.catalog": {
+    "explanation": "Group title in the admin's shop type defaults: catalogue and pricing display settings. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.delivery": {
+    "explanation": "Group title in the admin's shop type defaults: delivery orders. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.kiosk": {
+    "explanation": "Group title in the admin's shop type defaults: self-order kiosk settings. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.notifications": {
+    "explanation": "Group title in the admin's shop type defaults: the notification centre. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.orders": {
+    "explanation": "Group title in the admin's shop type defaults: order prompts and order numbers. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.printing": {
+    "explanation": "Group title in the admin's shop type defaults: when receipts and slips print. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.receipt": {
+    "explanation": "Group title in the admin's shop type defaults: what a printed or shown receipt contains. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.reports": {
+    "explanation": "Group title in the admin's shop type defaults: report settings. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.scanning": {
+    "explanation": "Group title in the admin's shop type defaults: barcode types the shop scans. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.sell_screen": {
+    "explanation": "Group title in the admin's shop type defaults: settings of the sell screen. One or two words.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.stock": {
+    "explanation": "Group title in the admin's shop type defaults: stock tracking settings. One or two words.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.group.tills": {
+    "explanation": "Group title in the admin's shop type defaults: settings about the shop's tills. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.home.back": {
@@ -8481,8 +9799,24 @@
       "main"
     ]
   },
+  "settings.notifications.enable": {
+    "explanation": "Label of the switch that turns the notification centre on; also shown in the admin's shop type defaults. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.notifications.help": {
+    "explanation": "Help text of the notification centre switch. One short sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.order_no.help": {
-    "explanation": "",
+    "explanation": "Muted help line under the Order numbers card title: what the short order number is, how tills share one running number (1 to 999, then round again), the letter an additional till uses when it cannot reach the main till (B12), and that an issued number never changes. Wraps as a paragraph; German is about a third longer.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -8500,8 +9834,8 @@
     ]
   },
   "settings.order_no.scheme_lifetime_no_reset": {
-    "explanation": "",
-    "flags": "",
+    "explanation": "Option in the order number reset select: keep counting and only go round again at the top, no reset at till close. Sits beside the default option that restarts after each close.",
+    "flags": "max-length:60",
     "labels": [],
     "lines": [
       "main",
@@ -9104,6 +10438,318 @@
       "main"
     ]
   },
+  "settings.recent_changes.back": {
+    "explanation": "Back link to the Settings page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.by": {
+    "explanation": "Word before the name of who made a change, as in 'by Sam'.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.card_text": {
+    "explanation": "Short text on the Settings landing card that opens Recent changes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.changed": {
+    "explanation": "Shown instead of old and new values when the value is private (payments, tax, staff, contact details) and is never recorded.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.changed_since": {
+    "explanation": "Shown instead of Undo when the setting was changed again after this change.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.confirm_group": {
+    "explanation": "Question before undoing a group of changes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.confirm_one": {
+    "explanation": "Question before undoing one change.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.default": {
+    "explanation": "Word for a setting that is not changed from the shop type's default, in an old to new line.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.elevation_summary": {
+    "explanation": "Summary line on the manager PIN prompt for undoing changes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.empty": {
+    "explanation": "Shown when the settings history has no change in the last 7 days.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.error": {
+    "explanation": "Error when undoing a change failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.group_apply": {
+    "explanation": "Title of one folded group in Recent changes: a shop type change; {type} is the new type, {count} the number of changes.",
+    "flags": "placeholders:\"{type}\":\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.group_apply_same": {
+    "explanation": "Title of one folded group: the recommended settings of the current shop type were applied; {count} is the number of changes.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.group_generic": {
+    "explanation": "Title of one folded group of changes made together; {count} is the number of changes.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.group_reset": {
+    "explanation": "Title of one folded group: a reset to the shop type's defaults; {count} is the number of changes.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.intro": {
+    "explanation": "Intro line under the Recent changes heading; %d is the number of days shown (7).\n\nPlaceholders:\n- %d: the number of days",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.menu_tile": {
+    "explanation": "Name of a Menu tile change; {tile} is the tile's label.",
+    "flags": "placeholders:\"{tile}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.nothing_to_undo": {
+    "explanation": "Error when every selected change was already undone or changed again.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.old_new": {
+    "explanation": "One change in words: the old value, an arrow, the new value; {old} and {new} are values such as on, off or a short name.",
+    "flags": "placeholders:\"{old}\":\"{new}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.source.migration": {
+    "explanation": "Why a change happened: the till moved older settings into the new format after an update.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.source.reset": {
+    "explanation": "Why a change happened: Reset settings to this shop type's defaults.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.source.shop_type_apply": {
+    "explanation": "Why a change happened: choosing or applying a shop type.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.source.template_version": {
+    "explanation": "Why a change happened: an updated version of the shop type.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.source.undo": {
+    "explanation": "Why a change happened: someone undid an earlier change.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.source.user": {
+    "explanation": "Why a change happened: the person changed it in Settings.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.tile_hidden": {
+    "explanation": "A Menu tile that is hidden, in a Recent changes line.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.tile_shown": {
+    "explanation": "A Menu tile that is shown although the shop type hides it, in a Recent changes line.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.title": {
+    "explanation": "Heading of the page listing what changed in the shop's settings lately.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.undo": {
+    "explanation": "Button that puts one change back.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.undo_all": {
+    "explanation": "Button that puts back every change of one group.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.undone": {
+    "explanation": "Tag on a change that was undone.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.undone_done": {
+    "explanation": "Status line after an undo; {count} is the number of changes put back.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.undone_skipped": {
+    "explanation": "Status line after an undo; {count} is the number of changes that were left because they changed again since.",
+    "flags": "placeholders:\"{count}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.value_off": {
+    "explanation": "A yes/no setting that is switched off, in a Recent changes line.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.value_on": {
+    "explanation": "A yes/no setting that is switched on, in a Recent changes line.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.who_former": {
+    "explanation": "Shown as the author of a change by a staff member who has been removed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.recent_changes.who_system": {
+    "explanation": "Shown as the author of a change the till made itself, not a person.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.registers.auto_retire": {
+    "explanation": "Label of the switch that retires idle registers automatically. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.registers.auto_retire_days": {
+    "explanation": "Label of the number of quiet days before an old register is retired. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.registration.last_checkin": {
     "explanation": "Line in the Settings Privacy card: when the cloud last answered this till. The placeholder is a date and time already formatted for the language.\n\nPlaceholders:\n- %s: the date and time of the last check-in, already formatted",
     "flags": "placeholders:\"%s\"",
@@ -9491,9 +11137,119 @@
       "0.34"
     ]
   },
+  "settings.shop_details.conflict_help": {
+    "explanation": "Explains the conflict box: nothing is overwritten without the manager's choice.",
+    "flags": "max-length:120",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.conflict_keep": {
+    "explanation": "Label before this till's own value, which stays unless the other button is pressed.",
+    "flags": "max-length:80",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.conflict_newer": {
+    "explanation": "Tag in brackets beside the value that was changed more recently.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.conflict_title": {
+    "explanation": "Heading of the box listing fields whose value differs between this till and the shop account.",
+    "flags": "max-length:80",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.conflict_use_cloud": {
+    "explanation": "Button label; followed by a colon and the account's value.",
+    "flags": "max-length:80",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.country_label": {
+    "explanation": "Label of the country row on Settings > Shop details.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.country_search": {
+    "explanation": "Placeholder of the country search box (a list of every country opens as you type).",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.enter_manually": {
+    "explanation": "Button under the address list that closes the list and moves to the Street field; never blocks.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.error.required": {
+    "explanation": "Error under the Save button when the server finds a required field empty.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.field_required": {
+    "explanation": "Inline message under an empty required field.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.from_cloud_prefilled": {
+    "explanation": "Status above the form when empty fields were filled from the shop account (cloud profile).",
+    "flags": "max-length:120",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.shop_details.help": {
     "explanation": "Help line under the Shop details card title.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.less": {
+    "explanation": "Button that collapses an expanded long text.",
+    "flags": "max-length:12",
     "labels": [],
     "lines": [
       "main"
@@ -9509,8 +11265,68 @@
       "main"
     ]
   },
+  "settings.shop_details.locate_denied": {
+    "explanation": "Message when the device refused the location permission.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.shop_details.locate_explain": {
     "explanation": "Pre-prompt shown before the button (legal text location-permission-v1, #7716 s.7). Must say: the device tells the till where it is, once; the position goes through our servers to an address lookup service; the shop can check and change the fields; the position is not kept, only the address the shop saves; needs internet. Never call the system permission 'consent'.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.locate_insecure": {
+    "explanation": "Message when the browser only allows location on secure (https or localhost) pages.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.locate_no_address": {
+    "explanation": "Message when the position has no address.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.locate_offline": {
+    "explanation": "Message when Use my current location is pressed with no internet.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.locate_position_unavailable": {
+    "explanation": "Message when the device could not determine its position.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.locate_timeout": {
+    "explanation": "Message when reading the position timed out.",
     "flags": "",
     "labels": [
       "legal"
@@ -9529,9 +11345,65 @@
       "main"
     ]
   },
+  "settings.shop_details.lookup_pick": {
+    "explanation": "Heading above the list of addresses found for a postcode.",
+    "flags": "max-length:30",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.more": {
+    "explanation": "Button that expands a clipped long text.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.paid_notice": {
+    "explanation": "Full text behind More for a paid plan (what is kept and why); replaces the tick's notice, which speaks of unticking. Descriptive only: no legal basis or certification claim.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.paid_statement": {
+    "explanation": "Statement that replaces the Share tick on a paid plan: the business details are required and shared with Universal Till (no opt-out on this plan). Descriptive only: no legal basis or certification claim.",
+    "flags": "max-length:160",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.shop_details.remove_hint": {
     "explanation": "Muted hint on the Shop details card.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.required_note": {
+    "explanation": "Line under the Shop details heading: which fields are mandatory.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.save_blocked": {
+    "explanation": "Line beside the disabled Save button; %s is the list of fields still to fill in, such as Postcode, Street.\n\nPlaceholders:\n- %s: the names of the fields still to fill in, separated by commas",
+    "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [
       "main"
@@ -9652,6 +11524,22 @@
       "main"
     ]
   },
+  "settings.shop_type.reset_button": {
+    "explanation": "Button on the Settings Shop type card that opens the reset page: the shop type's default values next to the current ones, to put some or all of them back.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_type.review_button": {
+    "explanation": "Button on the Settings Shop type card that opens the list of recommended settings for the shop's own type that the shop has not set yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.shop_type.service_layout_note": {
     "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
@@ -9676,6 +11564,48 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.staff_languages.default_on": {
+    "explanation": "Note shown when someone unticks the shop's default language in Languages shown to staff; it is ticked again.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.staff_languages.download_failed": {
+    "explanation": "Status next to a language in Languages shown to staff when asking the till to download its pack failed, for example because it is offline.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.staff_languages.downloaded": {
+    "explanation": "Status next to a language in Languages shown to staff once its pack has arrived on this till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.staff_languages.downloading": {
+    "explanation": "Status next to a language in Languages shown to staff while its pack downloads in the background; checkout keeps working.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.staff_languages.downloads": {
+    "explanation": "Note next to a language in Languages shown to staff that is not on this till yet but is available: saving downloads it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.staff_languages.error_default": {
@@ -9712,6 +11642,66 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.staff_languages.low": {
+    "explanation": "Note next to a language in Languages shown to staff when less than 95 percent of the till's text is translated: staff see English for the rest.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.staff_languages.not_published_yet": {
+    "explanation": "Status next to a language in Languages shown to staff when no downloadable pack exists for it yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.staff_languages.ok": {
+    "explanation": "Label of the OK button in the small confirm box of Languages shown to staff.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.staff_languages.q_download": {
+    "explanation": "Question in the small confirm box when a language that is not on this till yet is ticked in Languages shown to staff; %s is the language's own name. OK downloads it, Cancel unticks.\n\nPlaceholders:\n- %s: the language name, such as Deutsch",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.staff_languages.q_offline": {
+    "explanation": "Message in the small confirm box when a language pack is needed but the till has no internet; %s is the language's own name. The language is unticked.\n\nPlaceholders:\n- %s: the language name, such as Deutsch",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.staff_languages.q_unpublished": {
+    "explanation": "Message in the small confirm box when a ticked language has no downloadable pack yet; %s is the language's own name. The language is unticked.\n\nPlaceholders:\n- %s: the language name, such as Deutsch",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.staff_languages.same": {
+    "explanation": "Note next to a regional spelling (such as English United Kingdom) in Languages shown to staff when staff already get it through the main language, because the text is the same.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.staff_languages.title": {
@@ -9922,6 +11912,14 @@
       "main"
     ]
   },
+  "settings.template.offer.body_review": {
+    "explanation": "Body of the card on the Settings landing page offering new recommended settings for the shop's own type; nothing is applied unless the manager ticks it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.template.offer.error": {
     "explanation": "Inline error under the offer card when hiding it failed.",
     "flags": "",
@@ -9970,6 +11968,14 @@
       "main"
     ]
   },
+  "settings.template.offer.title_review": {
+    "explanation": "Heading of the card on the Settings landing page offering recommended settings for the shop's own type that it has not set yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.template.offer.type_line": {
     "explanation": "Line on the offer card naming the shop's current type; {type} is the localized shop type label.",
     "flags": "placeholders:\"{type}\"",
@@ -10004,6 +12010,22 @@
   },
   "settings.template.preview.confirm": {
     "explanation": "Button that confirms the shop type change; also names the action in the manager PIN prompt.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.confirm_reset": {
+    "explanation": "Confirm button of the reset page: resets only the ticked settings to the shop type defaults.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.confirm_review": {
+    "explanation": "Confirm button of the recommended-settings review and re-apply on the Shop type card: applies only the settings the manager ticked.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -10074,8 +12096,32 @@
       "main"
     ]
   },
+  "settings.template.preview.group_values_auto": {
+    "explanation": "Heading of the list of settings that a shop type change moves to the new type's defaults, in the shop type preview. One or two short sentences.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.group_values_reset": {
+    "explanation": "Heading of the list of settings on the reset page that differ from the shop type defaults.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.template.preview.intro": {
     "explanation": "Intro line of the shop type change review.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.intro_reset": {
+    "explanation": "Intro of the reset page: each setting shows its current value and the shop type default; nothing changes unless ticked; undo for 7 days.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -10098,9 +12144,41 @@
       "main"
     ]
   },
+  "settings.template.preview.menu_hidden_label": {
+    "explanation": "Row label on the reset page for a Menu tile the shop hid itself; {tile} is the tile name.",
+    "flags": "placeholders:\"{tile}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.menu_restored_label": {
+    "explanation": "Row label on the reset page for a Menu tile the shop brought back although its shop type hides it; {tile} is the tile name.",
+    "flags": "placeholders:\"{tile}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.template.preview.never_changed_line": {
     "explanation": "Safety line at the end of the shop type change review.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.nothing_to_reset": {
+    "explanation": "Shown on the reset page when every setting already matches the shop type defaults.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.now_default": {
+    "explanation": "Line under a setting on the reset page: its current value, then the shop type default; {now} is the current value, {suggested} the default.",
+    "flags": "placeholders:\"{now}\":\"{suggested}\"",
     "labels": [],
     "lines": [
       "main"
@@ -10122,6 +12200,38 @@
       "main"
     ]
   },
+  "settings.template.preview.state_hidden": {
+    "explanation": "Current or default state of a Menu tile on the reset page: not on the Menu.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.state_hidden_by_type": {
+    "explanation": "Default state of a Menu tile on the reset page that the shop type hides.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.state_shown": {
+    "explanation": "Current or default state of a Menu tile on the reset page: on the Menu.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.tick_all": {
+    "explanation": "Button on the reset page that ticks every setting in the list.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.template.preview.title": {
     "explanation": "Heading of the shop type change review: the current and the new shop type names; {from} and {to} are the current and new shop type labels.",
     "flags": "placeholders:\"{from}\":\"{to}\"",
@@ -10133,6 +12243,30 @@
   "settings.template.preview.title_apply": {
     "explanation": "Heading of the shop type review for a shop that already has a type but was never tidied: {to} is the shop type label.",
     "flags": "placeholders:\"{to}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.title_reset": {
+    "explanation": "Heading of the reset page for the shop's own type; {to} is the shop type label.",
+    "flags": "placeholders:\"{to}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.title_review": {
+    "explanation": "Heading of the recommended-settings review for the shop's own type; {to} is the shop type label.",
+    "flags": "placeholders:\"{to}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.preview.untick_all": {
+    "explanation": "Button on the reset page that unticks every setting in the list.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"
@@ -10186,6 +12320,22 @@
       "main"
     ]
   },
+  "settings.template.undo.banner_reset": {
+    "explanation": "Banner after the manager reset settings to the shop type defaults; undo for 7 days.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.undo.banner_review": {
+    "explanation": "Banner after the manager applied recommended settings for the shop's own type: the shop type did not change; the settings can be undone for 7 days.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.template.undo.card_note": {
     "explanation": "Note on the Shop type card while a dismissed undo is still possible; {date} is the last day Undo works.",
     "flags": "placeholders:\"{date}\"",
@@ -10205,6 +12355,22 @@
   "settings.template.undo.done": {
     "explanation": "Status line after a shop type change was undone; {type} is the restored shop type label.",
     "flags": "placeholders:\"{type}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.undo.done_reset": {
+    "explanation": "Status line after the manager undid a reset of settings to the shop type defaults.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.template.undo.done_review": {
+    "explanation": "Status line after the manager undid a review or re-apply of recommended settings.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"
@@ -11784,6 +13950,30 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "template.service.services": {
+    "explanation": "Menu tile and Items library label that replaces Items for a barber, salon or service shop: what they sell are services, not products.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "template.service.settings_group": {
+    "explanation": "Settings group heading for a barber or salon shop that groups the printer and tills cards together: the equipment.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "template.service.settings_group_desc": {
+    "explanation": "One-line description under the Hardware tile on the Settings home for a barber or salon shop: the printer and tills.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "translations.col.key": {

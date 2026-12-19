@@ -489,6 +489,14 @@
       "main"
     ]
   },
+  "recovery.auto.title": {
+    "explanation": "Heading and browser tab title of the recovery page shown when the till could not start. Calm, no technical words.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "recovery.db_open_failed": {
     "explanation": "",
     "flags": "",
@@ -526,20 +534,18 @@
     ]
   },
   "recovery.retry_button": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "recovery.retrying": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -606,21 +612,59 @@
       "0.34"
     ]
   },
+  "recovery.status.database_not_opened": {
+    "explanation": "Chip on the recovery page: the till could not open its saved data. A short label.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "recovery.status.newer_data_found": {
+    "explanation": "Chip on the recovery page: the saved data was written by a newer app version. A short label.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "recovery.status.start_paused": {
+    "explanation": "Chip on the recovery page: the till paused its start for an unknown reason. A short label.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "recovery.status.storage_full": {
+    "explanation": "Chip on the recovery page: the device is out of storage. A short label.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "recovery.status.update_paused": {
+    "explanation": "Chip on the recovery page: the till paused an update of its saved data. A short label.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "recovery.taking_longer": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "recovery.title": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -884,8 +928,32 @@
       "main"
     ]
   },
+  "status.cloud_heal.ask_manager_short": {
+    "explanation": "Visible words in the status-bar chip, after the problem words, for a signed-in person who may not open Settings (a cashier) when the till needs a person to fix its shop connection. Never a button.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.btn_check_again": {
+    "explanation": "Button on a deleted-shop notice that asks the cloud again now whether the shop was restored.",
+    "flags": "max-length:28",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "status.cloud_heal.btn_code": {
     "explanation": "Link in the status-bar chip that opens this till's page to connect with a pairing code.",
+    "flags": "max-length:28",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.btn_download_data": {
+    "explanation": "Button on a deleted-shop notice that opens the till's backup download.",
     "flags": "max-length:28",
     "labels": [],
     "lines": [
@@ -1108,6 +1176,34 @@
       "main"
     ]
   },
+  "status.cloud_heal.shop_deleted_until": {
+    "explanation": "DRAFT, review: legal. Sentence for a till whose shop was deleted but can still be restored by the owner; the placeholder is the last day of the 30-day undo window.\n\nPlaceholders:\n- %s: the date the owner can restore the shop until",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.shop_purged": {
+    "explanation": "DRAFT, review: legal. Sentence for a till whose shop was permanently deleted after the undo window: nothing can be restored, the till's own data stays.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.shop_purged_short": {
+    "explanation": "Short words in the status-bar chip on a till whose shop was permanently deleted.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "status.cloud_heal.unnamed_shop": {
     "explanation": "Fallback name in the 'now belongs to' chip when the cloud did not give the other shop's name.",
     "flags": "",
@@ -1117,7 +1213,15 @@
     ]
   },
   "status.cloud_heal.waiting": {
-    "explanation": "Full sentence (chip tooltip, Tills banner, Settings notice)  when a till must wait for a date (a new key is not yet trusted, or a daily limit was reached) before it reconnects by itself.\n\nPlaceholders:\n- %s: the date and time it reconnects",
+    "explanation": "Full sentence (chip tooltip, Tills banner, Settings notice)  when a till must wait until another day (a new key is not yet trusted, or a daily limit was reached) before it reconnects by itself. Used only for another day; later today uses status.cloud_heal.waiting_at.\n\nPlaceholders:\n- %s: the date and time it reconnects",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.waiting_at": {
+    "explanation": "Full sentence (chip tooltip, Tills banner, Settings notice) when a till will reconnect to its shop by itself later today. The placeholder is a clock time such as 14:30.\n\nPlaceholders:\n- %s: the time of day it reconnects",
     "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [
@@ -1125,7 +1229,15 @@
     ]
   },
   "status.cloud_heal.waiting_short": {
-    "explanation": "Short words in the status-bar chip when a till will reconnect to its shop by itself at a later time.\n\nPlaceholders:\n- %s: the date and time it reconnects",
+    "explanation": "Short words in the status-bar chip when a till will reconnect to its shop by itself on another day. Later today uses status.cloud_heal.waiting_short_at.\n\nPlaceholders:\n- %s: the date and time it reconnects",
+    "flags": "max-length:32, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_heal.waiting_short_at": {
+    "explanation": "Short words in the status-bar chip when a till will reconnect to its shop by itself later today. The placeholder is a clock time such as 14:30.\n\nPlaceholders:\n- %s: the time of day it reconnects",
     "flags": "max-length:32, placeholders:\"%s\"",
     "labels": [],
     "lines": [
@@ -1304,6 +1416,14 @@
       "0.34"
     ]
   },
+  "status.no_internet_reason": {
+    "explanation": "Tooltip of the red status-bar No internet chip: names why the till's last check of the cloud failed. %s is a short technical code (dns, timeout, refused, no_route, tls, proxy, blocked, other); keep the code as is. One line.\n\nPlaceholders:\n- %s: a short technical failure code such as dns or timeout, shown as is",
+    "flags": "max-length:120, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "status.offline": {
     "explanation": "",
     "flags": "",
@@ -1358,6 +1478,26 @@
       "0.34"
     ]
   },
+  "status.refdata.title": {
+    "explanation": "Tooltip of the address data download chip.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.refdata.updating": {
+    "explanation": "Status-bar chip while the address reference data downloads in the background. One line, brief.",
+    "flags": "max-length:36",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "status.register_till": {
     "explanation": "",
     "flags": "",
@@ -1408,6 +1548,38 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "status.report_archive.not_main": {
+    "explanation": "Status-bar chip: the cloud keeps the shop's main-till reports only from the till set as main till, so this till's reports stay on it. One line, brief. States a fact only; no claim about compliance.",
+    "flags": "max-length:48",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.report_archive.not_main_hint": {
+    "explanation": "Tooltip of that chip: why, what stays, and the one way out (make this till the main till on my.universaltill.com; keep that address as is). States a fact only; no claim about compliance.",
+    "flags": "max-length:260",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.report_archive.parked_hint": {
+    "explanation": "Tooltip of the parked-reports chip: the cloud copy never changes, so these reports are kept on this till and not sent again; it also points to the export under Settings, Report retention. States a fact only; no claim about compliance.",
+    "flags": "max-length:260",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.report_archive.parked_plural": {
+    "explanation": "Status-bar chip: reports that differ from the copy already stored in the cloud for the same day; they stay on this till ({count} is the number of reports; plural forms per language). Short, one line; it sits in a narrow pill.",
+    "flags": "max-length:100, icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "status.report_archive.refused": {
@@ -3716,6 +3888,14 @@
       "0.34"
     ]
   },
+  "tills.pair_other_address": {
+    "explanation": "Hint above buttons that each show another network address of the main till (for example Wi-Fi or Ethernet). Pressing one makes a new pairing code for that address. One short sentence.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tills.pair_qr_alt": {
     "explanation": "",
     "flags": "",
@@ -3993,6 +4173,14 @@
       "0.34"
     ]
   },
+  "tills.pairing.reader_restart_unavailable": {
+    "explanation": "Shown on the card terminal reader app after joining a shop when the app cannot restart itself. One short sentence telling the person to close and reopen the app.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tills.pairing.request_btn": {
     "explanation": "",
     "flags": "",
@@ -4089,9 +4277,17 @@
       "main"
     ]
   },
-  "tills.pending.name_in_use_hint": {
-    "explanation": "Reason shown beside the disabled Approve button when the requested name belongs to a live till.",
-    "flags": "max-length:120",
+  "tills.pending.name_in_use_holder": {
+    "explanation": "Reason shown above the disabled Approve button when the requested name belongs to a live till: names that till and when it was last seen, then what the manager can do (rename it, or deny).\n\nPlaceholders:\n- %s: till name\n- %s: date last seen",
+    "flags": "max-length:220, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.pending.name_in_use_link": {
+    "explanation": "Link under the name-in-use reason that opens Other tills, where the manager renames the till using the name.",
+    "flags": "max-length:50",
     "labels": [],
     "lines": [
       "main"
@@ -4131,7 +4327,7 @@
   },
   "tills.pending.replace_pick": {
     "explanation": "Label of the select on a waiting request listing old entries the new device may replace.",
-    "flags": "max-length:40",
+    "flags": "max-length:80",
     "labels": [],
     "lines": [
       "main"
@@ -4678,7 +4874,7 @@
     ]
   },
   "tills.tab.readers": {
-    "explanation": "Tab: phones used as card readers.",
+    "explanation": "Tab: phones used as card readers (named Phone readers, not to be confused with Settings, Payments, Card readers).",
     "flags": "max-length:24",
     "labels": [],
     "lines": [

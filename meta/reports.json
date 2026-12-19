@@ -206,6 +206,14 @@
       "0.34"
     ]
   },
+  "journal.col.customer": {
+    "explanation": "Journal column: the customer the sale was for.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "journal.col.order_no": {
     "explanation": "Column heading in the sales journal list: the short order number the customer waits for (digits only), shown beside the receipt number, which stays the sale's identity.",
     "flags": "max-length:12",
@@ -266,6 +274,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "journal.customer_unknown": {
+    "explanation": "Shown on the filter chip when the customer's name is not available (erased).",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "journal.detail.change": {
@@ -338,6 +354,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "journal.detail.receipt_paper": {
+    "explanation": "Heading of a fold-out panel on a sale's detail page that shows the receipt exactly as it prints (the same layout as the receipt designer preview).",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "journal.detail.refund_line": {
@@ -463,6 +487,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "journal.filter.clear": {
+    "explanation": "Link that removes the one-customer filter from the journal.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "journal.filter.customer": {
+    "explanation": "Label of the chip shown when the journal is narrowed to one customer.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "journal.filter.day": {
@@ -1015,6 +1055,14 @@
       "0.34"
     ]
   },
+  "reports.eod.enabled.label": {
+    "explanation": "Label of the switch for the automatic end-of-day report. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.eod.exists": {
     "explanation": "",
     "flags": "",
@@ -1298,6 +1346,14 @@
       "0.34"
     ]
   },
+  "reports.eod.payment_fee": {
+    "explanation": "Reports, End of day tab, day-so-far screen: generic label of one row showing the card fees the payment provider charged for the day, taken from the cloud settlement data (a payment plugin may supply its own named label instead). A cost line next to an amount; the till never computes it.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.eod.period_range": {
     "explanation": "",
     "flags": "placeholders:\"%s\"",
@@ -1386,14 +1442,6 @@
     "lines": [
       "main",
       "0.34"
-    ]
-  },
-  "reports.eod.stripe_fee": {
-    "explanation": "Reports, End of day tab, day-so-far screen: label of one row showing the card fees the payment provider charged for the day, taken from the cloud settlement data. A cost line next to an amount; the till never computes it.",
-    "flags": "max-length:40",
-    "labels": [],
-    "lines": [
-      "main"
     ]
   },
   "reports.eod.tips": {
@@ -2093,6 +2141,14 @@
       "0.34"
     ]
   },
+  "reports.tips.error.worker_not_target": {
+    "explanation": "Refusal (409) when a payout names someone who cannot receive payouts (a deactivated user or a built-in till identity).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.tips.error.worker_retired": {
     "explanation": "Refusal (409) when a payout names a payout-only worker that was removed or retired.",
     "flags": "",
@@ -2224,9 +2280,17 @@
       "main"
     ]
   },
-  "reports.tips.payee_correct_name_label": {
-    "explanation": "Accessible label of the text field holding the corrected name of a payout-only worker.",
-    "flags": "",
+  "reports.tips.payee_correct_for": {
+    "explanation": "Accessible name of one row's Correct name button; {name} is the worker's current name. Starts with the visible button text.",
+    "flags": "placeholders:\"{name}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_correct_name_label_for": {
+    "explanation": "Accessible label of the text field holding the corrected name of one payout-only worker; {name} is that worker's current name, so each row's field has its own label.",
+    "flags": "placeholders:\"{name}\"",
     "labels": [],
     "lines": [
       "main"
@@ -2272,9 +2336,9 @@
       "main"
     ]
   },
-  "reports.tips.payee_former_name": {
-    "explanation": "Name stored in place of a removed payout-only worker's name; %s is a short code from its id.\n\nPlaceholders:\n- %s: a short code",
-    "flags": "placeholders:\"%s\"",
+  "reports.tips.payee_former_name_code": {
+    "explanation": "Shown in reports, the export and the Worker filter in place of a removed payout-only worker's name. {code} is the first six characters of its id.",
+    "flags": "placeholders:\"{code}\"",
     "labels": [],
     "lines": [
       "main"
@@ -2322,6 +2386,14 @@
   },
   "reports.tips.payee_manage_hint": {
     "explanation": "Hint under the payout-only workers heading.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_manage_load_failed": {
+    "explanation": "Error line in the Payout-only workers card when the list could not be read; the rest of the tips tab still shows.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -2398,6 +2470,14 @@
     "labels": [
       "legal"
     ],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_remove_for": {
+    "explanation": "Accessible name of one row's Remove payee button; {name} is the worker's current name. Starts with the visible button text.",
+    "flags": "placeholders:\"{name}\"",
+    "labels": [],
     "lines": [
       "main"
     ]
