@@ -409,11 +409,60 @@ class ProvisionChecks(Provision):
         self.assertEqual(self.fake.writes, [])
         self.assertTrue(any("sale:pos.a" in a and "extra_flags" in a for a in report.actions))
 
-    def test_component_check_flags(self):
+    def test_no_component_wide_ignore_flags(self):
+        # Review 2026-12-20 BLOCKING: a component-wide ignore-reused /
+        # ignore-multiple-capital silenced those checks on the legal subset
+        # without owner approval. No component body may carry them.
+        for area in ("sale", "common", "receipts-and-legal"):
+            body = p.Provisioner(None, self.repo, "universal-till", "r", "p", True, []).component_body(area, area)
+            flags = p.check_exemptions.split_flags(body.get("check_flags", ""))
+            self.assertNotIn("ignore-reused", flags, area)
+            self.assertNotIn("ignore-multiple-capital", flags, area)
         self.run_it()
         for area in ("sale", "common", "receipts-and-legal"):
-            self.assertTrue(p.check_exemptions.same_flags(
-                self.fake.components[("universal-till", area)]["check_flags"], "ignore-reused, ignore-multiple-capital"))
+            flags = p.check_exemptions.split_flags(self.fake.components[("universal-till", area)].get("check_flags", ""))
+            self.assertEqual(flags, [], area)
+
+    def test_old_component_wide_flags_are_removed(self):
+        # A component provisioned by the earlier version converges to the
+        # declared (empty) check_flags, and the next run is quiet again.
+        self.run_it()
+        legal = self.fake.components[("universal-till", "receipts-and-legal")]
+        legal["check_flags"] = "ignore-reused, ignore-multiple-capital"
+        self.fake.writes.clear()
+        self.run_it()
+        self.assertEqual(self.fake.writes, [
+            ("PATCH", "/api/components/universal-till/receipts-and-legal/", {"check_flags": ""})])
+        self.fake.writes.clear()
+        self.run_it()
+        self.assertEqual(self.fake.writes, [])
+
+    def test_instructions_compared_normalised(self):
+        # NIT 6: Weblate may hand the text back with CRLF or a trailing
+        # newline; that is not drift.
+        self.run_it()
+        self.fake.projects["universal-till"]["instructions"] = p.INSTRUCTIONS.replace("\n", "\r\n") + "\r\n"
+        self.fake.writes.clear()
+        self.run_it()
+        self.assertEqual(self.fake.writes, [])
+
+    def test_instructions_missing_from_server_is_not_patched_every_run(self):
+        # NIT 6: a Weblate that does not return the field cannot be compared;
+        # PATCHing it on every run would break idempotency. Logged instead.
+        self.run_it()
+        del self.fake.projects["universal-till"]["instructions"]
+        self.fake.writes.clear()
+        report = self.run_it()
+        self.assertEqual(self.fake.writes, [])
+        self.assertTrue(any("instructions" in a and "not returned" in a for a in report.actions))
+
+    def test_real_instructions_change_is_patched(self):
+        self.run_it()
+        self.fake.projects["universal-till"]["instructions"] = "old text"
+        self.fake.writes.clear()
+        self.run_it()
+        self.assertEqual(self.fake.writes, [
+            ("PATCH", "/api/projects/universal-till/", {"instructions": p.INSTRUCTIONS})])
 
     def test_icu_enforced_only_where_a_unit_carries_the_flag(self):
         self.run_it()

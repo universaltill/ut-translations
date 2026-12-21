@@ -69,11 +69,12 @@ ADDONS = {CLEANUP_ADDON: {}}
 ENFORCED_CHECKS = ["max-length", "placeholders"]
 ICU_CHECK = "icu_message_format"
 ICU_FLAG = "icu-message-format"
-# Advice-only checks that fire on legitimate UI vocabulary (a word reused for
-# several strings, abbreviations such as TSE or KDV): silenced for every
-# component. Everything else is exempted per source string in
-# config/check-exemptions.json.
-COMPONENT_CHECK_FLAGS = "ignore-reused, ignore-multiple-capital"
+# No component-wide check flags: a component flag would silence a check on
+# the legal subset too, which needs the owner's approval (review 2026-12-20,
+# ut-docs#5415). Checks are exempted per source string in
+# config/check-exemptions.json (never on a legal key). The declared value is
+# empty, so a component that still carries old flags converges to none.
+COMPONENT_CHECK_FLAGS = ""
 # Project translation instructions (Weblate shows them to translators and
 # clears the MissingTranslationInstructions alert).
 INSTRUCTIONS = (
@@ -90,6 +91,11 @@ LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 
 class WeblateError(Exception):
     pass
+
+
+def norm_text(s):
+    """Free text as Weblate may hand it back: CRLF line ends, outer space."""
+    return (s or "").replace("\r\n", "\n").replace("\r", "\n").strip()
 
 
 class _RefuseRedirects(urllib.request.HTTPRedirectHandler):
@@ -239,7 +245,18 @@ class Provisioner:
         if cur is None:
             self.write("POST", "/api/projects/", want, f"create project {self.project}")
             return
-        diff = {k: v for k, v in want.items() if cur.get(k) != v}
+        diff = {}
+        for k, v in want.items():
+            if k == "instructions":
+                if k not in cur:
+                    # Cannot compare: PATCHing it would make every run write.
+                    self.r.log(f"project {self.project}: instructions not returned by Weblate; not compared")
+                    continue
+                if norm_text(cur.get(k)) == norm_text(v):
+                    continue
+            elif cur.get(k) == v:
+                continue
+            diff[k] = v
         if diff:
             self.write("PATCH", f"/api/projects/{self.project}/", diff,
                        f"update project {self.project}: {', '.join(sorted(diff))}")

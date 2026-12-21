@@ -99,6 +99,21 @@ class ShippedConfig(unittest.TestCase):
                     self.assertNotIn("legal", row["labels"], f"{name}:{e['key']} is legal; goes in {pending}")
                     self.assertNotEqual(name, "receipts-and-legal", f"{e['key']} is in receipts-and-legal")
 
+    def test_reused_and_multiple_capital_only_per_non_legal_key(self):
+        # Review 2026-12-20: these two used to be silenced component-wide;
+        # now they are allowed per key only, and never on a legal key.
+        self.assertIn("reused", ce.EXEMPTABLE)
+        self.assertIn("multiple-capital", ce.EXEMPTABLE)
+        for e in self.entries:
+            if e["check"] not in ("reused", "multiple-capital"):
+                continue
+            comps = self.meta if e["component"] == "*" else {e["component"]: self.meta.get(e["component"], {})}
+            for name, m in comps.items():
+                row = m.get(e["key"])
+                if row:
+                    self.assertNotIn("legal", row["labels"], f"{name}:{e['key']} {e['check']}")
+                    self.assertNotEqual(name, "receipts-and-legal", f"{e['key']} {e['check']}")
+
     def test_hard_rule_checks_never_exempted(self):
         for e in self.entries:
             self.assertNotIn(e["check"], ("placeholders", "max-length", "icu-message-format"))

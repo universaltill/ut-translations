@@ -240,7 +240,9 @@ It creates or updates:
   `max-length` (plus `icu_message_format` only on a component that has a
   unit with the `icu-message-format` flag; Weblate alerts on an enforced
   check nothing uses, and the plural migration turns it on by itself),
-  component check flags `ignore-reused, ignore-multiple-capital`, rebase
+  no component-wide check flags (an earlier `ignore-reused,
+  ignore-multiple-capital` is removed: it silenced those checks on the legal
+  subset too; review 2026-12-20), rebase
   merge, push on commit, and the cleanup add-on. `common` owns the clone; the others link to it
   (`weblate://universal-till/common`);
 - the project's short translation instructions (glossary, keep placeholders, legal = suggestions only; clears the `MissingTranslationInstructions` alert);
@@ -257,6 +259,10 @@ flags by hand in the Weblate UI. Exemptions on legal-subset keys wait in
 `docs/check-cleanup/legal-exemptions-pending.json` until the owner approves;
 targets that are really untranslated English are listed in
 `docs/check-cleanup/same-untranslated.json` for translation, not exempted.
+`reused` and `multiple-capital` are exempted the same way, per non-legal key
+(the component-wide flags are gone, so those checks show again until keys are
+listed; follow-up). Running the provisioning against the live Weblate, which
+also strips the old component flags, needs the owner's go.
 
 Open alert needing an owner decision: `RepositoryChanges` / `MissingPushURL`.
 Weblate's clone has commits it cannot push (no deploy key exists; the default
