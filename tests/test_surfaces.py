@@ -382,7 +382,9 @@ class ProvisionSurfaces(unittest.TestCase):
         self.assertEqual(c["file_format"], "json")
         self.assertEqual(c["name"], "Website")
         self.assertEqual(c["source_language"]["code"], "en")
-        self.assertEqual(sorted(c["enforced_checks"]), ["icu_message_format", "max-length", "placeholders"])
+        # icu_message_format is enforced only where a unit carries the
+        # icu-message-format flag (ut-docs#5415); the website fixture has none.
+        self.assertEqual(sorted(c["enforced_checks"]), ["max-length", "placeholders"])
         # a linked component: the clone is owned by `common`
         self.assertTrue(c["repo"].startswith("weblate://universal-till/common")
                         or (c.get("linked_component") or "").rstrip("/").endswith("/api/components/universal-till/common"),
