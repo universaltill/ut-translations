@@ -1,0 +1,22 @@
+# Review: Weblate check exemptions as code, ship review (ut-docs#5415)
+
+Branch `ship/5415-weblate-checks` (merge 053ba92). Independent review on
+2026-12-20, fixed by the Dev on 2026-12-21. Every behavioural fix was test
+first: the test failed before the fix (red) and passed after it (green). Nothing
+was run against the live Weblate. Applying the provisioning change there needs
+the owner's go.
+
+| # | Severity | Finding | Fix | Red -> green test |
+|---|---|---|---|---|
+| 1 | BLOCKING | `provision_weblate.py` put `check_flags: ignore-reused, ignore-multiple-capital` on every component, including `receipts-and-legal` and legal-labelled keys elsewhere. That silenced two checks on the legal subset without owner approval (`legal-sheet.md` still lists 30 `multiple_capital` and 17 `reused` rows as owner decisions). | The declared component `check_flags` is now `""`. A component that still carries the old flags is PATCHed to none, and the next run makes no writes. Those two checks may be exempted per key in `config/check-exemptions.json` (both are already in `EXEMPTABLE`), never on a legal key. README updated. Follow-up: list the non-legal keys that fire these checks. Until then, those checks show again in Weblate. | `test_provision.ProvisionChecks.test_no_component_wide_ignore_flags`, `test_old_component_wide_flags_are_removed` (red: `'ignore-reused' unexpectedly found` / no PATCH). Guard: `test_check_exemptions...test_reused_and_multiple_capital_only_per_non_legal_key`. |
+| 2 | SHOULD-FIX | `weblate_check_cleanup.py` treated as legal only `receipts-and-legal` plus the ids in `legal_ids.json`, which is not in the repo. A stale or empty file turned legal units elsewhere into class A edits. | `is_legal(unit, meta)` reads the `legal` label from `meta/<component>.json` by unit context. A key or component that is not in meta counts as legal (fail closed). `--legal-ids` is replaced by `--repo`. | `Legal.test_exclusion`, `test_unknown_key_or_component_fails_closed`, `test_real_meta_legal_keys_outside_receipts`, `test_collect_legal_key_outside_receipts_is_suggestion` (red: TypeError / `('end_stop','A') != ('end_stop','H')`). |
+| 3 | SHOULD-FIX | A MANUAL entry returned class `A` before the legal check ran. The placeholder pass hard-coded `"cls": "A"`. | Both now use `"H" if legal else "A"`. | `test_manual_entry_on_legal_unit_is_class_h`, `test_collect_placeholder_manual_on_legal_unit_is_class_h` (red: `'A' != 'H'`). |
+| 4 | SHOULD-FIX | Every edit PATCHed state 20, which promoted needs-editing (10) units to translated. | `editable_state`: only a unit in state 20 or 30 is edited. Anything lower (and read-only, 100 or higher) is skipped and counted as `skipped_needs_editing`. The check runs both at planning and on the fresh read. | `Apply.test_needs_editing_unit_is_not_promoted` (red: PATCH state 20 sent). |
+| 5 | SHOULD-FIX | The docstring promised an audit gate before apply, but `main` only printed mismatches. | On `apply`, any mismatch outside the MANUAL placeholder ids exits 1 before any write. | `Main.test_apply_refuses_when_audit_mismatch_outside_manual`, `test_apply_proceeds_when_only_manual_placeholder_ids_mismatch` (red: FileNotFoundError `legal_ids.json` / no gate). |
+| 6 | NIT | Project `instructions` were compared with `!=`. | The comparison normalises CRLF to LF and strips surrounding space. If Weblate does not return the field, a line is logged and nothing is PATCHed, so runs stay idempotent. A real change is still PATCHed. | `test_instructions_compared_normalised`, `test_instructions_missing_from_server_is_not_patched_every_run` (red: PATCH on every run); `test_real_instructions_change_is_patched`. |
+| 7 | NIT | `new in s.get("target", [])` was a substring test whenever the target came back as a string. | `as_list(target) == [new]`. | `Apply.test_existing_suggestion_matched_by_equality_not_substring` (red: no POST); `test_same_suggestion_is_not_posted_twice`. |
+| 8 | NIT | The last line of `docs/check-cleanup/2026-11-04-run1.jsonl` was a summary record that no code path writes. | Removed from the log. The remaining unit records still total 135 edits and 93 suggestions. | `RunLog.test_shipped_log_has_only_unit_records` (red: line 229). |
+| 9 | NIT | `--execute` was accepted silently outside `apply`. | Now an argparse error (exit 2) before any client call. | `Main.test_execute_rejected_outside_apply` (red: FileNotFoundError, no exit 2). |
+
+Gate: `python3 -W error::ResourceWarning -m unittest discover -s tests` and
+`scripts/ci/guard-private-repo-links` (+ its node tests), locally.

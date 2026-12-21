@@ -1,0 +1,14 @@
+{
+  "note": "Targets identical to English that are real sentences: translate, do not exempt (ut-docs#5415).",
+  "units": [
+    {
+      "id": 25756,
+      "lang": "ms",
+      "component": "catalog",
+      "key": "catalog.barcode.force_plain_hint",
+      "english": "Treat this code as a plain product barcode, even if weight/price-embedded barcodes are enabled for this shop.",
+      "target": "Treat this code as a plain product barcode, even if weight/price-embedded barcodes are enabled for this shop.",
+      "action": "translate"
+    }
+  ]
+}

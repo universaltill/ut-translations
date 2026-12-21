@@ -236,12 +236,39 @@ It creates or updates:
 - the `legal` label;
 - one component per area — monolingual JSON (`file_format: json`),
   template `<area>/en.json`, files `<area>/*.json`, source language English,
-  English read-only in Weblate, enforced checks `placeholders`,
-  `max-length`, `icu_message_format`, rebase merge, push on commit, and the
-  cleanup add-on. `common` owns the clone; the others link to it
+  English read-only in Weblate, enforced checks `placeholders` and
+  `max-length` (plus `icu_message_format` only on a component that has a
+  unit with the `icu-message-format` flag; Weblate alerts on an enforced
+  check nothing uses, and the plural migration turns it on by itself),
+  no component-wide check flags (an earlier `ignore-reused,
+  ignore-multiple-capital` is removed: it silenced those checks on the legal
+  subset too; review 2026-12-20), rebase
+  merge, push on commit, and the cleanup add-on. `common` owns the clone; the others link to it
   (`weblate://universal-till/common`);
+- the project's short translation instructions (glossary, keep placeholders, legal = suggestions only; clears the `MissingTranslationInstructions` alert);
 - each English unit's explanation, flags and `legal` label (other labels
   people add are kept).
+
+Check exemptions are code (ut-docs#5415): `config/check-exemptions.json`
+lists `{key, component or "*", check, reason, ticket, locales?}`; the script
+merges `ignore-<check>` into that English unit's flags next to the generated
+ones (`tools/check_exemptions.py` validates; `placeholders`, `max-length` and
+ICU can never be exempted). `locales` is documentation: a Weblate flag sits on
+the source string and silences the check in every language. Never set these
+flags by hand in the Weblate UI. Exemptions on legal-subset keys wait in
+`docs/check-cleanup/legal-exemptions-pending.json` until the owner approves;
+targets that are really untranslated English are listed in
+`docs/check-cleanup/same-untranslated.json` for translation, not exempted.
+`reused` and `multiple-capital` are exempted the same way, per non-legal key
+(the component-wide flags are gone, so those checks show again until keys are
+listed; follow-up). Running the provisioning against the live Weblate, which
+also strips the old component flags, needs the owner's go.
+
+Open alert needing an owner decision: `RepositoryChanges` / `MissingPushURL`.
+Weblate's clone has commits it cannot push (no deploy key exists; the default
+push URL is SSH). Options: a deploy key with write on this repo only, a GitHub
+App limited to this repo, or accepting the alert (the bundle reads the API,
+not git). Provisioning cannot fix it.
 
 Weblate imports a new component in the background. Until it has, that
 component is reported as `pending`; run the script again afterwards. Run it

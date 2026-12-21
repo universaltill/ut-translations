@@ -45,6 +45,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import check_exemptions  # noqa: E402
 import http_retry  # noqa: E402
 import i18n_map  # noqa: E402
 import surfaces as surfaces_mod  # noqa: E402
@@ -61,12 +62,40 @@ CLEANUP_ADDON = "weblate.cleanup.generic"
 # in the component's file_format_params; there is no add-on for it.
 JSON_FORMAT_PARAMS = {"json_sort_keys": "case_sensitive", "json_indent": 2, "json_indent_style": "spaces"}
 ADDONS = {CLEANUP_ADDON: {}}
-ENFORCED_CHECKS = ["icu_message_format", "max-length", "placeholders"]
+# Always enforced: the hard rules (ADR-0160). icu_message_format is added only
+# to a component that has a unit with the icu-message-format flag: Weblate
+# raises the UnusedEnforcedCheck alert otherwise (ut-docs#5415), and the
+# plural migration turns it back on by itself.
+ENFORCED_CHECKS = ["max-length", "placeholders"]
+ICU_CHECK = "icu_message_format"
+ICU_FLAG = "icu-message-format"
+# No component-wide check flags: a component flag would silence a check on
+# the legal subset too, which needs the owner's approval (review 2026-12-20,
+# ut-docs#5415). Checks are exempted per source string in
+# config/check-exemptions.json (never on a legal key). The declared value is
+# empty, so a component that still carries old flags converges to none.
+COMPONENT_CHECK_FLAGS = ""
+# Project translation instructions (Weblate shows them to translators and
+# clears the MissingTranslationInstructions alert).
+INSTRUCTIONS = (
+    "Use the glossary for product terms; keep brand and technical names as they are.\n"
+    "Keep every placeholder (%s, %d, %[1]s, {{.X}}, {name}) exactly as in the English, "
+    "only moving it where the language needs it.\n"
+    "Match the English ending (full stop, colon, question mark) unless your language "
+    "requires otherwise.\n"
+    "Strings labelled legal (receipts, tax, fiscal) need a human reviewer: add a "
+    "suggestion, do not approve it yourself."
+)
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 
 
 class WeblateError(Exception):
     pass
+
+
+def norm_text(s):
+    """Free text as Weblate may hand it back: CRLF line ends, outer space."""
+    return (s or "").replace("\r\n", "\n").replace("\r", "\n").strip()
 
 
 class _RefuseRedirects(urllib.request.HTTPRedirectHandler):
@@ -173,13 +202,15 @@ class Report:
 
 
 class Provisioner:
-    def __init__(self, client, repo, project, repo_url, push_url, dry_run):
+    def __init__(self, client, repo, project, repo_url, push_url, dry_run, exemptions=None):
         self.c = client
         self.repo = repo
         self.project = project
         self.repo_url = repo_url
         self.push_url = push_url
         self.dry = dry_run
+        self.exemptions = check_exemptions.load(
+            os.path.join(repo, "config", "check-exemptions.json")) if exemptions is None else exemptions
         self.r = Report()
 
     def write(self, method, path, body, what):
@@ -205,6 +236,7 @@ class Provisioner:
             "web": "https://universaltill.com",
             "translation_review": True,  # dedicated reviewers (ADR-0160 §4)
             "source_review": False,  # English is reviewed in universal-till
+            "instructions": INSTRUCTIONS,
         }
 
     def ensure_project(self):
@@ -213,7 +245,18 @@ class Provisioner:
         if cur is None:
             self.write("POST", "/api/projects/", want, f"create project {self.project}")
             return
-        diff = {k: v for k, v in want.items() if cur.get(k) != v}
+        diff = {}
+        for k, v in want.items():
+            if k == "instructions":
+                if k not in cur:
+                    # Cannot compare: PATCHing it would make every run write.
+                    self.r.log(f"project {self.project}: instructions not returned by Weblate; not compared")
+                    continue
+                if norm_text(cur.get(k)) == norm_text(v):
+                    continue
+            elif cur.get(k) == v:
+                continue
+            diff[k] = v
         if diff:
             self.write("PATCH", f"/api/projects/{self.project}/", diff,
                        f"update project {self.project}: {', '.join(sorted(diff))}")
@@ -230,6 +273,12 @@ class Provisioner:
 
     # --- components --------------------------------------------------------
 
+    def has_icu_unit(self, area):
+        """True when a unit of this area carries the icu-message-format flag."""
+        meta = self.load(f"meta/{area}.json")
+        return any(t.split(":", 1)[0] == ICU_FLAG
+                   for row in meta.values() for t in check_exemptions.split_flags(row.get("flags", "")))
+
     def component_body(self, area, name):
         owner = area == REPO_OWNER
         body = {
@@ -243,7 +292,8 @@ class Provisioner:
             "new_lang": "add",
             "edit_template": False,
             "manage_units": False,
-            "enforced_checks": ENFORCED_CHECKS,
+            "enforced_checks": sorted(ENFORCED_CHECKS + ([ICU_CHECK] if self.has_icu_unit(area) else [])),
+            "check_flags": COMPONENT_CHECK_FLAGS,
             "file_format_params": JSON_FORMAT_PARAMS,
         }
         if owner:
@@ -278,7 +328,9 @@ class Provisioner:
                 linked = cur.get("linked_component") or ""
                 if linked.rstrip("/").endswith(f"/api/components/{lp}/{lc}"):
                     continue
-            if isinstance(v, list):
+            if k == "check_flags":
+                same = check_exemptions.same_flags(have or "", v)
+            elif isinstance(v, list):
                 same = sorted(have or []) == sorted(v)
             else:
                 same = have == v
@@ -335,8 +387,10 @@ class Provisioner:
             diff = {}
             if (unit.get("explanation") or "") != want["explanation"]:
                 diff["explanation"] = want["explanation"]
-            if (unit.get("extra_flags") or "") != want["flags"]:
-                diff["extra_flags"] = want["flags"]
+            flags = check_exemptions.merge_flags(
+                want["flags"], check_exemptions.flags_for(self.exemptions, area, key))
+            if not check_exemptions.same_flags(unit.get("extra_flags") or "", flags):
+                diff["extra_flags"] = flags
             have = self.unit_label_names(unit)
             target = (have - {LEGAL_LABEL}) | ({LEGAL_LABEL} if LEGAL_LABEL in want["labels"] else set())
             if target != have:
@@ -392,8 +446,8 @@ class Provisioner:
 
 
 def provision(client, repo, project=DEFAULT_PROJECT, repo_url=DEFAULT_REPO_URL,
-              push_url=DEFAULT_PUSH_URL, dry_run=False):
-    return Provisioner(client, repo, project, repo_url, push_url, dry_run).run()
+              push_url=DEFAULT_PUSH_URL, dry_run=False, exemptions=None):
+    return Provisioner(client, repo, project, repo_url, push_url, dry_run, exemptions).run()
 
 
 def main(argv=None):
@@ -411,7 +465,7 @@ def main(argv=None):
         provision(client, args.repo, args.project,
                   os.environ.get("WEBLATE_REPO_URL", DEFAULT_REPO_URL),
                   os.environ.get("WEBLATE_PUSH_URL", DEFAULT_PUSH_URL), args.dry_run)
-    except (WeblateError, OSError, ValueError) as e:
+    except (WeblateError, OSError, ValueError) as e:  # ExemptionError is a ValueError
         print(f"provisioning failed: {e}", file=sys.stderr)
         return 1
     return 0

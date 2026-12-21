@@ -366,6 +366,137 @@ class Provision(unittest.TestCase):
         self.assertNotIn("wrong", str(cm.exception))
 
 
+class ProvisionChecks(Provision):
+    """Exemptions as code, component check flags, conditional ICU enforcement
+    and the project instructions (ut-docs#5415)."""
+
+    def setUp(self):
+        super().setUp()
+        write(f"{self.repo}/config/check-exemptions.json", [
+            {"key": "pos.a", "component": "sale", "check": "same", "reason": "term", "ticket": "universaltill/ut-docs#5415"},
+            {"key": "pos.b", "component": "*", "check": "end_stop", "reason": "abbr", "ticket": "universaltill/ut-docs#5415"},
+        ])
+
+    def units(self, comp="sale"):
+        return {u["context"]: u for u in self.fake.units[("universal-till", comp)]}
+
+    def test_exemptions_merge_into_generated_flags(self):
+        self.run_it()
+        u = self.units()
+        self.assertEqual(u["pos.a"]["extra_flags"], "ignore-same")
+        self.assertEqual(u["pos.b"]["extra_flags"], 'placeholders:"%s", ignore-end-stop')
+        self.assertEqual(u["pos.c"]["extra_flags"], "max-length:5")
+
+    def test_weblate_reordering_flags_is_not_drift(self):
+        self.run_it()
+        self.units()["pos.b"]["extra_flags"] = 'ignore-end-stop,placeholders:"%s"'
+        self.fake.writes.clear()
+        self.run_it()
+        self.assertEqual(self.fake.writes, [])
+
+    def test_removed_exemption_is_removed_from_unit(self):
+        self.run_it()
+        write(f"{self.repo}/config/check-exemptions.json", [])
+        self.run_it()
+        self.assertEqual(self.units()["pos.a"]["extra_flags"], "")
+        self.assertEqual(self.units()["pos.b"]["extra_flags"], 'placeholders:"%s"')
+
+    def test_dry_run_shows_plan_and_writes_nothing(self):
+        self.run_it()
+        self.units()["pos.a"]["extra_flags"] = ""
+        self.fake.writes.clear()
+        report = self.run_it(dry_run=True)
+        self.assertEqual(self.fake.writes, [])
+        self.assertTrue(any("sale:pos.a" in a and "extra_flags" in a for a in report.actions))
+
+    def test_no_component_wide_ignore_flags(self):
+        # Review 2026-12-20 BLOCKING: a component-wide ignore-reused /
+        # ignore-multiple-capital silenced those checks on the legal subset
+        # without owner approval. No component body may carry them.
+        for area in ("sale", "common", "receipts-and-legal"):
+            body = p.Provisioner(None, self.repo, "universal-till", "r", "p", True, []).component_body(area, area)
+            flags = p.check_exemptions.split_flags(body.get("check_flags", ""))
+            self.assertNotIn("ignore-reused", flags, area)
+            self.assertNotIn("ignore-multiple-capital", flags, area)
+        self.run_it()
+        for area in ("sale", "common", "receipts-and-legal"):
+            flags = p.check_exemptions.split_flags(self.fake.components[("universal-till", area)].get("check_flags", ""))
+            self.assertEqual(flags, [], area)
+
+    def test_old_component_wide_flags_are_removed(self):
+        # A component provisioned by the earlier version converges to the
+        # declared (empty) check_flags, and the next run is quiet again.
+        self.run_it()
+        legal = self.fake.components[("universal-till", "receipts-and-legal")]
+        legal["check_flags"] = "ignore-reused, ignore-multiple-capital"
+        self.fake.writes.clear()
+        self.run_it()
+        self.assertEqual(self.fake.writes, [
+            ("PATCH", "/api/components/universal-till/receipts-and-legal/", {"check_flags": ""})])
+        self.fake.writes.clear()
+        self.run_it()
+        self.assertEqual(self.fake.writes, [])
+
+    def test_instructions_compared_normalised(self):
+        # NIT 6: Weblate may hand the text back with CRLF or a trailing
+        # newline; that is not drift.
+        self.run_it()
+        self.fake.projects["universal-till"]["instructions"] = p.INSTRUCTIONS.replace("\n", "\r\n") + "\r\n"
+        self.fake.writes.clear()
+        self.run_it()
+        self.assertEqual(self.fake.writes, [])
+
+    def test_instructions_missing_from_server_is_not_patched_every_run(self):
+        # NIT 6: a Weblate that does not return the field cannot be compared;
+        # PATCHing it on every run would break idempotency. Logged instead.
+        self.run_it()
+        del self.fake.projects["universal-till"]["instructions"]
+        self.fake.writes.clear()
+        report = self.run_it()
+        self.assertEqual(self.fake.writes, [])
+        self.assertTrue(any("instructions" in a and "not returned" in a for a in report.actions))
+
+    def test_real_instructions_change_is_patched(self):
+        self.run_it()
+        self.fake.projects["universal-till"]["instructions"] = "old text"
+        self.fake.writes.clear()
+        self.run_it()
+        self.assertEqual(self.fake.writes, [
+            ("PATCH", "/api/projects/universal-till/", {"instructions": p.INSTRUCTIONS})])
+
+    def test_icu_enforced_only_where_a_unit_carries_the_flag(self):
+        self.run_it()
+        for area in ("sale", "common"):
+            self.assertEqual(sorted(self.fake.components[("universal-till", area)]["enforced_checks"]),
+                             ["max-length", "placeholders"])
+        with open(f"{self.repo}/meta/common.json") as f:
+            meta = json.load(f)
+        meta["common.ok"]["flags"] = "icu-message-format"
+        write(f"{self.repo}/meta/common.json", meta)
+        self.run_it()
+        self.assertEqual(sorted(self.fake.components[("universal-till", "common")]["enforced_checks"]),
+                         ["icu_message_format", "max-length", "placeholders"])
+        self.assertEqual(sorted(self.fake.components[("universal-till", "sale")]["enforced_checks"]),
+                         ["max-length", "placeholders"])
+
+    def test_project_translation_instructions(self):
+        self.run_it()
+        text = self.fake.projects["universal-till"]["instructions"]
+        self.assertIn("placeholder", text.lower())
+        self.assertIn("glossary", text.lower())
+        self.assertLess(len(text), 1200)
+
+    def test_bad_exemption_file_fails_before_any_write(self):
+        write(f"{self.repo}/config/check-exemptions.json", [{"key": "x"}])
+        with self.assertRaises(Exception):
+            self.run_it()
+        self.assertEqual(self.fake.writes, [])
+
+
+for _name in [n for n in dir(Provision) if n.startswith("test_") and n not in ProvisionChecks.__dict__]:
+    setattr(ProvisionChecks, _name, None)  # inherited tests already run in Provision
+
+
 class Catcher:
     """A second loopback server that records every request it receives."""
 
