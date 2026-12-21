@@ -6,15 +6,20 @@ Subcommands (all read-only unless --execute is given):
   audit    placeholder parity of EVERY unit of EVERY language vs English
            (hard rule gate). Exit 1 on any mismatch.
   plan     dry run: what would be edited / suggested, per language and class.
-  apply    audit gate, then the plan: class A edits (PATCH target, state 20
-           "translated", never 30) and legal-set suggestions; every write is
-           appended to the audit jsonl. Idempotent and resumable.
+  apply    audit gate (exit 1 on any placeholder mismatch other than the
+           MANUAL placeholder fixes), then the plan: class A edits (PATCH
+           target, state 20 "translated", never 30; a unit below 20, e.g.
+           needs editing, is skipped, never promoted) and legal-set
+           suggestions; every write is appended to the audit jsonl.
+           Idempotent and resumable. --execute is accepted by apply only.
   counts   table of units with a failing check per language (before/after).
   sheet    write the human sheet for the legal subset.
 
 Rules (BA plan, ADR-0160):
-  * Legal / money / tax / fiscal units (legal_ids file or comp
-    receipts-and-legal) are NEVER edited: suggestion + sheet row only.
+  * Legal / money / tax / fiscal units (component receipts-and-legal, or
+    the `legal` label in meta/<component>.json for the unit's key; a key or
+    component missing from meta counts as legal: fail closed) are NEVER
+    edited: suggestion + sheet row only.
   * Nothing is approved here: edits are saved as translated (20), the
     approver is another account.
   * An edit is refused if the placeholder multiset differs from English.
@@ -98,6 +103,19 @@ LEGAL_PROPOSALS = {
 
 # ----------------------------------------------------------------- pure logic
 
+def editable_state(state):
+    """Edits save state 20: only a translated (20) or approved (30) unit may
+    be rewritten; needs-editing/empty (<20) would be promoted, read-only
+    (>=100) is not ours."""
+    return state is not None and 20 <= state < 100
+
+
+def as_list(target):
+    """Weblate target: a list of plural forms, sometimes a bare string."""
+    if target is None:
+        return []
+    return [target] if isinstance(target, str) else list(target)
+
 def placeholders(text):
     return sorted(PLACEHOLDER_RE.findall(text or ""))
 
@@ -106,8 +124,29 @@ def placeholders_equal(src, tgt):
     return placeholders(src) == placeholders(tgt)
 
 
-def is_legal(unit_id, comp, legal_ids):
-    return comp in LEGAL_COMPONENTS or unit_id in legal_ids
+def is_legal(unit, meta):
+    """meta: {component: {key: row}} from meta/<component>.json. Unknown
+    component or key -> legal (fail closed)."""
+    comp = comp_of(unit)
+    if comp in LEGAL_COMPONENTS:
+        return True
+    row = (meta.get(comp) or {}).get(unit.get("context"))
+    if row is None:
+        return True
+    return "legal" in (row.get("labels") or [])
+
+
+def load_meta(repo):
+    """{component: {key: row}} for every meta/<component>.json (not
+    areas.json, not the source*.json commit records)."""
+    d = os.path.join(repo, "meta")
+    out = {}
+    for fn in sorted(os.listdir(d)):
+        if not fn.endswith(".json") or fn == "areas.json" or fn.startswith("source"):
+            continue
+        with open(os.path.join(d, fn), encoding="utf-8") as f:
+            out[fn[:-5]] = json.load(f)
+    return out
 
 
 _TERMINATORS = ".。!?！？…:：;；"
@@ -178,7 +217,7 @@ def propose(unit, check, legal):
         _, old, new = MANUAL[uid]
         if tgt != old and tgt != new:
             return None, "drift"
-        return new, "A"
+        return new, "H" if legal else "A"
     if legal and uid in ZPAPER_SHORTER and check in ("max-length", "translated"):
         return ZPAPER_SHORTER[uid], "H"
     if legal and uid in LEGAL_PROPOSALS and check == "same":
@@ -316,13 +355,13 @@ def record(unit, check, cls, action, old, new, before, after, reason):
 CHECKS = ["end_stop", "punctuation_spacing", "end_colon", "max-length", "translated", "same"]
 
 
-def collect(client, langs, legal_ids):
+def collect(client, langs, meta):
     """-> list of dict(unit, check, new, cls) for every actionable item."""
     items, seen = [], set()
     for lang in langs:
         for chk in CHECKS:
             for u in client.units("language:%s AND check:%s" % (lang, chk)):
-                legal = is_legal(u["id"], comp_of(u), legal_ids)
+                legal = is_legal(u, meta)
                 new, cls = propose(u, chk, legal)
                 if new is None:
                     continue
@@ -338,7 +377,7 @@ def collect(client, langs, legal_ids):
         if key not in seen:
             seen.add(key)
             items.append({"unit": u, "check": "placeholders",
-                          "new": MANUAL[u["id"]][2], "cls": "A"})
+                          "new": MANUAL[u["id"]][2], "cls": "H" if is_legal(u, meta) else "A"})
     return items
 
 
@@ -362,6 +401,9 @@ def apply_items(client, items, log, execute):
             errors.append((uid, "placeholder mismatch in proposal"))
             stats["abort"] += 1
             raise SystemExit("ABORT: proposal breaks placeholders for unit %d" % uid)
+        if action == "edit" and not editable_state(u.get("state")):
+            stats["skipped_needs_editing"] += 1
+            continue
         if not execute:
             stats["%s_%s_%s" % (action, lang, cls)] += 1
             continue
@@ -376,6 +418,9 @@ def apply_items(client, items, log, execute):
                     errors.append((uid, "drifted since planning"))
                     continue
                 before = fresh["state"]
+                if not editable_state(before):
+                    stats["skipped_needs_editing"] += 1
+                    continue
                 res = client.call("PATCH", "/api/units/%d/" % uid,
                                   {"target": [new], "state": 20})
                 after_t = "".join(res.get("target", []))
@@ -386,7 +431,7 @@ def apply_items(client, items, log, execute):
             else:
                 sug = client.call("GET", "/api/units/%d/suggestions/" % uid) \
                     if fresh.get("has_suggestion") else {"results": []}
-                if any(new in s.get("target", []) for s in sug.get("results", [])):
+                if any(as_list(s.get("target")) == [new] for s in sug.get("results", [])):
                     stats["skipped_already"] += 1
                     continue
                 client.call("POST", "/api/units/%d/suggestions/" % uid, {"target": [new]})
@@ -411,7 +456,7 @@ def counts_table(client, langs):
     return "\n".join(out)
 
 
-def write_sheet(path, client, langs, legal_ids):
+def write_sheet(path, client, langs, meta):
     """Every failing legal unit gets a row, with a proposal when one exists."""
     lines = ["# Legal / money / tax / fiscal subset: proposed changes (ut-docs#5415)", "",
              "Suggestions only. None of these texts was edited. Every row needs",
@@ -421,7 +466,7 @@ def write_sheet(path, client, langs, legal_ids):
     seen = {}
     for lang in langs:
         for u in client.units("language:%s AND has:check" % lang):
-            if not is_legal(u["id"], comp_of(u), legal_ids):
+            if not is_legal(u, meta):
                 continue
             seen[u["id"]] = u
     checks_by = collections.defaultdict(list)
@@ -449,26 +494,25 @@ def write_sheet(path, client, langs, legal_ids):
     return len(seen)
 
 
-def load_legal(path):
-    return set(json.load(open(path)))
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cmd", choices=["audit", "plan", "apply", "counts", "sheet"])
-    ap.add_argument("--legal-ids", required=False, default="legal_ids.json")
+    ap.add_argument("--repo", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."),
+                    help="this repo (legal keys come from its meta/<component>.json)")
     ap.add_argument("--langs", default=",".join(LANGS))
     ap.add_argument("--log", default="docs/check-cleanup/%s-run1.jsonl" % datetime.date.today())
     ap.add_argument("--sheet", default="docs/check-cleanup/legal-sheet.md")
     ap.add_argument("--execute", action="store_true", help="really write (apply only)")
     ap.add_argument("--limit", type=int, default=0, help="apply: stop after N items")
     a = ap.parse_args(argv)
+    if a.execute and a.cmd != "apply":
+        ap.error("--execute is only for apply")
     langs = a.langs.split(",")
     c = Client()
     if a.cmd == "counts":
         print(counts_table(c, langs))
         return 0
-    legal = load_legal(a.legal_ids)
+    legal = load_meta(a.repo)
     if a.cmd == "sheet":
         print("sheet rows:", write_sheet(a.sheet, c, langs, legal))
         return 0
@@ -479,6 +523,14 @@ def main(argv=None):
         print("  MISMATCH", b[0], b[1], b[2], repr(b[3][:70]), "=>", repr(b[4][:70]))
     if a.cmd == "audit":
         return 1 if bad else 0
+    # Apply gate: only the hand-reviewed MANUAL placeholder fixes may be
+    # outstanding; any other mismatch stops the run before a write.
+    allowed = {uid for uid, m in MANUAL.items() if m[0] == "placeholders"}
+    blocking = [b for b in bad if b[1] not in allowed]
+    if a.cmd == "apply" and blocking:
+        print("audit gate: %d placeholder mismatch(es) outside the MANUAL fixes; nothing applied"
+              % len(blocking))
+        return 1
     items = collect(c, langs, legal)
     # placeholder fixes first (hard rule), then the rest
     items.sort(key=lambda i: (i["check"] != "placeholders", i["unit"]["language_code"], i["unit"]["id"]))
