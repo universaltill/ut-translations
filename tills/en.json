@@ -348,7 +348,7 @@
   "tills.discovery.searching": "Searching…",
   "tills.discovery.title": "LAN discovery",
   "tills.enrolled": "Enrolled tills",
-  "tills.handover.tse_guidance": "The TSE memory card works in one till only. Move it into the till that is now the main till, and switch at a quiet time. The old main till stops signing at once. This is a reminder, not tax advice. In Germany you report the new recording system to the tax office first, then take the old one out of use, within one month.",
+  "tills.handover.tse_guidance": "The TSE memory card works in one till only. Move it into the till that is now the main till, and switch at a quiet time. The old main till stops signing at once. This is a reminder, not tax advice. In Germany you must tell the tax office about a new recording system within one month of getting it, and about one you take out of use within one month of that.",
   "tills.join": "Join an existing shop",
   "tills.join.needs_confirm": "One more step: this device already has its own sales. Tick the box below, then press Join again.",
   "tills.join.outcome.additional": "Join: this till becomes an additional till. Nothing else on the main till changes.",

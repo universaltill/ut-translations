@@ -1,5 +1,5 @@
 {
-  "fiscal.banner.failed_mode_report": "Signing is failing. Sales are being recorded as not signed. Fix the connection without delay. When it works again, an owner must run Recover.",
+  "fiscal.banner.failed_mode_report": "Signing is failing. Sales are being recorded as not signed. Fix the connection without delay. When it works again, an owner must use \"Send recovery receipt\".",
   "fiscal.banner.override_active": "TSE override active — sales and refunds are being recorded without a TSE signature until",
   "fiscal.chip_degraded": "Fiscal signing unavailable",
   "fiscal.chip_degraded_title": "The most recent sale on this till completed without a TSE signature",

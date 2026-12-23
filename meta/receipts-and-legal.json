@@ -1396,8 +1396,8 @@
     ]
   },
   "fiscal.device.setup.warning.ack_phrase": {
-    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
-    "flags": "",
+    "explanation": "The words an owner must type on the hardware signing card set-up warning to confirm that a lost PIN and PUK cannot be recovered. The screen prints this phrase in the till's language and accepts it as shown (the English phrase is always accepted too), so translate it as two or three short words in CAPITALS that are easy to type on a touch keyboard. Never claim compliance or certification.",
+    "flags": "max-length:32",
     "labels": [
       "legal"
     ],
