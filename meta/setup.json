@@ -1,4 +1,2004 @@
 {
+  "country.iso.ad": {
+    "explanation": "Name of the country AD as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ae": {
+    "explanation": "Name of the country AE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.af": {
+    "explanation": "Name of the country AF as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ag": {
+    "explanation": "Name of the country AG as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ai": {
+    "explanation": "Name of the country AI as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.al": {
+    "explanation": "Name of the country AL as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.am": {
+    "explanation": "Name of the country AM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ao": {
+    "explanation": "Name of the country AO as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.aq": {
+    "explanation": "Name of the country AQ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ar": {
+    "explanation": "Name of the country AR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.as": {
+    "explanation": "Name of the country AS as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.at": {
+    "explanation": "Name of the country AT as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.au": {
+    "explanation": "Name of the country AU as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.aw": {
+    "explanation": "Name of the country AW as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ax": {
+    "explanation": "Name of the country AX as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.az": {
+    "explanation": "Name of the country AZ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ba": {
+    "explanation": "Name of the country BA as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bb": {
+    "explanation": "Name of the country BB as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bd": {
+    "explanation": "Name of the country BD as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.be": {
+    "explanation": "Name of the country BE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bf": {
+    "explanation": "Name of the country BF as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bg": {
+    "explanation": "Name of the country BG as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bh": {
+    "explanation": "Name of the country BH as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bi": {
+    "explanation": "Name of the country BI as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bj": {
+    "explanation": "Name of the country BJ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bl": {
+    "explanation": "Name of the country BL as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bm": {
+    "explanation": "Name of the country BM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bn": {
+    "explanation": "Name of the country BN as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bo": {
+    "explanation": "Name of the country BO as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bq": {
+    "explanation": "Name of the country BQ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.br": {
+    "explanation": "Name of the country BR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bs": {
+    "explanation": "Name of the country BS as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bt": {
+    "explanation": "Name of the country BT as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bv": {
+    "explanation": "Name of the country BV as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bw": {
+    "explanation": "Name of the country BW as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.by": {
+    "explanation": "Name of the country BY as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.bz": {
+    "explanation": "Name of the country BZ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ca": {
+    "explanation": "Name of the country CA as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cc": {
+    "explanation": "Name of the country CC as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cd": {
+    "explanation": "Name of the country CD as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cf": {
+    "explanation": "Name of the country CF as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cg": {
+    "explanation": "Name of the country CG as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ch": {
+    "explanation": "Name of the country CH as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ci": {
+    "explanation": "Name of the country CI as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ck": {
+    "explanation": "Name of the country CK as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cl": {
+    "explanation": "Name of the country CL as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cm": {
+    "explanation": "Name of the country CM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cn": {
+    "explanation": "Name of the country CN as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.co": {
+    "explanation": "Name of the country CO as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cr": {
+    "explanation": "Name of the country CR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cu": {
+    "explanation": "Name of the country CU as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cv": {
+    "explanation": "Name of the country CV as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cw": {
+    "explanation": "Name of the country CW as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cx": {
+    "explanation": "Name of the country CX as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cy": {
+    "explanation": "Name of the country CY as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.cz": {
+    "explanation": "Name of the country CZ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.de": {
+    "explanation": "Name of the country DE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.dj": {
+    "explanation": "Name of the country DJ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.dk": {
+    "explanation": "Name of the country DK as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.dm": {
+    "explanation": "Name of the country DM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.do": {
+    "explanation": "Name of the country DO as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.dz": {
+    "explanation": "Name of the country DZ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ec": {
+    "explanation": "Name of the country EC as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ee": {
+    "explanation": "Name of the country EE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.eg": {
+    "explanation": "Name of the country EG as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.eh": {
+    "explanation": "Name of the country EH as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.er": {
+    "explanation": "Name of the country ER as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.es": {
+    "explanation": "Name of the country ES as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.et": {
+    "explanation": "Name of the country ET as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.fi": {
+    "explanation": "Name of the country FI as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.fj": {
+    "explanation": "Name of the country FJ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.fk": {
+    "explanation": "Name of the country FK as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.fm": {
+    "explanation": "Name of the country FM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.fo": {
+    "explanation": "Name of the country FO as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.fr": {
+    "explanation": "Name of the country FR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ga": {
+    "explanation": "Name of the country GA as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gb": {
+    "explanation": "Name of the country GB as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gd": {
+    "explanation": "Name of the country GD as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ge": {
+    "explanation": "Name of the country GE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gf": {
+    "explanation": "Name of the country GF as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gg": {
+    "explanation": "Name of the country GG as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gh": {
+    "explanation": "Name of the country GH as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gi": {
+    "explanation": "Name of the country GI as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gl": {
+    "explanation": "Name of the country GL as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gm": {
+    "explanation": "Name of the country GM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gn": {
+    "explanation": "Name of the country GN as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gp": {
+    "explanation": "Name of the country GP as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gq": {
+    "explanation": "Name of the country GQ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gr": {
+    "explanation": "Name of the country GR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gs": {
+    "explanation": "Name of the country GS as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gt": {
+    "explanation": "Name of the country GT as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gu": {
+    "explanation": "Name of the country GU as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gw": {
+    "explanation": "Name of the country GW as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.gy": {
+    "explanation": "Name of the country GY as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.hk": {
+    "explanation": "Name of the country HK as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.hm": {
+    "explanation": "Name of the country HM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.hn": {
+    "explanation": "Name of the country HN as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.hr": {
+    "explanation": "Name of the country HR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ht": {
+    "explanation": "Name of the country HT as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.hu": {
+    "explanation": "Name of the country HU as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.id": {
+    "explanation": "Name of the country ID as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ie": {
+    "explanation": "Name of the country IE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.il": {
+    "explanation": "Name of the country IL as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.im": {
+    "explanation": "Name of the country IM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.in": {
+    "explanation": "Name of the country IN as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.io": {
+    "explanation": "Name of the country IO as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.iq": {
+    "explanation": "Name of the country IQ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ir": {
+    "explanation": "Name of the country IR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.is": {
+    "explanation": "Name of the country IS as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.it": {
+    "explanation": "Name of the country IT as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.je": {
+    "explanation": "Name of the country JE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.jm": {
+    "explanation": "Name of the country JM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.jo": {
+    "explanation": "Name of the country JO as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.jp": {
+    "explanation": "Name of the country JP as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ke": {
+    "explanation": "Name of the country KE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.kg": {
+    "explanation": "Name of the country KG as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.kh": {
+    "explanation": "Name of the country KH as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ki": {
+    "explanation": "Name of the country KI as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.km": {
+    "explanation": "Name of the country KM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.kn": {
+    "explanation": "Name of the country KN as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.kp": {
+    "explanation": "Name of the country KP as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.kr": {
+    "explanation": "Name of the country KR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.kw": {
+    "explanation": "Name of the country KW as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ky": {
+    "explanation": "Name of the country KY as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.kz": {
+    "explanation": "Name of the country KZ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.la": {
+    "explanation": "Name of the country LA as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.lb": {
+    "explanation": "Name of the country LB as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.lc": {
+    "explanation": "Name of the country LC as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.li": {
+    "explanation": "Name of the country LI as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.lk": {
+    "explanation": "Name of the country LK as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.lr": {
+    "explanation": "Name of the country LR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ls": {
+    "explanation": "Name of the country LS as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.lt": {
+    "explanation": "Name of the country LT as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.lu": {
+    "explanation": "Name of the country LU as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.lv": {
+    "explanation": "Name of the country LV as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ly": {
+    "explanation": "Name of the country LY as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ma": {
+    "explanation": "Name of the country MA as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mc": {
+    "explanation": "Name of the country MC as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.md": {
+    "explanation": "Name of the country MD as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.me": {
+    "explanation": "Name of the country ME as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mf": {
+    "explanation": "Name of the country MF as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mg": {
+    "explanation": "Name of the country MG as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mh": {
+    "explanation": "Name of the country MH as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mk": {
+    "explanation": "Name of the country MK as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ml": {
+    "explanation": "Name of the country ML as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mm": {
+    "explanation": "Name of the country MM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mn": {
+    "explanation": "Name of the country MN as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mo": {
+    "explanation": "Name of the country MO as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mp": {
+    "explanation": "Name of the country MP as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mq": {
+    "explanation": "Name of the country MQ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mr": {
+    "explanation": "Name of the country MR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ms": {
+    "explanation": "Name of the country MS as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mt": {
+    "explanation": "Name of the country MT as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mu": {
+    "explanation": "Name of the country MU as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mv": {
+    "explanation": "Name of the country MV as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mw": {
+    "explanation": "Name of the country MW as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mx": {
+    "explanation": "Name of the country MX as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.my": {
+    "explanation": "Name of the country MY as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.mz": {
+    "explanation": "Name of the country MZ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.na": {
+    "explanation": "Name of the country NA as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.nc": {
+    "explanation": "Name of the country NC as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ne": {
+    "explanation": "Name of the country NE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.nf": {
+    "explanation": "Name of the country NF as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ng": {
+    "explanation": "Name of the country NG as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ni": {
+    "explanation": "Name of the country NI as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.nl": {
+    "explanation": "Name of the country NL as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.no": {
+    "explanation": "Name of the country NO as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.np": {
+    "explanation": "Name of the country NP as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.nr": {
+    "explanation": "Name of the country NR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.nu": {
+    "explanation": "Name of the country NU as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.nz": {
+    "explanation": "Name of the country NZ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.om": {
+    "explanation": "Name of the country OM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.pa": {
+    "explanation": "Name of the country PA as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.pe": {
+    "explanation": "Name of the country PE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.pf": {
+    "explanation": "Name of the country PF as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.pg": {
+    "explanation": "Name of the country PG as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ph": {
+    "explanation": "Name of the country PH as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.pk": {
+    "explanation": "Name of the country PK as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.pl": {
+    "explanation": "Name of the country PL as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.pm": {
+    "explanation": "Name of the country PM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.pn": {
+    "explanation": "Name of the country PN as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.pr": {
+    "explanation": "Name of the country PR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ps": {
+    "explanation": "Name of the country PS as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.pt": {
+    "explanation": "Name of the country PT as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.pw": {
+    "explanation": "Name of the country PW as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.py": {
+    "explanation": "Name of the country PY as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.qa": {
+    "explanation": "Name of the country QA as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.re": {
+    "explanation": "Name of the country RE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ro": {
+    "explanation": "Name of the country RO as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.rs": {
+    "explanation": "Name of the country RS as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ru": {
+    "explanation": "Name of the country RU as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.rw": {
+    "explanation": "Name of the country RW as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sa": {
+    "explanation": "Name of the country SA as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sb": {
+    "explanation": "Name of the country SB as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sc": {
+    "explanation": "Name of the country SC as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sd": {
+    "explanation": "Name of the country SD as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.se": {
+    "explanation": "Name of the country SE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sg": {
+    "explanation": "Name of the country SG as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sh": {
+    "explanation": "Name of the country SH as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.si": {
+    "explanation": "Name of the country SI as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sj": {
+    "explanation": "Name of the country SJ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sk": {
+    "explanation": "Name of the country SK as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sl": {
+    "explanation": "Name of the country SL as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sm": {
+    "explanation": "Name of the country SM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sn": {
+    "explanation": "Name of the country SN as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.so": {
+    "explanation": "Name of the country SO as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sr": {
+    "explanation": "Name of the country SR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ss": {
+    "explanation": "Name of the country SS as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.st": {
+    "explanation": "Name of the country ST as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sv": {
+    "explanation": "Name of the country SV as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sx": {
+    "explanation": "Name of the country SX as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sy": {
+    "explanation": "Name of the country SY as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.sz": {
+    "explanation": "Name of the country SZ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.tc": {
+    "explanation": "Name of the country TC as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.td": {
+    "explanation": "Name of the country TD as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.tf": {
+    "explanation": "Name of the country TF as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.tg": {
+    "explanation": "Name of the country TG as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.th": {
+    "explanation": "Name of the country TH as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.tj": {
+    "explanation": "Name of the country TJ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.tk": {
+    "explanation": "Name of the country TK as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.tl": {
+    "explanation": "Name of the country TL as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.tm": {
+    "explanation": "Name of the country TM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.tn": {
+    "explanation": "Name of the country TN as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.to": {
+    "explanation": "Name of the country TO as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.tr": {
+    "explanation": "Name of the country TR as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.tt": {
+    "explanation": "Name of the country TT as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.tv": {
+    "explanation": "Name of the country TV as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.tw": {
+    "explanation": "Name of the country TW as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.tz": {
+    "explanation": "Name of the country TZ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ua": {
+    "explanation": "Name of the country UA as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ug": {
+    "explanation": "Name of the country UG as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.um": {
+    "explanation": "Name of the country UM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.us": {
+    "explanation": "Name of the country US as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.uy": {
+    "explanation": "Name of the country UY as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.uz": {
+    "explanation": "Name of the country UZ as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.va": {
+    "explanation": "Name of the country VA as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.vc": {
+    "explanation": "Name of the country VC as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ve": {
+    "explanation": "Name of the country VE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.vg": {
+    "explanation": "Name of the country VG as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.vi": {
+    "explanation": "Name of the country VI as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.vn": {
+    "explanation": "Name of the country VN as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.vu": {
+    "explanation": "Name of the country VU as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.wf": {
+    "explanation": "Name of the country WF as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ws": {
+    "explanation": "Name of the country WS as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.xk": {
+    "explanation": "Name of the country XK as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.ye": {
+    "explanation": "Name of the country YE as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.yt": {
+    "explanation": "Name of the country YT as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.za": {
+    "explanation": "Name of the country ZA as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.zm": {
+    "explanation": "Name of the country ZM as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "country.iso.zw": {
+    "explanation": "Name of the country ZW as shown in the country pickers (setup wizard, Settings > Shop details); the official short name or the usual everyday name, no article, sorted by this text in the UI language.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "demo.not_available": {
     "explanation": "",
     "flags": "",
@@ -797,6 +2797,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "setup.country.search": {
+    "explanation": "Label of the search box above the list of every country in the setup wizard; typing narrows the list by name.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "setup.country.show_all": {

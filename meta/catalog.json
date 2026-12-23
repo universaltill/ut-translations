@@ -205,6 +205,22 @@
       "main"
     ]
   },
+  "backoffice.problems.fiscal_signed_no_sale.next": {
+    "explanation": "Back office, Recent problems card: next step for a signed sale that was not saved; points to the Signed, no sale list on Settings, Payments and to the tax adviser.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.problems.fiscal_signed_no_sale.reason": {
+    "explanation": "Back office, Recent problems card: plain reason when the receipt-signing service signed a sale or refund but the till could not save it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "backoffice.problems.generic.cloud_sync.next": {
     "explanation": "Back office, Recent problems card: generic next step for a cloud sync problem; points to the Copy for support button.",
     "flags": "",
@@ -2014,6 +2030,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "catalog.camera_unavailable": {
+    "explanation": "Shown under the item image buttons when Take a Photo cannot open a camera (desktop app without camera access). One short line pointing to Choose File.",
+    "flags": "max-length:45",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "catalog.category": {
@@ -4468,6 +4492,14 @@
       "0.34"
     ]
   },
+  "designer.add_item": {
+    "explanation": "Button in the Quick Buttons designer that opens the create-item form; the new item is placed as a quick button when saved.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "designer.buttons": {
     "explanation": "",
     "flags": "",
@@ -4899,6 +4931,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "designer.receipt.show_customer": {
+    "explanation": "Checkbox in the receipt designer: when a customer is attached to the sale, print their name and address lines on the receipt. Off by default; nothing prints when the sale has no customer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "designer.receipt.show_logo": {
@@ -6791,6 +6831,14 @@
       "0.34"
     ]
   },
+  "inventory.pick_item_from_list": {
+    "explanation": "Inventory > Adjust stock: message the browser shows on the item box when the typed text is not one of the items offered in its list. A short instruction.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "inventory.qty_placeholder": {
     "explanation": "",
     "flags": "",
@@ -7547,6 +7595,14 @@
       "0.34"
     ]
   },
+  "menulayout.hidden.title": {
+    "explanation": "Heading above the list of Menu tiles that a shop type or layout plugin has hidden, changed or restored.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "menulayout.intro": {
     "explanation": "",
     "flags": "",
@@ -7624,6 +7680,70 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "menulayout.tiles.always": {
+    "explanation": "Shown instead of a button for the Settings tile, which can never be hidden.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menulayout.tiles.hidden_type": {
+    "explanation": "State label: the shop type or a plugin hides this tile.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menulayout.tiles.hidden_you": {
+    "explanation": "State label: the shop hid this tile itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menulayout.tiles.hide": {
+    "explanation": "Button that hides a Menu tile. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menulayout.tiles.intro": {
+    "explanation": "Explains that every Menu tile is listed and can be hidden or shown again, and that a hidden tile's page still works.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menulayout.tiles.show": {
+    "explanation": "Button that shows a hidden Menu tile again. One word.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menulayout.tiles.shown": {
+    "explanation": "State label: the tile is on the Menu.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "menulayout.tiles.title": {
+    "explanation": "Heading of the complete list of Menu tiles on the Menu tiles settings page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "menulayout.title": {
@@ -8730,6 +8850,14 @@
       "0.34"
     ]
   },
+  "shrinkage.reason.comp_hint": {
+    "explanation": "One-line explanation under the Comp button in the Why is this line being removed sheet in the basket. Says what the choice means (Comp: given away free) and that it is not charged and that stock goes down.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "shrinkage.reason.void": {
     "explanation": "",
     "flags": "",
@@ -8739,6 +8867,14 @@
       "0.34"
     ]
   },
+  "shrinkage.reason.void_hint": {
+    "explanation": "One-line explanation under the Void button in the Why is this line being removed sheet in the basket. Says what the choice means (Void: entered by mistake) and that nothing was sold and stock is unchanged.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "shrinkage.reason.waste": {
     "explanation": "",
     "flags": "",
@@ -8746,6 +8882,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "shrinkage.reason.waste_hint": {
+    "explanation": "One-line explanation under the Waste button in the Why is this line being removed sheet in the basket. Says what the choice means (Waste: spoiled, dropped or a kitchen mistake) and that it is not charged and that stock goes down.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "vouchers.adjust.current": {

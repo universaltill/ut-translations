@@ -242,6 +242,94 @@
       "0.34"
     ]
   },
+  "keypull.status.applied": {
+    "explanation": "Chip under a payment key field: the till fetched the key kept in the cloud. One short status label, no sentence.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "keypull.status.newer_in_cloud": {
+    "explanation": "Chip: the cloud holds a newer key than the one typed here. One short status label, no sentence.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "keypull.status.no_till_key": {
+    "explanation": "Chip: this till has not yet registered with the cloud so no key can be sent. One short status label, no sentence.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "keypull.status.not_held": {
+    "explanation": "Chip: the shop has more payment keys than the cloud keeps, so this one is not kept in the cloud and stays only on this till. One short status label, no sentence.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "keypull.status.not_set": {
+    "explanation": "Chip: no key is saved in the cloud for this field. One short status label, no sentence.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "keypull.status.offline": {
+    "explanation": "Chip: the till could not reach the cloud for the key and will try again. One short status label, no sentence.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "keypull.status.rate_limited": {
+    "explanation": "Chip: the till asked too often and waits before asking again. One short status label, no sentence.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "keypull.status.refused": {
+    "explanation": "Chip: the key from the cloud could not be applied on this till. One short status label, no sentence.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "keypull.status.revoked": {
+    "explanation": "Chip: the key was removed in the cloud and cleared here. One short status label, no sentence.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "keypull.status.up_to_date": {
+    "explanation": "Chip: this till already has the newest key. One short status label, no sentence.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "keypull.status.uploaded": {
+    "explanation": "Chip: the key typed on this till was saved to the cloud. One short status label, no sentence.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugin.chat.assistant": {
     "explanation": "",
     "flags": "",
@@ -418,7 +506,7 @@
     ]
   },
   "plugin.secret.get_from_my": {
-    "explanation": "Heading of the row on a plugin's settings page that fetches the plugin's key from my.universaltill.com with a one-time code instead of typing it. 'my.' is the owner's web page for their shop.",
+    "explanation": "Heading of the row on a plugin's settings page that fetches the plugin's key from the shop's cloud account (my.universaltill.com) with a one-time code instead of typing it. Customers call it their cloud account, not 'my.'.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -522,6 +610,30 @@
       "main"
     ]
   },
+  "plugin.view.details": {
+    "explanation": "Accessible name (read by screen readers) of the panel a plugin's calendar opens beside its time grid, showing the details of the item the operator tapped. One word.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.view.link_new_tab": {
+    "explanation": "Visually hidden words read by a screen reader after a plugin link button, saying that it opens in a new browser tab. Lower case, a few words, no brackets.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.view.minutes": {
+    "explanation": "Length shown inside the highlighted box while the operator drags over free time on a plugin's calendar grid (e.g. '45 min'); %d is the length in minutes. Abbreviate as usual for the language.\n\nPlaceholders:\n- %d: the length in minutes, a whole number",
+    "flags": "max-length:12, placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugin.view.overlay_only": {
     "explanation": "Shown in place of a plugin page that can only be opened from a button on the sell screen (overlay-only), when someone reaches its address directly, from a bookmark or the browser history. Says why and what to do next; a Back to sale button sits beneath it.",
     "flags": "max-length:140",
@@ -600,6 +712,14 @@
       "0.34"
     ]
   },
+  "plugin.view.resize": {
+    "explanation": "Tooltip and screen-reader name of the handle at the bottom edge of an item on a plugin's calendar grid (a booking), which the operator drags down or up to make the item longer or shorter.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugin.view.row_action_name": {
     "explanation": "Accessible name of a per-row button in a plugin table: the button's own label, then the row's first text cell, so identical buttons can be told apart by a screen reader or voice control.\n\nPlaceholders:\n- %[1]s: the button label, such as Decommission\n- %[2]s: the first text cell of that row, such as a register name",
     "flags": "max-length:120, placeholders:\"%[1]s\":\"%[2]s\"",
@@ -623,6 +743,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugin.view.step_less": {
+    "explanation": "Screen-reader name of the minus button beside a number box in a plugin's form; it lowers the number by the step shown (e.g. '5 less' for a length in minutes).\n\nPlaceholders:\n- %d: the step, a whole number (e.g. 5)",
+    "flags": "max-length:24, placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugin.view.step_more": {
+    "explanation": "Screen-reader name of the plus button beside a number box in a plugin's form; it raises the number by the step shown (e.g. '5 more' for a length in minutes).\n\nPlaceholders:\n- %d: the step, a whole number (e.g. 5)",
+    "flags": "max-length:24, placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugin.view.unavailable": {
@@ -661,6 +797,62 @@
       "0.34"
     ]
   },
+  "plugins.change_notice.check": {
+    "explanation": "Button in the important-setting notice that opens the plugin's settings page.",
+    "flags": "max-length:25",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.change_notice.check_for": {
+    "explanation": "Screen-reader name of the Check settings button when the notice lists several plugins; %s is the plugin's name.\n\nPlaceholders:\n- %s: the plugin name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.change_notice.dismiss": {
+    "explanation": "Button that hides the important-setting notice. Nothing is lost; the change stays in the till's history.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.change_notice.item_cloud": {
+    "explanation": "One line of that notice: first %s is the setting's name, second %s the date and time. The setting was changed from the shop's my.universaltill.com account. Never shows the value.\n\nPlaceholders:\n- %s: the setting name\n- %s: the date and time",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.change_notice.item_till": {
+    "explanation": "One line of that notice: first %s is the setting's name, second %s the date and time. The setting was changed on this till. Never shows the value.\n\nPlaceholders:\n- %s: the setting name\n- %s: the date and time",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.change_notice.show_all": {
+    "explanation": "Summary of the expandable list that shows the older lines of the important-setting notice.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.change_notice.title": {
+    "explanation": "Heading of the notice on the Plugins page and a plugin's settings page when a setting that plugin marked as important (for example where payments go) was changed.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.current_version": {
     "explanation": "",
     "flags": "",
@@ -696,6 +888,14 @@
   },
   "plugins.data.delete_now.retained": {
     "explanation": "Refusal shown when the plugin's data is under a legal retention period and cannot be deleted yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.data.delete_now.retention_unknown": {
+    "explanation": "Shown in the uninstall dialog and when deleting an uninstalled plugin's data is refused: the plugin's files could not be read to find its legal keep period, so the data is kept with no end date until the plugin is installed again.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -745,6 +945,16 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.error.reader_permission_locked": {
+    "explanation": "Shown when a manager tries to revoke a card-payment permission of the card payment plugin on the on-reader app; refused because card payment would stop working there.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
     ]
   },
   "plugins.error.revoke_failed": {
@@ -1105,6 +1315,14 @@
       "main"
     ]
   },
+  "plugins.install.error.cloud_only": {
+    "explanation": "Reason recorded when a till is asked to install a plugin that runs in the Universal Till cloud. Neutral: nothing failed and nothing is wrong with the till. Never say 'compatible'.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.install.error.code_refused_appstore": {
     "explanation": "Message shown when a plugin install, import or update is refused because the App Store build of the app cannot download or import code (Apple guideline 2.5.2). Names the built-in card payment plugins as the alternative.",
     "flags": "",
@@ -1182,6 +1400,14 @@
       "0.34"
     ]
   },
+  "plugins.install.error.needs_plan": {
+    "explanation": "Install-status message when a report plugin is installed on a plan below Local Plus. Shown on the Plugins page and the plugin store.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.install.error.network": {
     "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
@@ -1206,6 +1432,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.install.error.not_registered": {
+    "explanation": "Error shown when a plugin install or download is refused because this till has no store identity and cannot register by itself (for example a dev or demo build). Reassures that selling is not affected.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.install.error.notice_pending": {
+    "explanation": "Error shown when a plugin install or download needs the till to register with the marketplace, but the Privacy notice has not been shown on this till yet. Settings > Staff & security > Privacy is the page that shows it; 'What this till tells us' is the notice heading there.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.install.error.page_conflict": {
@@ -1249,6 +1491,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.install.error.permissions_consent": {
+    "explanation": "Install-status message when a plugin update asks for permissions the installed version did not have and no manager has approved them yet. Shown on the Plugins page and the store page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.install.error.register_new": {
@@ -1328,6 +1578,14 @@
   },
   "plugins.install.error.unreachable": {
     "explanation": "Error on a Plugin Store listing page, and on the store tile after a failed install, when the till could not connect to the plugin marketplace (offline, DNS or timeout).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.install.error.usage_facts_off": {
+    "explanation": "Error shown when a plugin install or download is refused because the shop switched Send usage facts off, so the till does not register with the marketplace by itself. Names the Settings > Staff & security > Privacy switch or pairing with the shop as the way forward.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -1639,8 +1897,16 @@
       "main"
     ]
   },
+  "plugins.manage.error.update_permissions": {
+    "explanation": "Inline message on the Plugins page when an update needs a manager to approve new permissions and the approval question could not be shown.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.manage.group.built_in": {
-    "explanation": "Heading above the plugins that ship inside the app (Stripe and SumUp card payments on the App Store build) on the Plugins page.",
+    "explanation": "Heading above the plugins that ship inside the app (the card payment plugins on the App Store build) on the Plugins page.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -1848,6 +2114,14 @@
       "0.34"
     ]
   },
+  "plugins.permissions.desc.ai_configure": {
+    "explanation": "Plain-language line under the permission ai.configure on the plugin settings page and the plugin store detail, next to the raw name. Older name used by the AI integration plugin.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.permissions.desc.ai_send_catalog": {
     "explanation": "",
     "flags": "",
@@ -1947,6 +2221,22 @@
       "0.34"
     ]
   },
+  "plugins.permissions.desc.cloud_records": {
+    "explanation": "Plain-language line under the permission cloud:records on the plugin settings page and the plugin store detail, next to the raw name. Says the till uploads the plugin's declared record snapshots to the shop's cloud account.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.customers_pick": {
+    "explanation": "Consent line on the plugin install and permissions screen for the customers:pick permission: staff may choose a customer (or add a new one) in a customer box drawn by the till on the plugin's own screens; the plugin then keeps only the customer's id and may read the customer's first name. It never reads phone, email, address, notes, and cannot list or search the customers itself. Shown as a short sentence next to the permission name.",
+    "flags": "max-length:200",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.permissions.desc.db_own": {
     "explanation": "",
     "flags": "",
@@ -1963,6 +2253,62 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.permissions.desc.device_signing": {
+    "explanation": "Plain-language line under the permission device:signing on the plugin settings page and the plugin store detail, next to the raw name. Says the plugin may talk to the hardware signing device of the till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.device_tap_to_pay": {
+    "explanation": "Plain-language line under the permission device:tap_to_pay on the plugin settings page and the plugin store detail, next to the raw name. Says the payment plugin may open the phone's own tap-to-pay screen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.devices_printer": {
+    "explanation": "Plain-language line under the permission devices:printer on the plugin settings page and the plugin store detail, next to the raw name. Says the plugin can act as a printer device for the till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.entity_read": {
+    "explanation": "Plain-language line under the permission <entity>:read on the plugin settings page and the plugin store detail, next to the raw name. One generic line for every <entity>:read permission; the kind of data (for example sales or items) is the part of the raw name before :read.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.entity_write": {
+    "explanation": "Plain-language line under the permission <entity>:write on the plugin settings page and the plugin store detail, next to the raw name. One generic line for every <entity>:write permission; the kind of data is the part of the raw name before :write.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.events_receive": {
+    "explanation": "Plain-language line under the permission events:receive on the plugin settings page and the plugin store detail, next to the raw name. Says the plugin is notified of till events.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.fiscal_credential": {
+    "explanation": "Plain-language line under the permission fiscal:credential on the plugin settings page and the plugin store detail, next to the raw name. Says the active signing plugin may read the stored credential of the cloud signing account.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.permissions.desc.http_lan": {
@@ -1983,6 +2329,38 @@
       "0.34"
     ]
   },
+  "plugins.permissions.desc.net_account": {
+    "explanation": "Plain-language line under the permission net:{account} on the plugin settings page and the plugin store detail, next to the raw name. Channel plugins only: the one address is the verified account of the connection.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.net_any": {
+    "explanation": "Plain-language line under the permission net:* on the plugin settings page and the plugin store detail, next to the raw name. Says the plugin may call any public internet address over a secure web connection, never the local network.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.net_host": {
+    "explanation": "Plain-language line under the permission net:<host> on the plugin settings page and the plugin store detail, next to the raw name. The address is the part of the raw name after net:. One generic line for every host.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.net_payment_broker": {
+    "explanation": "Plain-language line under the permission net:payment_broker on the plugin settings page and the plugin store detail, next to the raw name. Says the payment plugin reaches the card payment provider only through the till's payment broker.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.permissions.desc.net_validation": {
     "explanation": "",
     "flags": "",
@@ -1992,9 +2370,25 @@
       "0.34"
     ]
   },
+  "plugins.permissions.desc.payments_reconciliation": {
+    "explanation": "Plain-language line under the permission payments:reconciliation on the plugin settings page and the plugin store detail, next to the raw name. Says the plugin is given payment details of sales for reconciliation.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.permissions.desc.payout_suggest": {
     "explanation": "Consent line on the plugin install and permissions screen for the payout:suggest permission: the plugin may suggest per-person tip amounts that pre-fill the tip payout form; the manager confirms or edits each one and the plugin never writes the payout record. Shown as a short sentence next to the permission name.",
     "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.pos_tender": {
+    "explanation": "Plain-language line under the permission pos.tender on the plugin settings page and the plugin store detail, next to the raw name. Says the plugin offers a way to pay at checkout.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"
@@ -2034,6 +2428,46 @@
       "0.34"
     ]
   },
+  "plugins.permissions.desc.storage": {
+    "explanation": "Plain-language line under the permission storage on the plugin settings page and the plugin store detail, next to the raw name. Says the plugin may keep its own small key-value data on the till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.storage_quota": {
+    "explanation": "Plain-language line under the permission storage.local.<size> on the plugin settings page and the plugin store detail, next to the raw name. Older name with a size in it (for example storage.local.10MB); the size is not enforced, so the line does not promise one.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.tcp_any": {
+    "explanation": "Plain-language line under the permission tcp:* on the plugin settings page and the plugin store detail, next to the raw name. Says the plugin may open direct connections to any public internet address, never the local network.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.tcp_host": {
+    "explanation": "Plain-language line under the permission tcp:<host>:<port> on the plugin settings page and the plugin store detail, next to the raw name. The address and port are in the raw name. One generic line for every host.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.permissions.desc.ui_locale": {
+    "explanation": "Plain-language line under the permission ui.locale on the plugin settings page and the plugin store detail, next to the raw name. Older name used by language packs.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.permissions.desc.ui_page": {
     "explanation": "",
     "flags": "",
@@ -2052,6 +2486,14 @@
       "0.34"
     ]
   },
+  "plugins.permissions.desc.ui_theme": {
+    "explanation": "Plain-language line under the permission ui.theme on the plugin settings page and the plugin store detail, next to the raw name. Older name used by theme plugins.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.permissions.desc.view": {
     "explanation": "",
     "flags": "",
@@ -2059,6 +2501,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.permissions.desc.view_registers": {
+    "explanation": "Consent line on the plugin install and permissions screen for the view:registers permission: the plugin may read the list of the shop's tills (register names) and the name and address of each till's location. Shown as a short sentence next to the permission name.",
+    "flags": "max-length:140",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.permissions.desc.view_shop": {
@@ -2244,6 +2694,14 @@
       "0.34"
     ]
   },
+  "plugins.settings.error.single_line": {
+    "explanation": "Error under a plugin settings text field when the text contains a line break or other control character. Nothing was saved.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.settings.error.stored_invalid": {
     "explanation": "Note under a plugin settings field whose already-saved value doesn't fit the field (for example the plugin changed the field from text to a number). The value is shown as it is and is not changed unless the user edits it.",
     "flags": "",
@@ -2278,6 +2736,30 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.settings.guide.close": {
+    "explanation": "Button that closes the help box opened by the ? button beside a plugin setting.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.settings.guide.open": {
+    "explanation": "Accessible name of the ? button beside a plugin setting; it opens a small help box explaining where to find the value. Spoken by screen readers.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.settings.guide.scan": {
+    "explanation": "Line in the help box of a plugin setting, above a QR code and the website name: scanning opens the web page that explains where to get the value.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.settings.invalid_choice": {
@@ -2342,6 +2824,22 @@
   "plugins.settings.options_saved_missing": {
     "explanation": "Hint under a plugin settings dropdown whose list the plugin supplies, when the choice saved earlier is not among the choices the plugin now offers (for example a retired model). The saved value is kept.",
     "flags": "max-length:160",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.settings.paste": {
+    "explanation": "Button beside a plugin text or secret field that pastes the text copied earlier into the field.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.settings.paste_denied": {
+    "explanation": "Status line beside a plugin setting field after the browser refused to let the Paste button read the clipboard; the button is then hidden. Tells the user to paste by hand (long-press the field).",
+    "flags": "max-length:100",
     "labels": [],
     "lines": [
       "main"
@@ -2742,6 +3240,22 @@
       "0.34"
     ]
   },
+  "plugins.store.all_countries": {
+    "explanation": "Label of a checkbox at the top of the Plugin Store. Off by default: the store shows plugins for the shop's own country and plugins for every country. On: it also shows plugins made for other countries.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.all_countries_apply": {
+    "explanation": "Button next to the 'Show plugins for all countries' checkbox, shown only when scripts are off, to apply the choice.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.store.appstore_note": {
     "explanation": "One muted line in the header of the Plugin Store on the App Store build, which lists only themes and language packs. Tells the shop owner that card payments are built in and where to turn them on (Plugins). No price, plan or purchase wording on this surface.",
     "flags": "",
@@ -2766,6 +3280,78 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.store.cloud_badge": {
+    "explanation": "Neutral badge on a Plugin Store listing that runs in the Universal Till cloud and not on this till. Not a warning.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_badge_label": {
+    "explanation": "Screen-reader name of the Cloud badge on a Plugin Store listing.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_filter": {
+    "explanation": "Label of the Plugin Store filter chip that shows only listings that run in the Universal Till cloud.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_neutral": {
+    "explanation": "The only text on a cloud-hosted listing when this till is not paired with a shop, is offline, or may not link out; also the answer of the store download/install API for such a listing (HTTP 409). Neutral: nothing failed. No link is offered. 'my.' is the name of the shop's online account area.",
+    "flags": "max-length:160",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_only_text": {
+    "explanation": "Detail page text of a cloud-hosted listing: where it runs and where a paid shop adds it. 'my.' is the name of the shop's online account area; 'Plugins > Add to my shop' is its menu path.",
+    "flags": "max-length:160",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_open_my": {
+    "explanation": "Link button on a cloud-hosted listing (paired till, plan includes it) that opens the Plugins page of the shop's online account area (my.).",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_plan_missing": {
+    "explanation": "Shown on a cloud-hosted listing when the shop's plan does not include the plugin.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_scan": {
+    "explanation": "Caption above the QR code on a cloud-hosted listing: the same link as the button, for a phone.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.cloud_subscribe": {
+    "explanation": "Link button on a cloud-hosted listing that opens the plans and billing page when the shop's plan does not include the plugin.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.store.content_guidelines": {
@@ -2820,6 +3406,22 @@
     "labels": [
       "legal"
     ],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.markets_hint": {
+    "explanation": "Tooltip on the 'Only for' label of a country-specific plugin in the Plugin Store. Says the plugin is made for the listed countries and that installing it is still allowed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.store.markets_only": {
+    "explanation": "Small label on a Plugin Store listing that is made for specific countries, followed by the country codes, for example 'Only for DE, TR'.",
+    "flags": "max-length:20",
+    "labels": [],
     "lines": [
       "main"
     ]
@@ -3124,6 +3726,14 @@
       "0.34"
     ]
   },
+  "plugins.type.channel": {
+    "explanation": "Type label of a cloud-hosted sales channel plugin (online shop or marketplace) on the Plugin Store tile, detail page and filter.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.type.customer_facing": {
     "explanation": "",
     "flags": "",
@@ -3196,6 +3806,14 @@
       "0.34"
     ]
   },
+  "plugins.type.layout": {
+    "explanation": "Type label of a layout plugin (rail and screen arrangement) on the Plugin Store tile, detail page and filter.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.type.notification": {
     "explanation": "",
     "flags": "",
@@ -3203,6 +3821,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.type.other": {
+    "explanation": "Type label shown on the Plugin Store for a plugin whose type this version of the till does not know yet.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.type.page": {
@@ -3334,6 +3960,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.update.permissions.approve": {
+    "explanation": "Confirm button of the dialog that asks a manager to approve the new permissions of a plugin update.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.update.permissions.question": {
+    "explanation": "Question in the confirm dialog when a plugin update asks for new permissions: plugin name, new version, then the list of the new permissions in plain words, separated by semicolons.\n\nPlaceholders:\n- %s: plugin name\n- %s: new version number\n- %s: list of new permissions",
+    "flags": "max-length:300, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   }
 }

@@ -598,5 +598,325 @@
     "lines": [
       "main"
     ]
+  },
+  "power.android_note": {
+    "explanation": "Note in the Power panel on Android: the app cannot power the tablet off.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.close.btn": {
+    "explanation": "Button in the Power panel that stops the till app.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.close.confirm": {
+    "explanation": "Question in the confirm dialog after pressing Close app.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.close.confirm_ok": {
+    "explanation": "Confirm button of the close question; the verb that commits it.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.close.hint": {
+    "explanation": "Hint under Close app in the Power panel on a computer.",
+    "flags": "max-length:110",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.close.hint_android": {
+    "explanation": "Hint under Close app in the Power panel on an Android tablet.",
+    "flags": "max-length:170",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.error.cross_origin": {
+    "explanation": "Power panel refusal when the request came from another web page rather than the till's own screen.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.error.failed": {
+    "explanation": "Inline error when the system refused a Power panel action.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.error.generic": {
+    "explanation": "Inline error when a Power panel request failed unexpectedly.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.error.in_progress": {
+    "explanation": "Refusal text when a Power action was accepted a moment ago.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.error.pin_invalid": {
+    "explanation": "Inline message when the manager PIN in the Power panel is wrong.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.error.pin_required": {
+    "explanation": "Inline message when the Power panel PIN field is empty.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.error.unsupported": {
+    "explanation": "Refusal text when a Power panel action is not available on this device.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.help": {
+    "explanation": "Help line at the top of the Power panel.",
+    "flags": "max-length:140",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.none": {
+    "explanation": "Shown in the Power panel when no action is available on this device.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.off.btn": {
+    "explanation": "Button in the Power panel that powers the whole device off (only where the system allows it).",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.off.confirm": {
+    "explanation": "Question in the confirm dialog after pressing Turn off the device.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.off.confirm_ok": {
+    "explanation": "Confirm button of the turn-off question; the verb that commits it.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.off.hint": {
+    "explanation": "Hint under Turn off the device in the Power panel.",
+    "flags": "max-length:110",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.off.not_enabled": {
+    "explanation": "Note in the Power panel on a Linux till where Turn off the device is missing because its permission was not installed during device setup (it is off by default). Tells the operator to use the device's power switch or ask whoever set the device up.",
+    "flags": "max-length:200",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.open": {
+    "explanation": "Rail button next to Lock that opens the Power panel (restart or close the app, turn the device off).",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.pin_label": {
+    "explanation": "Label of the PIN field in the Power panel.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.refused.fiscal_busy": {
+    "explanation": "Power panel refusal while the receipt-signing device check runs.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.refused.kiosk_order_open": {
+    "explanation": "Power panel refusal while the self-order screen has an order in progress.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.refused.payment_in_flight": {
+    "explanation": "Power panel refusal while a payment or card reader is busy.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.refused.sale_open": {
+    "explanation": "Power panel refusal while a sale is open.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.refused.shift_closing": {
+    "explanation": "Power panel refusal while a shift close is running.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.refused.table_order_open": {
+    "explanation": "Power panel refusal while a table-QR order is open.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.restart.btn": {
+    "explanation": "Button in the Power panel that restarts the till app (not the data, not the device).",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.restart.confirm": {
+    "explanation": "Question in the confirm dialog after pressing Restart app.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.restart.confirm_ok": {
+    "explanation": "Confirm button of the restart question; the verb that commits it.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.restart.hint": {
+    "explanation": "Hint under Restart app in the Power panel.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.status.closing": {
+    "explanation": "Inline status after the till accepted Close app from the Power panel.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.status.closing_android": {
+    "explanation": "Inline status after Close app was accepted on Android.",
+    "flags": "max-length:70",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.status.powering_off": {
+    "explanation": "Inline status after the till accepted Turn off the device.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.status.restarting": {
+    "explanation": "Inline status after the till accepted a restart from the Power panel.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.title": {
+    "explanation": "Heading of the Power panel.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "test_mode.banner": {
+    "explanation": "Text of the persistent banner shown above every page on a test (sandbox) shop, in the sale screen too: this shop uses the providers' test modes and no real money moves.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "test_mode.banner_title": {
+    "explanation": "Tooltip (title) of the TEST shop banner: explains that cards, fiscal and channels use the sandbox and nothing is real money.",
+    "flags": "max-length:200",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "test_mode.receipt_line": {
+    "explanation": "Printed centred and bold near the top and as the last line of every receipt, refund slip, X and Z report (and the on-screen receipt) of a test (sandbox) shop: no real money moved. Keep it short: it must fit one row of 58mm paper.",
+    "flags": "max-length:32",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
   }
 }
