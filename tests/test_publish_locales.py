@@ -313,8 +313,33 @@ class PublishTest(unittest.TestCase):
         json.dump({}, open(os.path.join(self.tmp, "published/website/ar.json"), "w"))
         self.assertTrue(any("ar.json" in p for p in pl.check(self.tmp)))
 
+    def test_english_key_removed_by_a_sync_does_not_fail_the_committed_tree(self):
+        """ut-docs#8412: a sync that DELETES an English key leaves that key in
+        published/ until the next publish run rewrites it (the sync's path gate
+        forbids it touching published/). The strict check, which the publish
+        job runs on its own fresh output, still refuses such a key; the check
+        of the committed tree (the sync pull request's unit job) must not, or
+        the sync can never merge. A translation that breaks a placeholder is
+        refused in both."""
+        de_data(self.fake, GOOD_DE)
+        doc, files = self.run_compute()
+        pl.write(self.tmp, doc, files, None)
+        en_path = os.path.join(self.tmp, COMP, "en.json")
+        en = json.load(open(en_path))
+        gone = sorted(k for k in json.load(open(os.path.join(self.tmp, "published/website/de.json"))) if k in en and k != "a.one")[0]
+        del en[gone]
+        json.dump(en, open(en_path, "w"))
+        self.assertTrue(any(repr(gone) in p and "not in English" in p for p in pl.check(self.tmp)))
+        self.assertEqual(pl.check(self.tmp, allow_removed_english=True), [])
+        p = os.path.join(self.tmp, "published/website/de.json")
+        s = json.load(open(p))
+        s["a.one"] = "Hallo"
+        json.dump(s, open(p, "w"))
+        self.assertIn("a.one", "\n".join(pl.check(self.tmp, allow_removed_english=True)))
+
     def test_committed_config_and_published_tree_are_valid(self):
-        self.assertEqual(pl.check(REPO), [])
+        # allow_removed_english: see the test above. Everything else is strict.
+        self.assertEqual(pl.check(REPO, allow_removed_english=True), [])
 
 
 class LegalTierPublishTest(unittest.TestCase):

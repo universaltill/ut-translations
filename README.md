@@ -154,6 +154,14 @@ python3 tools/publish_locales.py               # writes published/
 python3 tools/publish_locales.py --check       # offline validation (CI)
 ```
 
+`--check` is strict: a published key that English no longer has is a problem
+(the publish job runs it on its own fresh output). The unit test of the
+committed tree calls `check(..., allow_removed_english=True)`: between a sync
+that deleted an English key and the next publish run the old key is still in
+`published/` (the sync's path gate forbids it touching that folder), and a
+strict check there kept the sync pull request red from 2026-12-08 to
+2026-12-23, so no changed English reached Weblate (ut-docs#8412).
+
 ## Supported till lines (ADR-0160 §5)
 
 One language bundle serves every supported till line, so the components
