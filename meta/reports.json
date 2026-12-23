@@ -206,6 +206,14 @@
       "0.34"
     ]
   },
+  "journal.col.customer": {
+    "explanation": "Journal column: the customer the sale was for.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "journal.col.order_no": {
     "explanation": "Column heading in the sales journal list: the short order number the customer waits for (digits only), shown beside the receipt number, which stays the sale's identity.",
     "flags": "max-length:12",
@@ -266,6 +274,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "journal.customer_unknown": {
+    "explanation": "Shown on the filter chip when the customer's name is not available (erased).",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "journal.detail.change": {
@@ -338,6 +354,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "journal.detail.receipt_paper": {
+    "explanation": "Heading of a fold-out panel on a sale's detail page that shows the receipt exactly as it prints (the same layout as the receipt designer preview).",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "journal.detail.refund_line": {
@@ -463,6 +487,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "journal.filter.clear": {
+    "explanation": "Link that removes the one-customer filter from the journal.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "journal.filter.customer": {
+    "explanation": "Label of the chip shown when the journal is narrowed to one customer.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "journal.filter.day": {
@@ -878,6 +918,14 @@
       "0.34"
     ]
   },
+  "reports.eod.by_staff": {
+    "explanation": "End-of-day report on screen: heading of the sales per staff member who did the work (the staff chosen on sale lines), next to By operator.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.eod.day_x.as_of": {
     "explanation": "Reports, End of day tab, day so far: label before the time the figures were read.",
     "flags": "max-length:30",
@@ -1013,6 +1061,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "reports.eod.enabled.label": {
+    "explanation": "Label of the switch for the automatic end-of-day report. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "reports.eod.exists": {
@@ -1298,6 +1354,14 @@
       "0.34"
     ]
   },
+  "reports.eod.payment_fee": {
+    "explanation": "Reports, End of day tab, day-so-far screen: generic label of one row showing the card fees the payment provider charged for the day, taken from the cloud settlement data (a payment plugin may supply its own named label instead). A cost line next to an amount; the till never computes it.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.eod.period_range": {
     "explanation": "",
     "flags": "placeholders:\"%s\"",
@@ -1388,9 +1452,17 @@
       "0.34"
     ]
   },
-  "reports.eod.stripe_fee": {
-    "explanation": "Reports, End of day tab, day-so-far screen: label of one row showing the card fees the payment provider charged for the day, taken from the cloud settlement data. A cost line next to an amount; the till never computes it.",
-    "flags": "max-length:40",
+  "reports.eod.staff": {
+    "explanation": "End-of-day report on screen: column heading, the staff member.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.eod.staff_nobody": {
+    "explanation": "Sale lines where no staff member was chosen: a row on the end-of-day report and the Reports library.",
+    "flags": "max-length:24",
     "labels": [],
     "lines": [
       "main"
@@ -1435,6 +1507,622 @@
   "reports.eod.x_report_link": {
     "explanation": "Reports, End of day tab: a link under the heading to the X report on the Shifts page.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.apply": {
+    "explanation": "Reports library: button that runs the report for the chosen dates and grouping.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.bad_period": {
+    "explanation": "Reports library: error when the chosen dates are not valid.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.amount": {
+    "explanation": "Reports library: column heading, money taken by a payment method (change and refunds taken off, tips included).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.avg_sale": {
+    "explanation": "Reports library: column heading, sales value divided by number of sales.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.category": {
+    "explanation": "Reports library: column heading, the item category.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.day": {
+    "explanation": "Reports library: column heading, the date.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.discount_count": {
+    "explanation": "Reports library: column heading, the number of sales that had a discount.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.hour": {
+    "explanation": "Reports library: column heading, the hour of the day (00 to 23).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.item": {
+    "explanation": "Reports library: column heading, the item or service.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.lines": {
+    "explanation": "Reports library: column heading, number of sale lines.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.location": {
+    "explanation": "Reports library: column heading, where the stock is kept.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.month": {
+    "explanation": "Reports library: column heading, the month.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.net_ex_vat": {
+    "explanation": "Reports library: column heading, sales excluding VAT in a tax band.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.net_sales": {
+    "explanation": "Reports library: column heading, sales after refunds including VAT.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.no_sale_count": {
+    "explanation": "Reports library: column heading, the number of times the cash drawer was opened without a sale.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.on_hand": {
+    "explanation": "Reports library: column heading, the quantity in stock now.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.payment_method": {
+    "explanation": "Reports library: column heading, how the customer paid.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.refund_count": {
+    "explanation": "Reports library: column heading, the number of refunds (a count, not money).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.refunded": {
+    "explanation": "Reports library: column heading, the value of refunds.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.retail_value": {
+    "explanation": "Reports library: column heading, stock on hand valued at the selling price (not cost).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.sales_count": {
+    "explanation": "Reports library: column heading, the number of completed sales.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.sales_value": {
+    "explanation": "Reports library: column heading, the money an item or service brought in (its sale lines minus its refund lines, including VAT).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.staff": {
+    "explanation": "Reports library: column heading, the staff member who did the work.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.tax_rate": {
+    "explanation": "Reports library: column heading, the VAT rate of a tax band.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.till": {
+    "explanation": "Reports library: column heading, the till a sale was rung up on (an id).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.tips": {
+    "explanation": "Reports library: column heading, the tips part of the money taken.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.units": {
+    "explanation": "Reports library: column heading, number of items or services done (sold minus refunded).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.vat": {
+    "explanation": "Reports library: column heading, VAT charged in a tax band.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.void_count": {
+    "explanation": "Reports library: column heading, the number of voided sales.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.week": {
+    "explanation": "Reports library: column heading, the week (shown as the date of its Monday).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.col.weekday": {
+    "explanation": "Reports library: column heading, the day of the week.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.empty": {
+    "explanation": "Reports library tab: shown when no report is offered to this till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.error": {
+    "explanation": "Reports library: error when the list or a report fails to load.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.from": {
+    "explanation": "Reports library: label of the first date of a custom period.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.get_more": {
+    "explanation": "Reports library tab: link to the plugin store's report category, for users who may install plugins.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.group_by": {
+    "explanation": "Reports library: label of the choice of how the rows are grouped (by staff member, day, week, month).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.intro": {
+    "explanation": "Reports library tab: one-line explanation above the list of reports.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.lines.empty": {
+    "explanation": "Reports library: shown when the staff member has no lines in the period.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.lines.item": {
+    "explanation": "Reports library: column heading, the item or service.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.lines.more": {
+    "explanation": "Reports library: shown when a staff member has more lines than the list shows.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.lines.qty": {
+    "explanation": "Reports library: column heading, quantity.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.lines.receipt": {
+    "explanation": "Reports library: column heading, the receipt number (links to the receipt).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.lines.refund": {
+    "explanation": "Reports library: tag on a line that is a refund.",
+    "flags": "max-length:15",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.lines.time": {
+    "explanation": "Reports library: column heading, when the sale was made.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.lines.title": {
+    "explanation": "Reports library: heading of one staff member's sale and refund lines.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.lines.title_who": {
+    "explanation": "Reports library, Sales by staff: heading of the lines panel, naming whose sale and refund lines it shows. The period follows it.\n\nPlaceholders:\n- %s: the staff member's name, or the words for lines with no staff chosen",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.lines.total": {
+    "explanation": "Reports library: column heading, line total including VAT.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.list_label": {
+    "explanation": "Reports library tab: accessible name of the group of report buttons (read by screen readers).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.needs_plan": {
+    "explanation": "Reports library tab: a report the shop's subscription plan does not include.\n\nPlaceholders:\n- %s: the plan name, e.g. Local Plus",
+    "flags": "max-length:30, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.needs_update": {
+    "explanation": "Reports library tab: a report this till version cannot run yet (it needs a newer till release).",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.nobody_line": {
+    "explanation": "Reports library, Sales by staff: sale lines where nobody was chosen as the person who did the work.\n\nPlaceholders:\n- %s: the number of lines\n- %s: the amount",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.not_runnable": {
+    "explanation": "Reports library: error when a report the till cannot run is asked for.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.note.staff": {
+    "explanation": "Reports library, Sales by staff: note under the table explaining how the figures are counted.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.preset.last_30_days": {
+    "explanation": "Reports library: period button for the last 30 days including today.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.preset.last_7_days": {
+    "explanation": "Reports library: period button for the last 7 days including today.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.preset.last_month": {
+    "explanation": "Reports library: period button for the previous calendar month.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.preset.last_week": {
+    "explanation": "Reports library: period button for the previous Monday-to-Sunday week.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.print.a4": {
+    "explanation": "Reports library: button that opens the shown report as an A4 page and prints it on an ordinary printer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.print.failed": {
+    "explanation": "Reports library: shown when the receipt printer is off, not set up or did not accept the report.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.print.not_allowed": {
+    "explanation": "Reports library: shown when a report's definition does not allow the chosen way of printing.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.print.ok": {
+    "explanation": "Reports library: shown after the receipt printer accepted the report.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.print.printed_at": {
+    "explanation": "Printed report: when it was printed. On the receipt printer too.\n\nPlaceholders:\n- %s: the date and time of printing",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.print.printed_by": {
+    "explanation": "Printed report: label before the name of the staff member who printed it. On the receipt printer too; keep it short.",
+    "flags": "max-length:12",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.print.receipt": {
+    "explanation": "Reports library: button that prints the shown report on the till's receipt printer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.print.stock_now": {
+    "explanation": "Printed report: the line that stands in for the period on a stock report, which has none.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.print.too_long": {
+    "explanation": "Reports library: shown when a report has more rows than one receipt slip may hold; nothing was printed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.replica_note": {
+    "explanation": "Reports library tab on an additional till: its database holds only its own sales, so full reports are on the main till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.source.builtin": {
+    "explanation": "Reports library tab: where a report came from: packed into this till release.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.source.plugin": {
+    "explanation": "Reports library tab: where a report came from: an installed report plugin from the plugin store.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.source.shop": {
+    "explanation": "Reports library tab: where a report came from: made by this shop in my.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.stock_now": {
+    "explanation": "Reports library: note under a stock report, which shows the current stock and takes no dates.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.to": {
+    "explanation": "Reports library: label of the last date of a custom period.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.too_much": {
+    "explanation": "Reports library: error when a report would read more data than one report may; nothing is shown.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.total": {
+    "explanation": "Reports library: label of the totals row at the bottom of a report table.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.truncated": {
+    "explanation": "Reports library: shown under a table when the report had more rows than it shows.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.updated_at": {
+    "explanation": "Reports library tab: when the till last received the shop's reports and report plugins from the cloud.\n\nPlaceholders:\n- %s: the date and time",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.library.window": {
+    "explanation": "Reports library: the period the figures cover, first and last date.\n\nPlaceholders:\n- %s: the first date\n- %s: the last date",
+    "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [
       "main"
@@ -1887,6 +2575,14 @@
       "0.34"
     ]
   },
+  "reports.tab.library": {
+    "explanation": "Reports page: tab that lists the reports delivered to this till as data (templates, later the cloud) and runs them.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.tab.online_channels": {
     "explanation": "Reports tab button: totals of orders from the shop's web shop and marketplaces (sales channels), not till sales. Different from the 'Payments & channels' tab, which is about payment methods at the till.",
     "flags": "",
@@ -2093,6 +2789,14 @@
       "0.34"
     ]
   },
+  "reports.tips.error.worker_not_target": {
+    "explanation": "Refusal (409) when a payout names someone who cannot receive payouts (a deactivated user or a built-in till identity).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.tips.error.worker_retired": {
     "explanation": "Refusal (409) when a payout names a payout-only worker that was removed or retired.",
     "flags": "",
@@ -2224,9 +2928,17 @@
       "main"
     ]
   },
-  "reports.tips.payee_correct_name_label": {
-    "explanation": "Accessible label of the text field holding the corrected name of a payout-only worker.",
-    "flags": "",
+  "reports.tips.payee_correct_for": {
+    "explanation": "Accessible name of one row's Correct name button; {name} is the worker's current name. Starts with the visible button text.",
+    "flags": "placeholders:\"{name}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_correct_name_label_for": {
+    "explanation": "Accessible label of the text field holding the corrected name of one payout-only worker; {name} is that worker's current name, so each row's field has its own label.",
+    "flags": "placeholders:\"{name}\"",
     "labels": [],
     "lines": [
       "main"
@@ -2272,9 +2984,9 @@
       "main"
     ]
   },
-  "reports.tips.payee_former_name": {
-    "explanation": "Name stored in place of a removed payout-only worker's name; %s is a short code from its id.\n\nPlaceholders:\n- %s: a short code",
-    "flags": "placeholders:\"%s\"",
+  "reports.tips.payee_former_name_code": {
+    "explanation": "Shown in reports, the export and the Worker filter in place of a removed payout-only worker's name. {code} is the first six characters of its id.",
+    "flags": "placeholders:\"{code}\"",
     "labels": [],
     "lines": [
       "main"
@@ -2322,6 +3034,14 @@
   },
   "reports.tips.payee_manage_hint": {
     "explanation": "Hint under the payout-only workers heading.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_manage_load_failed": {
+    "explanation": "Error line in the Payout-only workers card when the list could not be read; the rest of the tips tab still shows.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -2398,6 +3118,14 @@
     "labels": [
       "legal"
     ],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.payee_remove_for": {
+    "explanation": "Accessible name of one row's Remove payee button; {name} is the worker's current name. Starts with the visible button text.",
+    "flags": "placeholders:\"{name}\"",
+    "labels": [],
     "lines": [
       "main"
     ]
@@ -2987,6 +3715,14 @@
       "0.34"
     ]
   },
+  "reports.zpaper.by_staff": {
+    "explanation": "Printed end-of-day (Z) report on the receipt printer: heading of the sales per staff member who did the work. A section heading, printed in capitals where the language has them.",
+    "flags": "max-length:42",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.zpaper.by_till": {
     "explanation": "Printed end-of-day (Z) report on the receipt printer: heading of the sales per till (register). A section heading, printed in capitals where the language has them.",
     "flags": "max-length:42",
@@ -3374,6 +4110,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "reports.zpaper.staff_row": {
+    "explanation": "Printed end-of-day (Z) report, BY STAFF section: a staff member's name and the number of items they did, before the amount.\n\nPlaceholders:\n- %s: the staff member's name\n- %d: the number of items",
+    "flags": "placeholders:\"%s\":\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "reports.zpaper.stornos_note": {

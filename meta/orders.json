@@ -2110,6 +2110,30 @@
       "0.34"
     ]
   },
+  "kitchenstations.error.name_invalid": {
+    "explanation": "Refusal when a kitchen station name saved from my. holds control, line-break or invisible characters. Shown in the directive's result on my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "kitchenstations.error.name_taken": {
+    "explanation": "Refusal when a kitchen station saved from my. would take the name of another station (case-insensitive, turned-off stations included). Shown in the directive's result on my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "kitchenstations.error.name_too_long": {
+    "explanation": "Refusal when a kitchen station name saved from my. is longer than 100 characters (my. has the same limit). Shown in the directive's result on my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "kitchenstations.error.not_found": {
     "explanation": "",
     "flags": "",
@@ -2117,6 +2141,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "kitchenstations.error.printer_first": {
+    "explanation": "Refusal when a kitchen station that prints has no printer chosen on this till yet and my. asks to turn it on or make it print. Shown in the directive's result on my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "kitchenstations.error.replica_use_primary": {

@@ -284,6 +284,14 @@
       "0.34"
     ]
   },
+  "selforder.more_languages": {
+    "explanation": "Button on the self-order start screen that opens the full list of languages, shown after the few most likely ones (the shop country's language, the shop's own and English).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "selforder.no_items": {
     "explanation": "",
     "flags": "",
