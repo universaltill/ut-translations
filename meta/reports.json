@@ -3173,14 +3173,6 @@
       "0.34"
     ]
   },
-  "reports.tips.suggest_btn": {
-    "explanation": "Button label on the Reports > Tips payout form: asks installed plugins (such as the staff logbook) to suggest per-person tip amounts for the selected period. Short label, one line.",
-    "flags": "",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "reports.tips.suggest_none": {
     "explanation": "Message in the suggestions panel when no installed plugin proposes any tip amounts for the selected period.",
     "flags": "",
@@ -3189,7 +3181,15 @@
       "main"
     ]
   },
-  "reports.tips.suggest_title": {
+  "reports.tips.suggest_plugin_btn": {
+    "explanation": "Button label on the Reports > Tips payout form, shown only when an installed plugin may suggest tips: asks that plugin to suggest per-person tip amounts for the selected period. Short label, one line.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.tips.suggest_plugin_title": {
     "explanation": "Heading of the suggestions panel shown after the suggest button is pressed: the amounts come from a plugin and the manager confirms each one.",
     "flags": "",
     "labels": [],

@@ -2983,7 +2983,7 @@
     ]
   },
   "tills.handover.tse_guidance": {
-    "explanation": "Note shown on a German fiscal till after Promote this till, only while tills.main_handover_enabled is on (ADR-0234 section 8): the hardware TSE card works in one till and moves with the main till, the old main stops signing, and the owner reports the new recording system to the tax office within one month. A reminder, not tax advice and no compliance claim: legal wording, the owner confirms it before Germany goes live.",
+    "explanation": "Note shown on a German fiscal till after Promote this till, only while tills.main_handover_enabled is on (ADR-0234 section 8): the hardware TSE card works in one till and moves with the main till, the old main stops signing, and the owner tells the tax office about a new recording system within one month of getting it and about one taken out of use within one month of that (AO 146a Abs. 4; no fixed order). A reminder, not tax advice and no compliance claim: legal wording, the owner confirms it before Germany goes live.",
     "flags": "",
     "labels": [
       "legal"

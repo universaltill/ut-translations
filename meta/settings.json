@@ -153,8 +153,8 @@
       "main"
     ]
   },
-  "about.privacy_link": {
-    "explanation": "Link text on the About screen that opens the Universal Till privacy notice on the website.",
+  "about.privacy_policy_link": {
+    "explanation": "Link text on the About screen that opens the Universal Till privacy page on the website. Same name as the website's own link to it (\"Privacy policy\"): one page, one name.",
     "flags": "",
     "labels": [
       "legal"

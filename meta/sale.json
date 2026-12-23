@@ -1796,8 +1796,18 @@
       "main"
     ]
   },
+  "customers.consent.help": {
+    "explanation": "Help line under the marketing tick box in the customer form (ut-docs#8686, wording approved on ut-docs#8120): tick only on a real yes and for the way the shop will send, never tick it for the customer, never a condition of a sale or a discount, the till records the date and sends nothing itself, untick when the customer asks to stop. Says what staff must do; no claim that the shop is compliant.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "customers.consent.label": {
-    "explanation": "Tick box label in the customer form. Always starts unticked and is only ticked when the customer has said yes.",
+    "explanation": "Tick box label in the customer form. Always starts unticked and is only ticked when the customer has said yes. Names the sender (this shop). Wording approved on ut-docs#8120 (2026-12-15).",
     "flags": "",
     "labels": [
       "legal"
@@ -1807,7 +1817,7 @@
     ]
   },
   "customers.consent.no": {
-    "explanation": "Shown on a customer's page when the customer has not agreed to receive offers.",
+    "explanation": "Shown on a customer's page when no agreement to receive offers and news is recorded for the customer (not the same as a refusal).",
     "flags": "",
     "labels": [
       "legal"
@@ -1817,7 +1827,7 @@
     ]
   },
   "customers.consent.yes": {
-    "explanation": "Shown on a customer's page when the customer agreed to receive offers.",
+    "explanation": "Shown on a customer's page when the customer agreed to receive offers and news from the shop.",
     "flags": "",
     "labels": [
       "legal"
