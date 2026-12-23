@@ -505,8 +505,14 @@ def write(repo, doc, files, previous):
     return changed
 
 
-def check(repo, surfaces_file=None):
-    """Offline validation of the committed published/ tree -> list of problems."""
+def check(repo, surfaces_file=None, allow_removed_english=False):
+    """Offline validation of the committed published/ tree -> list of problems.
+
+    allow_removed_english: a published key that English no longer has is not a
+    problem. That is the state between a sync that deleted an English key and
+    the next publish run (the sync may not touch published/); a key without
+    English is never rendered by a consumer. The publish job checks its own fresh output strictly (default).
+    """
     cfg = Config(repo, surfaces_file)
     problems = []
     seen = {}
@@ -550,7 +556,8 @@ def check(repo, surfaces_file=None):
                 strings = load_json(os.path.join(repo, rel))
                 for k, t in strings.items():
                     if k not in en:
-                        problems.append(f"{rel}: key {k!r} is not in English")
+                        if not allow_removed_english:
+                            problems.append(f"{rel}: key {k!r} is not in English")
                     elif l["weblate"] != SOURCE and broken(en[k], t, meta.get(k) or {}):
                         problems.append(f"{rel}: {k!r} breaks placeholders/tags/empty ({broken(en[k], t, meta.get(k) or {})})")
             elif os.path.exists(os.path.join(repo, rel)):
