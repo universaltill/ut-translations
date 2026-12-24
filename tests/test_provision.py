@@ -21,7 +21,7 @@ import provision_weblate as p  # noqa: E402
 import retry_server  # noqa: E402
 
 TOKEN = "wlu_test_token"
-LINKED_FORBIDDEN = ("branch", "push", "push_branch", "merge_style", "push_on_commit", "vcs")
+LINKED_FORBIDDEN = ("branch", "push", "push_branch", "merge_style", "push_on_commit", "vcs", "vcs_params")
 
 
 class FakeWeblate:
@@ -123,6 +123,10 @@ class FakeWeblate:
         if (m := re.fullmatch(r"/api/components/([^/]+)/([^/]+)/addons/", path)):
             key = (m.group(1), m.group(2))
             if method == "POST":
+                if body.get("name") == getattr(self, "refuse_addon", None):
+                    # Weblate answers 201 and installs nothing in some states
+                    # (e.g. an incompatible component): the caller must read back.
+                    return 201, body
                 self.addons.setdefault(key, []).append({"id": self.nid(), **body})
                 return 201, body
             # As the real API: this endpoint is POST-only.
@@ -132,6 +136,8 @@ class FakeWeblate:
             for addons in self.addons.values():
                 for a in addons:
                     if a["id"] == aid:
+                        if method == "PATCH":
+                            a.update(body)
                         return 200, a
             return 404, {"detail": "Not found."}
         if (m := re.fullmatch(r"/api/translations/([^/]+)/([^/]+)/en/units/", path)):
@@ -263,6 +269,91 @@ class Provision(unittest.TestCase):
         # Keys with nothing to set are not touched.
         patched = {path for m, path, _ in self.fake.writes if path.startswith("/api/units/")}
         self.assertNotIn(f"/api/units/{units['pos.a']['id']}/", patched)
+
+    # --- Weblate's push to GitHub (ut-docs#6442) ---------------------------
+
+    SQUASH = {"squash": "all", "append_trailers": False,
+              "commit_message": "chore(l10n): translations from Weblate"}
+
+    def squash_addons(self, area="common"):
+        return [a for a in self.fake.addons.get(("universal-till", area), []) if a["name"] == "weblate.git.squash"]
+
+    def test_weblate_pushes_to_its_own_branch_never_main(self):
+        self.run_it()
+        common = self.fake.components[("universal-till", "common")]
+        self.assertEqual(common["push"], "git@github.com:universaltill/ut-translations.git")
+        self.assertEqual(common["push_branch"], "weblate/translations")
+        self.assertEqual(common["branch"], "main")
+        # The squash rewrites the outgoing commit every time, so the push to
+        # Weblate's own branch has to overwrite it.
+        self.assertEqual(common["vcs_params"], {"git_force_push": True})
+
+    def test_squash_addon_hides_authors_and_is_on_the_clone_owner_only(self):
+        self.run_it()
+        self.assertEqual([a["configuration"] for a in self.squash_addons()], [self.SQUASH])
+        self.assertEqual(self.squash_addons("sale"), [])
+
+    def test_push_url_is_only_set_after_the_squash_addon_is_in_place(self):
+        # The repository is public and a Weblate commit carries its author's
+        # address: nothing may be pushable before the squash exists.
+        self.run_it()
+        writes = [(m, path, b) for m, path, b in self.fake.writes]
+        squash_at = next(i for i, (m, path, b) in enumerate(writes)
+                         if path == "/api/components/universal-till/common/addons/" and b["name"] == "weblate.git.squash")
+        push_at = [i for i, (m, path, b) in enumerate(writes) if isinstance(b, dict) and b.get("push")]
+        self.assertTrue(push_at)
+        self.assertGreater(min(push_at), squash_at)
+        create = next(b for m, path, b in writes if path.endswith("/components/") and b["slug"] == "common")
+        self.assertEqual(create.get("push", ""), "")
+
+    def test_squash_configuration_drift_is_corrected(self):
+        self.run_it()
+        self.squash_addons()[0]["configuration"] = dict(self.SQUASH, append_trailers=True)
+        self.fake.writes.clear()
+        self.run_it()
+        aid = self.squash_addons()[0]["id"]
+        self.assertEqual(self.fake.writes, [("PATCH", f"/api/addons/{aid}/", {"configuration": self.SQUASH})])
+
+    def test_push_is_refused_when_the_squash_cannot_be_confirmed(self):
+        self.run_it()
+        self.fake.components[("universal-till", "common")]["push"] = ""
+        self.fake.addons[("universal-till", "common")] = [
+            a for a in self.fake.addons[("universal-till", "common")] if a["name"] != "weblate.git.squash"]
+        self.fake.refuse_addon = "weblate.git.squash"
+        self.fake.writes.clear()
+        with self.assertRaises(p.WeblateError):
+            self.run_it()
+        self.assertEqual(self.fake.components[("universal-till", "common")]["push"], "")
+
+    def test_lost_squash_on_a_configured_push_turns_the_push_off(self):
+        # The push is already set up and the squash add-on has gone (and
+        # cannot be put back): the push URL is cleared before the run fails.
+        self.run_it()
+        self.fake.addons[("universal-till", "common")] = [
+            a for a in self.fake.addons[("universal-till", "common")] if a["name"] != "weblate.git.squash"]
+        self.fake.refuse_addon = "weblate.git.squash"
+        self.fake.writes.clear()
+        with self.assertRaises(p.WeblateError):
+            self.run_it()
+        self.assertEqual(self.fake.components[("universal-till", "common")]["push"], "")
+        self.assertIn(("PATCH", "/api/components/universal-till/common/", {"push": ""}), self.fake.writes)
+
+    def test_lost_squash_that_reinstalls_keeps_the_push(self):
+        self.run_it()
+        self.fake.addons[("universal-till", "common")] = [
+            a for a in self.fake.addons[("universal-till", "common")] if a["name"] != "weblate.git.squash"]
+        self.run_it()
+        self.assertEqual([a["configuration"] for a in self.squash_addons()], [self.SQUASH])
+        self.assertEqual(self.fake.components[("universal-till", "common")]["push"],
+                         "git@github.com:universaltill/ut-translations.git")
+
+    def test_push_drift_to_main_is_corrected(self):
+        self.run_it()
+        self.fake.components[("universal-till", "common")]["push_branch"] = ""
+        self.fake.writes.clear()
+        self.run_it()
+        self.assertEqual(self.fake.writes, [
+            ("PATCH", "/api/components/universal-till/common/", {"push_branch": "weblate/translations"})])
 
     def test_second_run_writes_nothing(self):
         self.run_it()

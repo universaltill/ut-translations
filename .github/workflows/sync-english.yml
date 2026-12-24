@@ -141,8 +141,8 @@ jobs:
         run: |
           set -euo pipefail
           # The branch is rebuilt from main's tip every run, so a force-push
-          # of the bot's own branch is safe. (No Weblate push to main exists
-          # yet: there is no deploy key.)
+          # of the bot's own branch is safe. (Weblate pushes to its own
+          # branch, never to main: weblate-pr.yml, ut-docs#6442.)
           git push --force --quiet origin HEAD:refs/heads/sync/english
           if [ "$(git rev-list --count origin/main..HEAD)" = 1 ]; then
             subject=$(git log -1 --format=%s)

@@ -1,0 +1,114 @@
+# Weblate's translations into main, through a pull request (ut-docs#6442).
+#
+# Weblate pushes to its own branch, weblate/translations, with the repo's
+# write deploy key (ut-infra unitill-infra/github-translations). Its commits
+# are never merged. This job copies ONLY the translation files Weblate
+# changed (<component>/<language>.json, tools/weblate_pr.py) into one commit
+# of its own on top of main, pushes that to the bot branch weblate/pr and
+# opens the pull request, which a person or a lane merges (never this job,
+# never auto-merge: see the last step). A changed workflow, tool, config, metadata or
+# English file on Weblate's branch refuses the run, so the deploy key cannot
+# put code on main this way and needs no ruleset bypass.
+#
+# Triggers: schedule and by hand only, never `push`. A `push` run would take
+# this file from the pushed branch, which is the branch Weblate's key writes;
+# a scheduled run always takes it, and tools/weblate_pr.py, from main.
+#
+# Least privilege: no workflow-level permissions. contents: write to push
+# the bot branch, pull-requests: write to open the PR, actions: write to
+# dispatch the checks (a GITHUB_TOKEN pull request starts none). No secret.
+# Public repo: GitHub-hosted runner only.
+
+name: weblate-pr
+
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: weblate-pr
+  cancel-in-progress: false
+
+jobs:
+  pr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Commit identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Fetch Weblate's branch
+        id: fetch
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin refs/heads/weblate/translations >/dev/null; then
+            git fetch --quiet origin +refs/heads/weblate/translations:refs/remotes/origin/weblate/translations
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::no weblate/translations branch: Weblate has pushed nothing"
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Refuses (exit 1, nothing opened) when Weblate's branch changed
+      # anything but translation files.
+      - name: Copy the translation files onto main
+        id: build
+        if: steps.fetch.outputs.found == 'true'
+        run: python3 tools/weblate_pr.py --main origin/main --weblate origin/weblate/translations
+
+      # Belt and braces around the tool: the commit is one plain commit on
+      # main's tip that touches no code, config, English or metadata.
+      - name: Path gate
+        if: steps.build.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git diff --quiet origin/main HEAD -- tools tests .github scripts config meta docs published live-bundles ':(glob)*/en.json' || {
+            echo "::error::the commit changes code, config, metadata or English; refusing"
+            exit 1
+          }
+          [ "$(git rev-list --count origin/main..HEAD)" = 1 ] || { echo "::error::not exactly one commit on top of main"; exit 1; }
+          [ -z "$(git rev-list --merges origin/main..HEAD)" ] || { echo "::error::a merge commit; refusing"; exit 1; }
+          [ "$(git rev-parse HEAD~1)" = "$(git rev-parse origin/main)" ] || { echo "::error::the commit is not on main's tip"; exit 1; }
+
+      - name: Open the pull request
+        if: steps.build.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          # The bot branch is rebuilt from main's tip every run.
+          git push --force --quiet origin HEAD:refs/heads/weblate/pr
+          subject=$(git log -1 --format=%s)
+          sha=$(git rev-parse HEAD)
+          body="Translations from Weblate (ut-docs#6442). Only <component>/<language>.json files, copied by tools/weblate_pr.py from Weblate's branch; Weblate's own commits are not merged.
+
+          Vetted commit: ${sha}. Merge only while that is the head of this pull request and its test and commit-attribution runs are green (Weblate's deploy key can push this branch too, so a different head was not made by this job)."
+          num=$(gh pr list --head weblate/pr --base main --state open --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')
+          if [ -z "${num}" ]; then
+            gh pr create --base main --head weblate/pr --title "${subject}" --body "${body}"
+            num=$(gh pr list --head weblate/pr --base main --state open --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository | not)][0].number')
+          else
+            gh pr edit "${num}" --title "${subject}" --body "${body}"
+          fi
+          # Checks never start on a GITHUB_TOKEN pull request; run them here.
+          gh workflow run test.yml --ref weblate/pr
+          gh workflow run commit-attribution.yml --ref weblate/pr
+          # Never merged from here, not even with auto-merge: Weblate's
+          # write key can push this bot branch as well, so the head could
+          # change after the gate above and auto-merge would take whatever
+          # is there. A person or a lane merges the vetted commit.
+          echo "::notice::PR #${num} holds vetted commit $(git rev-parse HEAD); merge it by hand when its checks are green"

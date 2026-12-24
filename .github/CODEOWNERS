@@ -41,6 +41,12 @@
 /tools/publish_locales.py @farshidmirza
 /.github/workflows/publish-locales.yml @farshidmirza
 /published/ @farshidmirza
+# Weblate's translations into main (ut-docs#6442): the job that copies them
+# and the tool that decides which files may be copied.
+/.github/workflows/weblate-pr.yml @farshidmirza
+/tools/weblate_pr.py @farshidmirza
+/tests/test_weblate_pr.py @farshidmirza
+/tests/test_weblate_pr_workflow.py @farshidmirza
 # The live-bundle ledger: what a bundle's min_coverage floor is measured
 # against (ut-docs#7499).
 /live-bundles/ @farshidmirza

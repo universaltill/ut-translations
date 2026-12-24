@@ -21,7 +21,7 @@ universal-till main ──(sync job, this repo)──▶ <area>/en.json + meta/
    areas.json, release tags                          ▼
                                      Weblate: one component per area
                                      translators + AI save, reviewers approve
-                                                     │ Weblate commits + pushes
+                                                     │ Weblate pushes its branch; weblate-pr.yml opens the PR
                                                      ▼
                                      <area>/<code>.json (this repo, main)
                                                      │ publish workflow (ut-docs#4367)
@@ -251,7 +251,7 @@ It creates or updates:
   no component-wide check flags (an earlier `ignore-reused,
   ignore-multiple-capital` is removed: it silenced those checks on the legal
   subset too; review 2026-12-20), rebase
-  merge, push on commit, and the cleanup add-on. `common` owns the clone; the others link to it
+  merge, push on commit, and the cleanup add-on (plus, on `common`, the squash add-on and the push to `weblate/translations`: "Weblate's push" below). `common` owns the clone; the others link to it
   (`weblate://universal-till/common`);
 - the project's short translation instructions (glossary, keep placeholders, legal = suggestions only; clears the `MissingTranslationInstructions` alert);
 - each English unit's explanation, flags and `legal` label (other labels
@@ -272,11 +272,41 @@ targets that are really untranslated English are listed in
 listed; follow-up). Running the provisioning against the live Weblate, which
 also strips the old component flags, needs the owner's go.
 
-Open alert needing an owner decision: `RepositoryChanges` / `MissingPushURL`.
-Weblate's clone has commits it cannot push (no deploy key exists; the default
-push URL is SSH). Options: a deploy key with write on this repo only, a GitHub
-App limited to this repo, or accepting the alert (the bundle reads the API,
-not git). Provisioning cannot fix it.
+**Weblate's push (ut-docs#6442).** Weblate pushes with its own SSH key, the
+repo's only write deploy key (ut-infra `unitill-infra/github-translations`;
+the key is Weblate's public key from `/keys/`, no secret is stored anywhere),
+to its **own branch `weblate/translations`, never to `main`**. Provisioning
+sets, on `common` only (it owns the clone):
+
+- the **"Squash Git commits" add-on** (`squash: all`, a fixed commit message,
+  no `Co-authored-by` trailers). This repo is public and a Weblate commit
+  carries its author's address, which is a person's sign-in address unless
+  they chose a private one. Everything outgoing is one commit by
+  `Weblate <noreply@weblate.org>`. Provisioning installs it first, corrects
+  its configuration, and **refuses to set the push URL** unless it reads the
+  add-on back exactly;
+- the push URL, `push_branch: weblate/translations` and force push (the
+  squash rewrites the outgoing commit on every change; `main` refuses force
+  pushes by ruleset).
+
+`.github/workflows/weblate-pr.yml` (hourly, and by hand; never on `push`, so
+its code always comes from `main`) then runs `tools/weblate_pr.py`: it copies
+**only** the `<component>/<language>.json` files Weblate changed, for
+components whose English is already on `main`, never `en.json`, each a flat
+JSON object of strings, into one commit by `github-actions[bot]` on top of
+`main`, pushes it to the bot branch `weblate/pr` and opens the pull request.
+Any other changed path on Weblate's branch (a workflow, a tool, config,
+metadata, a symlink) refuses the whole run. Weblate's commits are never
+merged, so the deploy key cannot put code on `main` through this path and is
+not a ruleset bypass actor. A file `main` changed after Weblate's branch was based on it
+is refused too, never overwritten. The pull request's checks are dispatched
+(`test`, `commit-attribution`) and its body names the vetted commit. It is
+**merged by hand**, never by the job and never by auto-merge: the deploy key
+can push the bot branch as well, so only the named commit is the job's.
+
+Limit, stated plainly: until the `main` pull-request ruleset is active, a
+write deploy key can also push to `main` directly. Only Weblate's push-branch
+setting keeps it off, so that ruleset should be turned on (ut-infra README).
 
 Weblate imports a new component in the background. Until it has, that
 component is reported as `pending`; run the script again afterwards. Run it
@@ -369,7 +399,7 @@ a bundle with zero approved strings is never published; publishing is a
 manual dispatch, never automatic.
 
 **What ships.** Only strings Weblate holds as *approved*, read from the
-Weblate REST API (Weblate can't push to this repo yet; `--text-source git`
+Weblate REST API (the default; git now follows Weblate through `weblate-pr.yml`, and `--text-source git`
 switches the text to `<area>/<code>.json` once it can, and a string then
 ships only if git and Weblate agree). From each translation's change
 history:
@@ -502,8 +532,9 @@ python3 tools/till_verify.py --till ../universal-till --commit <source_commit> \
   without a credential; the dispatch payload is ignored. The
   `repository_dispatch` sender in universal-till stays optional: the hourly
   schedule needs no secret, so the dispatch only makes the sync faster.
-- Weblate pushes with its own SSH key, added here as the only write deploy
-  key (not created yet: until it is, no Weblate push reaches `main`). The Weblate API token is a person's or a protected job's, from the
+- Weblate pushes with its own SSH key, the only write deploy key, to its own
+  branch `weblate/translations`; `weblate-pr.yml` carries the translation
+  files into `main` by pull request ("Weblate's push" above). The Weblate API token is a person's or a protected job's, from the
   environment only; the client refuses plain http (except loopback),
   never follows a redirect (urllib would re-send the token to any
   `Location`), rebases pagination links onto `WEBLATE_URL`, and never sends
@@ -520,9 +551,8 @@ python3 tools/till_verify.py --till ../universal-till --commit <source_commit> \
   only through its auto-merge PR (path gate, `paths` check); `/meta/` and
   `/*/en.json` are deliberately not in CODEOWNERS (a code-owner review would
   stop the auto-merge), while `.github/`, tools, `config/` and `scripts/`
-  stay owned. Weblate still pushes
-  `<area>/<code>.json` with its deploy key, which the ruleset must allow as
-  a bypass actor. Needs repo settings "Allow auto-merge" and "Allow GitHub
+  stay owned. Weblate's `<area>/<code>.json` files arrive by the
+  `weblate-pr.yml` pull request, so the deploy key is **not** a bypass actor. Needs repo settings "Allow auto-merge" and "Allow GitHub
   Actions to create and approve pull requests".
 - Area ids come from universal-till's `areas.json` and become folders and
   component slugs here, so both tools require `^[a-z0-9-]+$` (words joined

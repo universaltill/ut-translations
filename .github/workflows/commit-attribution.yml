@@ -4,9 +4,10 @@
 #
 # The sync job's github-actions[bot] commits reach main through a PR whose
 # checks are dispatched (below); the bot address is accepted only on that
-# dispatch run, never on a pull_request run. No Weblate push to main exists
-# yet (no deploy key); if one is added it must not go through this guard's
-# bot allowance.
+# dispatch run, never on a pull_request run. Weblate never pushes to main
+# and its commits are never merged: weblate-pr.yml copies the translation
+# files into a commit of its own (github-actions[bot], same dispatch
+# allowance) on the bot branch weblate/pr (ut-docs#6442).
 
 name: commit-attribution
 
