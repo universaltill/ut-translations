@@ -386,9 +386,12 @@ dry run or a refused publish never touches it. When the ledger has no usable
 entry (no file, bad JSON, wrong locale, no entry for the channel) the build
 logs `min_coverage: no live count for ...: <why>` and falls back to the old
 rule against the English key count; `report.json` records which basis was
-used (`floor`). An empty bundle is never published either way. es and pt are
-seeded from their last published runs; de has no entry until a de publish
-records itself.
+used (`floor`). An empty bundle is never published either way. de, es and pt
+are seeded from their last published runs (de from run 40984404782,
+2026-10-30: without a seed de could never publish again, because English had
+grown past what the fallback rule allows and only a publish writes the entry;
+ut-docs#6442). `tests/test_bundle_ledger.py` fails when a language with a
+`min_coverage` has no usable `stable` entry.
 
 **The review gate still applies to every language.** A language whose
 `legal` strings lack a human approval builds only the gate-clean strings;

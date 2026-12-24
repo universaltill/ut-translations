@@ -191,7 +191,15 @@ class Seeds(unittest.TestCase):
         # live-bundles/ is the real ledger: every publish rewrites it, so pin the
         # shape of the seeds, never their numbers or which locales exist yet (a publish on 2026-12-05 moved
         # es from 3997 to 3940 and turned this test red; ut-docs#7841).
-        for tag in ("es", "pt"):
+        # Every language with a min_coverage needs one: without it the floor
+        # falls back to today's English key count, which a language that is
+        # already live can never reach again once English has grown, so no
+        # publish succeeds and no publish can record the entry (de failed
+        # every run from 2026-12-05 to 2026-12-23 that way; ut-docs#6442).
+        with open(os.path.join(ROOT, "config", "bundles.json"), encoding="utf-8") as f:
+            floored = sorted(c for c, spec in json.load(f)["overrides"].items() if spec.get("min_coverage"))
+        self.assertEqual(floored, ["de", "es", "pt"])
+        for tag in floored:
             e, why = bl.live_entry(ROOT, tag, "stable")
             self.assertEqual(why, "", tag)
             self.assertIsInstance(e["approved_count"], int, tag)
