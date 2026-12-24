@@ -274,7 +274,10 @@ class Workflow(unittest.TestCase):
                      "/scripts/", "/config/", "/tools/sync_english.py",
                      "/.github/workflows/sync-english.yml",
                      # ut-docs#7499: the floor's source of truth and its writer
-                     "/live-bundles/", "/tools/bundle_ledger.py", "/tests/test_bundle_ledger.py"):
+                     "/live-bundles/", "/tools/bundle_ledger.py", "/tests/test_bundle_ledger.py",
+                     # ut-docs#6442: what may travel from Weblate's branch to main
+                     "/.github/workflows/weblate-pr.yml", "/tools/weblate_pr.py", "/tests/test_weblate_pr.py",
+                     "/tests/test_weblate_pr_workflow.py"):
             self.assertRegex(owners, rf"(?m)^{re.escape(path)} @\w+")
 
 

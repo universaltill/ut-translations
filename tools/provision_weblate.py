@@ -62,6 +62,23 @@ CLEANUP_ADDON = "weblate.cleanup.generic"
 # in the component's file_format_params; there is no add-on for it.
 JSON_FORMAT_PARAMS = {"json_sort_keys": "case_sensitive", "json_indent": 2, "json_indent_style": "spaces"}
 ADDONS = {CLEANUP_ADDON: {}}
+# Weblate's push to GitHub (ut-docs#6442). It pushes to its OWN branch, never
+# to main: a pull request (weblate-pr.yml) carries the translation files into
+# main, so the write deploy key needs no ruleset bypass (ut-infra
+# github-translations, model 1).
+PUSH_BRANCH = "weblate/translations"
+# This repository is public and a Weblate commit carries its author's
+# address (a person's sign-in address unless they chose a private one), so
+# everything outgoing is squashed into ONE commit with a fixed message and no
+# Co-authored-by trailers before it can be pushed. Repo-scoped: installed on
+# the component that owns the clone only. The squash rewrites the outgoing
+# commit on every change, hence the force push (to PUSH_BRANCH only; main
+# refuses force pushes by ruleset).
+SQUASH_ADDON = "weblate.git.squash"
+SQUASH_CONFIGURATION = {"squash": "all", "append_trailers": False,
+                        "commit_message": "chore(l10n): translations from Weblate"}
+OWNER_ADDONS = {SQUASH_ADDON: SQUASH_CONFIGURATION}
+PUSH_VCS_PARAMS = {"git_force_push": True}
 # Always enforced: the hard rules (ADR-0160). icu_message_format is added only
 # to a component that has a unit with the icu-message-format flag: Weblate
 # raises the UnusedEnforcedCheck alert otherwise (ut-docs#5415), and the
@@ -300,15 +317,51 @@ class Provisioner:
             # Only the component that owns the clone has VCS settings; a
             # weblate:// linked one takes them from it, and Weblate refuses
             # them on it ("not available for linked repositories").
+            # The push URL, branch and force flag are NOT here: ensure_push
+            # sets them, and only after the squash add-on is confirmed.
             body.update({
                 "vcs": "git",
-                "push": self.push_url,
                 "branch": "main",
-                "push_branch": "",
                 "merge_style": "rebase",
                 "push_on_commit": True,
             })
         return body
+
+    def push_body(self):
+        return {"push": self.push_url, "push_branch": PUSH_BRANCH, "vcs_params": PUSH_VCS_PARAMS}
+
+    def ensure_push(self):
+        """Point the clone owner's push at Weblate's own branch. Refuses
+        unless the squash add-on is there, read back, with the exact
+        configuration: without it a push would publish translators' addresses."""
+        path = f"/api/components/{self.project}/{REPO_OWNER}/"
+        cur = self.c.get(path)
+        want = self.push_body()
+        diff = {k: v for k, v in want.items() if (cur or {}).get(k) != v}
+        # Checked on every real run, also when the push is already set up:
+        # the add-on can be removed in Weblate's UI at any time.
+        if not self.dry:
+            found = [a for a in self.addons_of(cur or {}) if a.get("name") == SQUASH_ADDON]
+            if len(found) != 1 or found[0].get("configuration") != SQUASH_CONFIGURATION:
+                if (cur or {}).get("push"):
+                    self.write("PATCH", path, {"push": ""},
+                               f"turn off the push of {REPO_OWNER}: the {SQUASH_ADDON} add-on is gone")
+                raise WeblateError(
+                    f"refusing to push from {REPO_OWNER}: the {SQUASH_ADDON} add-on is not installed with "
+                    "the expected configuration (a push would publish commit authors' addresses); "
+                    "the push URL is empty until it is")
+        if diff:
+            self.write("PATCH", path, diff, f"update component {REPO_OWNER}: {', '.join(sorted(diff))}")
+
+    def addons_of(self, comp):
+        # Weblate (2026.10) lists a component's add-ons only as URLs on the
+        # component itself; GET on .../addons/ is not allowed (POST only).
+        out = []
+        for url in comp.get("addons") or []:
+            addon = self.c.get(self.c.next_url(url))
+            if addon:
+                out.append(addon)
+        return out
 
     def ensure_component(self, area, name):
         want = self.component_body(area, name)
@@ -345,20 +398,20 @@ class Provisioner:
         return False
 
     def ensure_addon(self, area):
-        # Weblate (2026.10) lists a component's add-ons only as URLs on the
-        # component itself; GET on .../addons/ is not allowed (POST only).
         # A component that doesn't exist yet (a dry run) has none.
         comp = self.c.get(f"/api/components/{self.project}/{area}/") or {}
-        names = set()
-        for url in comp.get("addons") or []:
-            addon = self.c.get(self.c.next_url(url))
-            if addon:
-                names.add(addon.get("name"))
-        for name, configuration in ADDONS.items():
-            if name not in names:
+        have = {a.get("name"): a for a in self.addons_of(comp)}
+        wanted = dict(ADDONS, **(OWNER_ADDONS if area == REPO_OWNER else {}))
+        for name, configuration in wanted.items():
+            if name not in have:
                 self.write("POST", f"/api/components/{self.project}/{area}/addons/",
                            {"name": name, "configuration": configuration},
                            f"install {name} on {area}")
+            elif name in OWNER_ADDONS and have[name].get("configuration") != configuration:
+                # Only the squash is held to its configuration: it is what
+                # keeps addresses out of a public repository.
+                self.write("PATCH", f"/api/addons/{have[name]['id']}/", {"configuration": configuration},
+                           f"correct the configuration of {name} on {area}")
 
     # --- units -------------------------------------------------------------
 
@@ -439,6 +492,8 @@ class Provisioner:
         for area in order:
             created = self.ensure_component(area, areas[area]["name"])
             self.ensure_addon(area)
+            if area == REPO_OWNER:
+                self.ensure_push()
             self.ensure_units(area, created)
         self.provision_surfaces(areas)
         self.r.log(f"done: {self.r.writes} write(s), {len(self.r.pending)} component(s) pending import")
