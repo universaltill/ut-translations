@@ -497,6 +497,14 @@
       "main"
     ]
   },
+  "recovery.currency_decimals_unknown": {
+    "explanation": "Message on the boot-failure screen when the till could not read its stored setting for how many decimals the shop currency is written with, and so refused to start.",
+    "flags": "max-length:320",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "recovery.db_open_failed": {
     "explanation": "",
     "flags": "",
@@ -1247,6 +1255,22 @@
   "status.cloud_sync.at": {
     "explanation": "Status-bar chip: when this till last heard from the cloud, an hour or more ago. Short, one line.\n\nPlaceholders:\n- %s: a clock time for today (14:05), or a date and time for an older sync, already formatted",
     "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_sync.data_waiting": {
+    "explanation": "Line in the status-bar cloud sync chip when data an add-on queued for the cloud was refused or has waited more than 10 minutes. Selling is not affected; the till keeps retrying. No add-on is named.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.cloud_sync.data_waiting_hint": {
+    "explanation": "Tooltip of the status-bar cloud sync chip while queued add-on data has not reached the cloud. Says what it means, that selling carries on, and that the till retries by itself except for data the cloud refused, which waits until the add-on sends new data.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"
@@ -2027,6 +2051,14 @@
   },
   "sync.error.lan_access_never": {
     "explanation": "Error shown in place of the pairing code when a manager presses Show pairing code on a desktop main till whose Allow other tills on this network setting is Never. Names the setting and its Automatic and Always values.",
+    "flags": "max-length:220",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "sync.error.main_till_outdated": {
+    "explanation": "Answer the main till gives another till of the same shop when that till sends sales in a newer format than the main till's software version can read. The whole batch is refused and the sales stay queued on the sending till until the main till is updated. Tells staff to update the main till and that no sale is lost.",
     "flags": "max-length:220",
     "labels": [],
     "lines": [
@@ -3254,6 +3286,14 @@
   "tills.join_error.unsent_day_closes_refused_ios": {
     "explanation": "iPhone/iPad app only, instead of tills.join_error.unsent_day_closes_refused: join error on a joined till whose day closes cannot reach the cloud because the cloud refuses uploads (subscription not active). Names the one fix the app can offer (report retention on this till); must not tell the reader to renew.\n\nPlaceholders:\n- %s: how many day closes are not in the cloud yet",
     "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tills.join_error.unsent_main_till_outdated": {
+    "explanation": "Join error on a till re-joining a main till: the main till runs an older software version and refused this till's not-yet-sent sales because it cannot read their newer format. The join was refused and nothing on this till changed. Tells staff to update the main till first and then join again.\n\nPlaceholders:\n- %s: how many unsent sales this till has",
+    "flags": "max-length:260, placeholders:\"%s\"",
     "labels": [],
     "lines": [
       "main"

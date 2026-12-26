@@ -3637,6 +3637,26 @@
       "0.34"
     ]
   },
+  "receipt.paper.refund_not_made": {
+    "explanation": "Heading, in capitals between stars, of the paper printed when the card provider refused a refund. The customer got no money back.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "receipt.paper.refund_not_made_note": {
+    "explanation": "Second line of the slip printed when the card provider refused a refund, under the heading 'REFUND NOT MADE'. Must be clear that no money went back and that this paper is not a receipt.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "receipt.paper.total": {
     "explanation": "",
     "flags": "",

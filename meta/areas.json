@@ -2,17 +2,17 @@
   "sale": {
     "name": "Sale",
     "description": "The sale screen: basket, scanning, payment, holds, refunds and the quick-button grid.",
-    "keys": 893
+    "keys": 918
   },
   "catalog": {
     "name": "Catalog",
     "description": "Items, categories, modifiers, stock, promotions, vouchers, imports and the menu designer.",
-    "keys": 1107
+    "keys": 1144
   },
   "orders": {
     "name": "Orders",
     "description": "Orders, tables, kitchen stations and displays, and order tracking.",
-    "keys": 367
+    "keys": 419
   },
   "reports": {
     "name": "Reports",
@@ -22,17 +22,17 @@
   "staff": {
     "name": "Staff",
     "description": "Users, permissions, sign-in, PIN elevation and shifts.",
-    "keys": 421
+    "keys": 424
   },
   "settings": {
     "name": "Settings",
     "description": "Settings, admin menus, locations, registers, country settings, translations and the subscription.",
-    "keys": 1710
+    "keys": 1790
   },
   "tills": {
     "name": "Tills",
     "description": "Tills and devices: sync, pairing, Bluetooth devices, status chips, diagnostics, recovery and uninstall.",
-    "keys": 687
+    "keys": 692
   },
   "setup": {
     "name": "Setup",
@@ -42,26 +42,26 @@
   "selforder": {
     "name": "Self-order",
     "description": "The self-order kiosk's customer pages.",
-    "keys": 46
+    "keys": 49
   },
   "receipts-and-legal": {
     "name": "Receipts and legal",
     "description": "Receipts, invoices, fiscal devices and registers, tax codes and other legally relevant wording. Every key here needs a human approval (ADR-0160 §4).",
-    "keys": 414
+    "keys": 416
   },
   "plugins": {
     "name": "Plugins",
     "description": "The plugin marketplace, plugin pages and the assistant.",
-    "keys": 463
+    "keys": 486
   },
   "support": {
     "name": "Support",
     "description": "Help, the user manual links and issue reports.",
-    "keys": 85
+    "keys": 88
   },
   "common": {
     "name": "Common",
     "description": "Shared words and messages used across many screens.",
-    "keys": 105
+    "keys": 171
   }
 }

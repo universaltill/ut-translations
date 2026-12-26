@@ -2729,6 +2729,14 @@
       "main"
     ]
   },
+  "pay.attention.audit_refund_decided": {
+    "explanation": "Audit log text for a manager's decision about a card refund, or a change of it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pay.attention.audit_resolve": {
     "explanation": "Text stored in the audit log when a manager marks a payment as handled. Not shown on screen.",
     "flags": "",
@@ -2801,6 +2809,70 @@
       "main"
     ]
   },
+  "pay.attention.decided.change": {
+    "explanation": "Label above the buttons that change a manager's earlier decision about a refund.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.decided.help": {
+    "explanation": "Line above the list of refunds a manager closed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.decided.no_return": {
+    "explanation": "Line on a closed refund: refunded, but the till has no return for it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.decided.not_refunded": {
+    "explanation": "Tag on a closed refund: the manager said the money did not go back.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.decided.refunded": {
+    "explanation": "Tag on a closed refund: the manager said the money went back.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.decided.return_receipt": {
+    "explanation": "Line on a closed refund; the placeholder is the receipt number of the return.\n\nPlaceholders:\n- %s: return receipt number",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.decided.same_held": {
+    "explanation": "On a refund a manager closed as the same refund as a return of another till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.decided.title": {
+    "explanation": "Heading of the folded list of refunds a manager closed; the placeholder is how many.\n\nPlaceholders:\n- %d: number of refunds",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pay.attention.empty": {
     "explanation": "Shown in the card after the last listed payment was dealt with.",
     "flags": "",
@@ -2825,16 +2897,40 @@
       "main"
     ]
   },
-  "pay.attention.explain.refund_no_return": {
-    "explanation": "Explain line on a listed card refund that was sent to the customer with no return recorded; tells the manager not to refund again, to note it, then mark it as handled.",
+  "pay.attention.explain.refund_confirmed_closed": {
+    "explanation": "Explanation on a refund row an older till version closed with Mark as handled, although the provider had confirmed the refund.",
     "flags": "",
     "labels": [],
     "lines": [
       "main"
     ]
   },
-  "pay.attention.explain.refund_unconfirmed": {
-    "explanation": "Explain line on a listed card refund the till restarted during, so it is not known whether the money went back; tells the manager to check the provider before refunding again.",
+  "pay.attention.explain.refund_decide": {
+    "explanation": "Explanation on a refund row the card provider did not confirm. The manager checks at the provider, then chooses Refunded or Not refunded.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.explain.refund_no_return": {
+    "explanation": "Explain line on a listed card refund that was sent to the customer with no return recorded; tells the manager not to refund again and to record the return with the button below.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.explain.refund_partial": {
+    "explanation": "Explanation on a refund row: a refund split over several card payments was made only in part.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.explain.refund_undecided": {
+    "explanation": "Explanation on a refund row an older till version closed with Mark as handled. The manager checks at the provider, then chooses Refunded or Not refunded.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -2945,6 +3041,38 @@
       "main"
     ]
   },
+  "pay.attention.other_return.another_till": {
+    "explanation": "Stands in place of a till's name after a receipt number, in brackets, when the other till's name is not known.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.other_return.found": {
+    "explanation": "Information on a refund a manager must decide: returns of the same sale that this till knows. The placeholder lists receipt numbers, each with the till's name and the time.\n\nPlaceholders:\n- %s: receipts with till names and times",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.other_return.not_checked": {
+    "explanation": "Warning under the question whether a customer got the money back. The till could not see whether another till already recorded this return.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.other_return.this_till": {
+    "explanation": "Stands in place of a till's name after a receipt number, in brackets, when the return was recorded on this till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pay.attention.reason.main_till_only": {
     "explanation": "Reason line in a listed row: an additional till cannot send a card tap refund.",
     "flags": "",
@@ -2985,9 +3113,105 @@
       "main"
     ]
   },
-  "pay.attention.refund.summary": {
-    "explanation": "Manager PIN dialog text before marking a refund that was sent with no return recorded as handled; the first placeholder is the amount, the second the payment method.\n\nPlaceholders:\n- %s: amount with currency\n- %s: payment method name",
+  "pay.attention.refund_decision.booked_stays": {
+    "explanation": "Error, and line on a listed decision: a recorded return is never taken back. Says what to do when the decision Refunded was wrong.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.refund_decision.choose": {
+    "explanation": "Refusal when an answer came without the total.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.refund_decision.done_refunded": {
+    "explanation": "Message after the manager chose Refunded; the placeholder is the receipt number of the return.\n\nPlaceholders:\n- %s: return receipt number",
     "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.refund_decision.done_unrecorded": {
+    "explanation": "Message after the manager chose Refunded, but not recorded here.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.refund_decision.not_recorded": {
+    "explanation": "Error after the manager chose Refunded and the till could not record the return. Refunded, but not recorded here is a button label (pay.attention.refund_decision.unrecorded) and must match it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.refund_decision.part_help": {
+    "explanation": "Explains the button Refunded, but not recorded here on a refund that was made only in part.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.refund_decision.provider_confirmed": {
+    "explanation": "Error when a manager chooses Not refunded for a refund the provider approved. Refunded is a button label and must match it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.refund_decision.refunded": {
+    "explanation": "Button: the provider shows that the money went back. The till records the return and sends nothing to the provider.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.refund_decision.refunded_help": {
+    "explanation": "Line under the button Refunded: what it does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.refund_decision.summary_refunded": {
+    "explanation": "PIN dialog text for the button Refunded; the first placeholder is the amount, the second the payment method.\n\nPlaceholders:\n- %s: amount with currency\n- %s: payment method name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.refund_decision.summary_unrecorded": {
+    "explanation": "PIN dialog text for the button Refunded, but not recorded here; the first placeholder is the amount, the second the payment method.\n\nPlaceholders:\n- %s: amount with currency\n- %s: payment method name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.refund_decision.unrecorded": {
+    "explanation": "Button: the money went back, but the till cannot record the return.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.refund_decision.unrecorded_help": {
+    "explanation": "Line under the button Refunded, but not recorded here: what it does.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"
@@ -3172,6 +3396,278 @@
   "pay.attention.title": {
     "explanation": "Heading of the Settings card that lists card payments a manager must check: a refund that failed, or a payment left unsettled by a restart.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.below": {
+    "explanation": "Refusal when the typed total is lower than what the till has recorded.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.card_ending": {
+    "explanation": "Part of a payment's name.\n\nPlaceholders:\n- %s: last four digits",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.changed": {
+    "explanation": "Refusal when a return arrived between the check and the PIN.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.check": {
+    "explanation": "Button. The till compares the typed total with its own records.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.done_held": {
+    "explanation": "Confirmation on an additional till that cannot tell what is left of the sale.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.done_none": {
+    "explanation": "Confirmation after the totals were equal.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.done_other": {
+    "explanation": "Confirmation when the difference fits another refund.\n\nPlaceholders:\n- %s: amount with currency",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.help": {
+    "explanation": "Explains how to find the total for the money field.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.help_many": {
+    "explanation": "Explains how to fill in one field per payment.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.help_one": {
+    "explanation": "Explains how to fill in the field for one payment.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.invalid": {
+    "explanation": "Refusal when the typed total is not an amount.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.invalid_many": {
+    "explanation": "Refusal when a field of a sale with several payments is empty or is not an amount.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.label": {
+    "explanation": "Label of the money field. The placeholder is the sale's currency.\n\nPlaceholders:\n- %s: currency",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.label_one": {
+    "explanation": "Label of the money field when the sale has one payment at the provider.\n\nPlaceholders:\n- %s: amount, method, provider, card ending and time of the payment\n- %s: currency",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.label_payment": {
+    "explanation": "Label of the money field of one payment.\n\nPlaceholders:\n- %d: payment number\n- %s: amount, method, provider, card ending and time of the payment\n- %s: currency",
+    "flags": "placeholders:\"%d\":\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.later": {
+    "explanation": "Button for a manager who cannot see the provider's dashboard. Nothing changes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.later_done": {
+    "explanation": "Answer after I cannot check now.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.look_first": {
+    "explanation": "Refusal when the checkbox about the other tills is not ticked.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.looked": {
+    "explanation": "Checkbox, shown only when this till has no current contact with the shop's other tills.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.only_named": {
+    "explanation": "Shown when the sale has payments at another provider or in cash too.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.per_payment": {
+    "explanation": "One sentence per payment, after a text with the sums.\n\nPlaceholders:\n- %d: payment number\n- %s: amount the provider shows\n- %s: amount recorded on this till",
+    "flags": "placeholders:\"%d\":\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.per_payment_unknown": {
+    "explanation": "After the sentences per payment: returns of other tills.\n\nPlaceholders:\n- %s: amount",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.question": {
+    "explanation": "Question on a card refund without a clear answer. The manager types the total from the provider's dashboard.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.question_many": {
+    "explanation": "Question on a card refund without a clear answer, for a sale with several payments.\n\nPlaceholders:\n- %d: number of payments",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.question_one": {
+    "explanation": "Question on a card refund without a clear answer, for a sale with one payment at the provider.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.recent": {
+    "explanation": "Shown on a till of a shop with several tills.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.reference_ending": {
+    "explanation": "Part of a payment's name: the end of the payment provider's own reference.\n\nPlaceholders:\n- %s: last characters",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.stays": {
+    "explanation": "Shown when a changed answer has the same result as before.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.summary_held": {
+    "explanation": "Line in the manager PIN dialog on an additional till that knows a return only from a copy of another till's sales.\n\nPlaceholders:\n- %s: amount the provider shows\n- %s: amount recorded on this till\n- %s: amount with currency\n- %s: payment method",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.summary_made": {
+    "explanation": "Line in the manager PIN dialog: the refund will be recorded.\n\nPlaceholders:\n- %s: amount the provider shows\n- %s: amount recorded on this till\n- %s: amount with currency\n- %s: payment method",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.summary_none": {
+    "explanation": "Line in the manager PIN dialog: nothing is missing, so nothing is recorded.\n\nPlaceholders:\n- %s: amount the provider shows\n- %s: amount recorded on this till\n- %s: amount with currency\n- %s: payment method",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.summary_other": {
+    "explanation": "Line in the manager PIN dialog: another open refund was made, this one was not.\n\nPlaceholders:\n- %s: amount the provider shows\n- %s: amount recorded on this till\n- %s: amount with currency\n- %s: payment method",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.unclear": {
+    "explanation": "Refusal when the totals do not answer the question.\n\nPlaceholders:\n- %s: amount the provider shows\n- %s: amount recorded on this till\n- %s: difference",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.attention.total.unclear_part": {
+    "explanation": "Refusal for a refund that was made only in part.\n\nPlaceholders:\n- %s: amount the provider shows\n- %s: amount recorded on this till\n- %s: difference",
+    "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [
       "main"
@@ -4735,6 +5231,30 @@
       "0.34"
     ]
   },
+  "settings.currency.error.keeps_earlier_decimals": {
+    "explanation": "Error shown in Settings when a manager saves the same currency again on a shop whose recorded amounts were written with two decimals under a currency code that now has none; the save is refused.\n\nPlaceholders:\n- %s: the three-letter currency code, for example RWF",
+    "flags": "max-length:260, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.currency.group_common": {
+    "explanation": "Group heading inside the currency list (Settings and the setup wizard) above the currencies that have their own symbol.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.currency.group_other": {
+    "explanation": "Group heading inside the currency list above every other ISO 4217 currency, which is written with its three-letter code.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.currency.help": {
     "explanation": "",
     "flags": "",
@@ -4742,6 +5262,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.currency.search": {
+    "explanation": "Label of the search box above the currency list; typing a name or a three-letter code narrows the list.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.currency.search_none": {
+    "explanation": "Line shown under the currency search box when no currency matches what was typed.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.currency.title": {
@@ -4797,6 +5333,54 @@
   "settings.currency_display.title": {
     "explanation": "Heading of the Settings card choice that sets how amounts write the shop currency (symbol, code or automatic).",
     "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.currency_symbol.error.invalid": {
+    "explanation": "Error shown in Settings when the shop's own currency symbol cannot be saved because it is too long or has digits, spaces or other characters that cannot be part of a currency symbol.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.currency_symbol.help": {
+    "explanation": "Help line under the field in Settings where a shop types its own symbol or word for its currency. KSh is an example symbol (Kenyan shilling) and may stay as it is. 'Currency display' is the name of the setting above it (key settings.currency_display.title).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.currency_symbol.position.after": {
+    "explanation": "Option in Settings: the shop's own currency symbol is written after the amount.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.currency_symbol.position.before": {
+    "explanation": "Option in Settings: the shop's own currency symbol is written before the amount.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.currency_symbol.position.title": {
+    "explanation": "Label of the choice in Settings whether the shop's own currency symbol is written before or after the amount.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.currency_symbol.title": {
+    "explanation": "Label of the field in Settings where a shop types its own symbol or word for its currency, in place of the till's.",
+    "flags": "max-length:60",
     "labels": [],
     "lines": [
       "main"
@@ -7337,6 +7921,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.error.refreshing": {
+    "explanation": "Shown next to a Settings card (and in the setup wizard or the import page) when a save is refused because the till is still re-reading its settings after a failed read; nothing was saved and the same save works a few seconds later.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.error.save_failed": {
@@ -10105,6 +10697,54 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.payments.card_wait": {
+    "explanation": "Settings, Payments card: label of the list that sets how long the till waits for the customer to pay on the card machine.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.payments.card_wait_2": {
+    "explanation": "Settings, Payments card: option of the card machine wait list, a wait of two minutes.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.payments.card_wait_3": {
+    "explanation": "Settings, Payments card: option of the card machine wait list, a wait of three minutes.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.payments.card_wait_4": {
+    "explanation": "Settings, Payments card: option of the card machine wait list, a wait of four minutes (the default).",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.payments.card_wait_help": {
+    "explanation": "Settings, Payments card: hint under the card machine wait list. Says what the time is for and that only card machines that wait for the customer use it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.payments.card_wait_invalid": {
+    "explanation": "Settings, Payments card: error when the card machine wait is not one of the three offered values.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.payments.default": {
