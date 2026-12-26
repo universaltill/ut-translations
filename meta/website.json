@@ -594,7 +594,7 @@
     ]
   },
   "cta.lede": {
-    "explanation": "Text of the final call-to-action band: free forever for a single till; download today. Pricing claim, keep exact.",
+    "explanation": "Text of the final call-to-action band: free for a single till (ADR-0251: one recording till); download today. Pricing claim, keep exact; say only free, with no time promise such as for life (ut-docs#8732).",
     "flags": "",
     "labels": [
       "legal"
@@ -950,7 +950,7 @@
     ]
   },
   "faq.a2": {
-    "explanation": "FAQ answer 2: the till is free forever on own hardware, open source under the MIT licence, no monthly fee for the core; paid plans have no minimum term on monthly billing; optional cloud extras and the card provider's own fees may cost extra; in Germany the shop also needs a TSE (certified fiscal security device), a separate product that is not part of any plan price. Must not say or imply that we do not sell a TSE or that we supply one free. Pricing and licence claims, keep exact.",
+    "explanation": "FAQ answer 2: the till is free on own hardware (say only free, with no time promise such as for life, ut-docs#8732), open source under the MIT licence, no monthly fee for the core; paid plans have no minimum term on monthly billing; optional cloud extras and the card provider's own fees may cost extra; in Germany the shop also needs a TSE (certified fiscal security device), a separate product that is not part of any plan price. Must not say or imply that we do not sell a TSE or that we supply one free. Pricing and licence claims, keep exact.",
     "flags": "",
     "labels": [
       "legal"
@@ -2167,7 +2167,7 @@
     ]
   },
   "pluginspage.desc": {
-    "explanation": "Meta description of the plugin list page: every plugin is free to download and install from GitHub forever; Universal Till may also offer paid official plugins. Pricing claim, keep exact.",
+    "explanation": "Meta description of the plugin list page: every plugin is free to download and install from GitHub (no time promise such as for life, ut-docs#8732); Universal Till may also offer paid official plugins. Pricing claim, keep exact.",
     "flags": "",
     "labels": [
       "legal"
@@ -2233,7 +2233,7 @@
     ]
   },
   "pluginspage.intro": {
-    "explanation": "Intro paragraph of the plugin list page: every plugin listed is free, open source and downloadable from GitHub with no account or payment. Pricing claim, keep exact.",
+    "explanation": "Intro paragraph of the plugin list page: every plugin listed is free, open source and downloadable from GitHub with no account or payment (present tense: no promise about the future, ut-docs#8732). Pricing claim, keep exact.",
     "flags": "",
     "labels": [
       "legal"

@@ -387,6 +387,34 @@
       "0.34"
     ]
   },
+  "issuereport.partner_confirm_refused": {
+    "explanation": "Announced error under the checkbox issuereport.partner_confirm_v1 when the till took the tick back, because something covered the text beside it or it could not be read at that moment. Says what to do (ut-docs#8773).",
+    "flags": "max-length:130",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "issuereport.partner_confirm_v1": {
+    "explanation": "Checkbox under issuereport.partner_notice_v1 in the bug-report panel. By ticking it the reporter says they have read who can read the report; only then can the shop's support partner read it. Without the tick the report is still sent, to Universal Till only. One short line (ut-docs#8773).",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "issuereport.partner_notice_v1": {
+    "explanation": "Shown in the bug-report panel above the required email field, before Save: says who can read the report (Universal Till, and the shop's support partner if it has one now or later) and that this includes the reporter's email address. The report is shown to the partner only because this was said, so every part of the sentence must survive translation. Keep it short: it must fit two or three small lines, because a text that is cut off counts as not shown (ut-docs#8757).",
+    "flags": "max-length:150",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "issuereport.recording_across_pages": {
     "explanation": "",
     "flags": "",
