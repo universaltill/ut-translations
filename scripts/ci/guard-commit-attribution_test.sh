@@ -113,6 +113,13 @@ GUARD_ENV="GITHUB_EVENT_NAME=workflow_dispatch ALLOW_ACTIONS_BOT=true GITHUB_REF
 expect_fail "the bot address on a dispatch started by a human" "$BOT"
 GUARD_ENV="GITHUB_EVENT_NAME=workflow_dispatch ALLOW_ACTIONS_BOT=true GITHUB_REF=refs/heads/sync/english GITHUB_ACTOR=github-actions[bot]"
 expect_pass "the GitHub Actions bot (sync PR commits) on its own workflow_dispatch of sync/english" "$BOT"
+for ref in weblate/pr bot/published-locales; do # ut-docs#6442: the other two bot branches
+  GUARD_ENV="GITHUB_EVENT_NAME=workflow_dispatch ALLOW_ACTIONS_BOT=true GITHUB_REF=refs/heads/${ref} GITHUB_ACTOR=github-actions[bot]"
+  expect_pass "the GitHub Actions bot on its own workflow_dispatch of ${ref}" "$BOT"
+done
+GUARD_ENV="GITHUB_EVENT_NAME=workflow_dispatch ALLOW_ACTIONS_BOT=true GITHUB_REF=refs/heads/weblate/translations GITHUB_ACTOR=github-actions[bot]"
+expect_fail "the bot address on Weblate's own branch" "$BOT"
+GUARD_ENV="GITHUB_EVENT_NAME=workflow_dispatch ALLOW_ACTIONS_BOT=true GITHUB_REF=refs/heads/sync/english GITHUB_ACTOR=github-actions[bot]"
 expect_fail "a human address mixed with a bad one on dispatch still fails" "$BOT" \
   'qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq|noreply@anthropic.com|Claude'
 expect_fail "a github-actions[bot] look-alike with another ID" \

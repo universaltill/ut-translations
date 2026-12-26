@@ -142,11 +142,14 @@ is_allowed_plain_email() {
 # the address is just another unknown noreply ID and is rejected (review
 # MEDIUM-2, ut-docs#4367).
 bot_ok=0
-# ...and only the sync bot's own dispatch on sync/english: any write user can
-# dispatch the workflow on a branch of their own (review, ut-docs#4367).
+# ...and only the bot's own dispatch on one of its own branches: any write
+# user can dispatch the workflow on a branch of their own (review,
+# ut-docs#4367; the last two branches, ut-docs#6442).
 if [ "${ALLOW_ACTIONS_BOT:-}" = "true" ] && [ "${GITHUB_EVENT_NAME:-}" = "workflow_dispatch" ] \
-  && [ "${GITHUB_REF:-}" = "refs/heads/sync/english" ] && [ "${GITHUB_ACTOR:-}" = "github-actions[bot]" ]; then
-  bot_ok=1
+  && [ "${GITHUB_ACTOR:-}" = "github-actions[bot]" ]; then
+  case "${GITHUB_REF:-}" in
+    refs/heads/sync/english | refs/heads/weblate/pr | refs/heads/bot/published-locales) bot_ok=1 ;;
+  esac
 fi
 
 bad=0

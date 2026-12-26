@@ -117,7 +117,17 @@ token, no secret), which languages each non-till surface (`config/surfaces.json`
 may show, and writes `published/locales.json` plus the approved strings
 `published/<surface>/<weblate code>.json` (flat key -> text). The workflow
 `publish-locales.yml` runs it every 6 h, by hand, and after `sync-english`,
-and commits only when the content changed (`generated_at` is kept otherwise).
+and, only when the content changed (`generated_at` is kept otherwise), opens
+or updates a pull request from the bot branch `bot/published-locales`. It never
+pushes to `main`. The pull request auto-merges (merge commit) once `unit`,
+`authors` and `paths` pass, under the same rule as the sync: the job refuses to
+enable it unless `main` requires all three, and then fails with the pull
+request left open. `published/**/*.json` has no code owner and `paths` holds
+this branch to regular files of exactly that shape (ut-docs#6442). Nothing is
+public at this merge: ut-website takes `published/` through its own pull
+request, which a person merges. While a pull request is open an unchanged
+result is not pushed again; its checks are dispatched again if a required
+status is missing or failed, and it is closed if `main` catches up.
 
 - A string ships only when it is Weblate state `approved` against the current
   English and its change history shows an approval by a different account
@@ -208,13 +218,25 @@ symlink or exec bit, a look-alike or traversal path) fails the job and opens
 nothing, and `tools .github scripts config` must be identical to `main`.
 The same gate runs again server side as the required `paths` check
 (`test.yml`) over the whole PR range, because the local gate runs once and a
-write user can push to the bot branch afterwards.
+write user can push to the bot branch afterwards. On `bot/published-locales`
+the same check allows only `published/**/*.json`
+(`tools/publish_locales.py --check-paths`).
 
-A `GITHUB_TOKEN` PR starts no workflow, so the job dispatches `test.yml` and
-`commit-attribution.yml` on `sync/english` (the one event that token may
-start). Token: `contents`, `pull-requests` and `actions` write, job level
-(`actions` for the two dispatches; it also allows cancelling or re-running
-runs in this repo, accepted).
+A `GITHUB_TOKEN` PR starts no workflow without a person's click, so the job
+dispatches `test.yml` and `commit-attribution.yml` on `sync/english`. Token:
+`contents`, `pull-requests` and `actions` write, job level (`actions` for the
+two dispatches; it also allows cancelling or re-running runs in this repo,
+accepted).
+
+**How the bots' pull requests meet the required checks (ut-docs#6442).** GitHub
+does not count the checks of a `workflow_dispatch` run towards a ruleset
+([docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks#checks-from-some-workflow-jobs-are-not-evaluated)),
+so on a dispatch of `sync/english`, `weblate/pr` or `bot/published-locales` the
+`report` job of each workflow posts the results as commit statuses `unit`,
+`paths` and `authors`, which do count. That job has `statuses: write` and
+nothing else, and runs no repo code. Do not click "Approve workflows to run" on
+these pull requests: the `pull_request` run of `authors` refuses the bot's
+commits by design and would block the merge.
 
 **The ruleset on `main` (ut-infra) must land first.** `gh pr merge --auto`
 merges at once when no check is required, so before enabling auto-merge the
@@ -300,7 +322,8 @@ metadata, a symlink) refuses the whole run. Weblate's commits are never
 merged, so the deploy key cannot put code on `main` through this path and is
 not a ruleset bypass actor. A file `main` changed after Weblate's branch was based on it
 is refused too, never overwritten. The pull request's checks are dispatched
-(`test`, `commit-attribution`) and its body names the vetted commit. It is
+(`test`, `commit-attribution`; see "How the bots' pull requests meet the
+required checks") and its body names the vetted commit. It is
 **merged by hand**, never by the job and never by auto-merge: the deploy key
 can push the bot branch as well, so only the named commit is the job's.
 
@@ -379,10 +402,28 @@ key count (English grows, and a bundle that is no smaller than the live one
 should not be blocked by that). The live count comes from the ledger
 `live-bundles/<tag>.json` (one file per till tag, per channel: version,
 `approved_count`, `key_count`, `source_commit`, `published_at`, `run_id`),
-written by the `record` job of `publish-bundle.yml` only after a successful
-upload and approve, from that run's own `report.json`
-(`tools/bundle_ledger.py`; no secret, `contents: write` on that job only). A
-dry run or a refused publish never touches it. When the ledger has no usable
+which the `record` job of `publish-bundle.yml` writes only after a successful
+upload and approve, from that run's own `report.json`, and keeps as the run's
+artifact `live-bundle-<tag>-<channel>` for 90 days (`tools/bundle_ledger.py`;
+no secret, no write permission). Before it builds, the `build` job reads the
+newest such artifact (`bundle_ledger.py fetch`, `actions: read`), and only from
+a dispatched `publish-bundle.yml` run on `main` at a commit that is on `main`:
+nobody can add an artifact to someone else's run, so a write key cannot set the
+floor. Newest means the highest run id, so re-running an old run does not make
+its count the live one. To delete a bad artifact (a repo admin or write user;
+the next build then reads the run before it, or the seed):
+
+```sh
+gh api "repos/universaltill/ut-translations/actions/artifacts?name=live-bundle-<tag>-<channel>&per_page=100" \
+  --jq '.artifacts[] | [.id, .workflow_run.id, .created_at] | @tsv'
+gh api -X DELETE repos/universaltill/ut-translations/actions/artifacts/<artifact id>
+```
+
+**The committed files are seeds**, used when no artifact is left
+(no publish for 90 days) and changed only by a reviewed pull request; no job
+commits to them (ut-docs#6442). An outdated seed is a lower floor, so refresh a
+language's seed if it goes that long without a publish. A build outside CI
+uses the seed. GitHub not answering stops the build. When the ledger has no usable
 entry (no file, bad JSON, wrong locale, no entry for the channel) the build
 logs `min_coverage: no live count for ...: <why>` and falls back to the old
 rule against the English key count; `report.json` records which basis was
@@ -544,15 +585,18 @@ python3 tools/till_verify.py --till ../universal-till --commit <source_commit> \
   left on). This repo is public: without it, every Weblate commit publishes
   the translator's Zitadel e-mail address.
 - **`main` is protected by a ruleset** requiring a pull request and
-  code-owner review for everything except the sync's own paths
-  (`<area>/en.json`, `meta/*.json`), blocking force-push and deletion. The
+  code-owner review for everything except the bots' data files
+  (`<area>/*.json`, `meta/*.json`, `published/**/*.json`), blocking force-push and deletion. The
   ruleset is managed in `ut-infra` and applied separately, and must require
   the status checks `unit`, `authors` and `paths`. The sync reaches `main`
-  only through its auto-merge PR (path gate, `paths` check); `/meta/` and
-  `/*/en.json` are deliberately not in CODEOWNERS (a code-owner review would
-  stop the auto-merge), while `.github/`, tools, `config/` and `scripts/`
-  stay owned. Weblate's `<area>/<code>.json` files arrive by the
-  `weblate-pr.yml` pull request, so the deploy key is **not** a bypass actor. Needs repo settings "Allow auto-merge" and "Allow GitHub
+  only through its auto-merge PR (path gate, `paths` check). CODEOWNERS owns
+  `*` first and then takes the owner away from those data files only (a
+  code-owner review would stop the auto-merge); any other new file, a root
+  `.py` included, needs the owner, and so do dot folders, `docs/`, `config/`,
+  `scripts/`, `tools/`, `tests/` and `live-bundles/`. A new kind of bot file
+  needs a new owner-less line. Inline Python in the workflows runs with `-I`,
+  so it never imports from the checkout. Weblate's `<area>/<code>.json` files
+  arrive by the `weblate-pr.yml` pull request, so the deploy key is **not** a bypass actor. Needs repo settings "Allow auto-merge" and "Allow GitHub
   Actions to create and approve pull requests".
 - Area ids come from universal-till's `areas.json` and become folders and
   component slugs here, so both tools require `^[a-z0-9-]+$` (words joined

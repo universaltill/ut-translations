@@ -5,7 +5,9 @@ The Weblate API is stubbed in memory."""
 import copy
 import json
 import os
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -419,9 +421,97 @@ class WorkflowTest(unittest.TestCase):
         self.assertNotIn("secrets.", body)
         self.assertIn("permissions: {}", body)
         self.assertEqual(body.count("contents: write"), 1)
+        perms = body.split("\n    permissions:\n", 1)[1].split("\n    steps:", 1)[0]
+        self.assertEqual([l.strip() for l in perms.splitlines() if l.strip() and not l.strip().startswith("GH_TOKEN") and l.strip() != "env:"],
+                         ["contents: write", "pull-requests: write", "actions: write"])
         for trig in ("schedule:", "workflow_dispatch:", "workflow_run:", "workflows: [sync-english]"):
             self.assertIn(trig, body)
         self.assertNotIn("${{", "\n".join(l for l in body.splitlines() if l.strip().startswith(("run:", "python3"))))
+
+
+    def test_opens_a_pull_request_and_auto_merges_it(self):
+        # ut-website's own owner-merged sync is the gate before anything is
+        # public; this pull request merges itself once the required checks
+        # pass, never directly (ut-docs#6442). Behaviour:
+        # tests/test_bot_branch_checks.py.
+        with open(os.path.join(REPO, ".github/workflows/publish-locales.yml"), encoding="utf-8") as f:
+            text = "".join(l for l in f if not l.lstrip().startswith("#"))
+        merges = re.findall(r"gh pr merge [^\n]*", text)
+        self.assertEqual(len(merges), 1, merges)
+        self.assertIn('--auto --merge --match-head-commit "${head}"', merges[0])
+        self.assertNotIn("--squash", text)
+        self.assertNotIn("--admin", text)
+        self.assertNotIn("HEAD:main", text)
+        self.assertNotIn("continue-on-error", text)
+        i = [text.index(x) for x in ("tools/publish_locales.py\n", "tools/publish_locales.py --check", "- name: Path gate",
+                                     "--pr-current", "git push --force", "gh pr create", "gh workflow run test.yml",
+                                     "rules/branches/main", "gh pr merge \"")]
+        self.assertEqual(i, sorted(i))
+
+
+class PrCurrentTest(unittest.TestCase):
+    """An unchanged result must not push again: a push restarts the checks the
+    pull request is waiting on."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.git("init", "-q", "-b", "main")
+        self.put("tools/x.py", "1")
+        self.publish("2026-12-01T00:00:00Z", {"a": "old"})
+        self.commit()
+        self.git("checkout", "-q", "-b", "pr")
+        self.publish("2026-12-02T00:00:00Z", {"a": "new"})
+        self.commit()
+        self.git("checkout", "-q", "main")
+
+    def git(self, *a):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-C", self.tmp, *a],
+                       check=True, stdout=subprocess.DEVNULL)
+
+    def commit(self):
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "x")
+
+    def put(self, rel, text):
+        p = os.path.join(self.tmp, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w") as f:
+            f.write(text)
+
+    def publish(self, when, strings, url="de-de"):
+        self.put("published/locales.json", json.dumps({"schema": 1, "generated_at": when, "source_commit": when, "locales": [url]}))
+        self.put("published/website/de.json", json.dumps(strings))
+
+    def current(self, ref="pr"):
+        return pl.pr_current(self.tmp, ref, "main")
+
+    def test_same_content_with_another_timestamp_is_current(self):
+        self.publish("2026-12-03T00:00:00Z", {"a": "new"})
+        self.assertTrue(self.current())
+
+    def test_changed_text_list_or_file_set_is_not(self):
+        self.publish("2026-12-03T00:00:00Z", {"a": "newer"})
+        self.assertFalse(self.current())
+        self.publish("2026-12-03T00:00:00Z", {"a": "new"}, url="de-at")
+        self.assertFalse(self.current())
+        self.publish("2026-12-03T00:00:00Z", {"a": "new"})
+        self.put("published/website/fr.json", "{}")
+        self.assertFalse(self.current())
+        os.remove(os.path.join(self.tmp, "published/website/fr.json"))
+        os.remove(os.path.join(self.tmp, "published/website/de.json"))
+        self.assertFalse(self.current())
+
+    def test_a_branch_that_also_changes_something_else_is_rebuilt(self):
+        self.git("checkout", "-q", "pr")
+        self.put("tools/x.py", "2")
+        self.commit()
+        self.git("checkout", "-q", "main")
+        self.publish("2026-12-03T00:00:00Z", {"a": "new"})
+        self.assertFalse(self.current())
+
+    def test_no_branch_is_not_current(self):
+        self.assertFalse(self.current("nope"))
 
 
 def pl_has_babel():

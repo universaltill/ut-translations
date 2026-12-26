@@ -5,10 +5,24 @@
 # English source can change what is "stale" and so what ships). The
 # workflow_run payload is ignored: the job always reads main and Weblate.
 #
-# Least privilege: `contents: write` on this repo only (pushes its own commit
-# with the built-in GITHUB_TOKEN, same pattern as sync-english). No secrets:
-# the Weblate languages/units/changes endpoints are public. GitHub-hosted
-# runner (public repo).
+# The job never pushes to main (ut-docs#6442). A changed result goes to the
+# bot branch bot/published-locales as a pull request that merges itself (merge
+# commit) once the required checks pass, the way sync-english does. Nothing is
+# public at that point: ut-website takes published/ through its own pull
+# request, which a person merges. published/**/*.json therefore has no code
+# owner, and the `paths` check holds this branch to exactly those files. When
+# the branch already holds the result it is not pushed again; its checks are
+# dispatched again if a required status is missing or failed.
+#
+# The ruleset on main (ut-infra) MUST require `unit`, `authors` and `paths`:
+# `gh pr merge --auto` merges at once when no check is required, so the job
+# refuses to enable it otherwise and leaves the pull request open.
+#
+# Least privilege (job level): contents: write to push the bot branch,
+# pull-requests: write to open, update, close or auto-merge its PR, actions:
+# write to dispatch the checks (their `report` jobs post them as commit
+# statuses). No secrets: the Weblate languages/units/changes endpoints are
+# public. GitHub-hosted runner (public repo).
 
 name: publish-locales
 
@@ -34,10 +48,15 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          fetch-depth: 0
 
       - name: Commit identity
         run: |
@@ -51,21 +70,67 @@ jobs:
       - name: Validate the output
         run: python3 tools/publish_locales.py --check
 
-      - name: Commit and push
+      - name: Path gate
         if: steps.pub.outputs.changed == 'true'
         run: |
           set -euo pipefail
           git add -A published
           git commit -q -m "published locales: refresh from Weblate (ADR-0177)"
-          for attempt in 1 2 3; do
-            git pull --rebase --quiet origin main
-            # sync-english may have landed meanwhile: validate the merged tree
-            python3 tools/publish_locales.py --check
-            if git push --quiet origin HEAD:main; then
-              exit 0
+          [ "$(git rev-parse HEAD~1)" = "$(git rev-parse origin/main)" ] || { echo "::error::the commit is not on main's tip"; exit 1; }
+          git diff --raw -z --no-renames origin/main HEAD | python3 tools/publish_locales.py --check-paths || {
+            echo "::error::the commit changes more than published/**/*.json; refusing"
+            exit 1
+          }
+
+      - name: Open or update the pull request
+        env:
+          CHANGED: ${{ steps.pub.outputs.changed }}
+        run: |
+          set -euo pipefail
+          num=$(gh pr list --head bot/published-locales --base main --state open --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')
+          if [ "${CHANGED}" != "true" ]; then
+            # main already holds today's result: an open PR is out of date.
+            if [ -n "${num}" ]; then gh pr close "${num}" --comment "main already matches Weblate; nothing to publish."; fi
+            exit 0
+          fi
+          current=false
+          if [ -n "${num}" ]; then
+            git fetch --quiet origin +refs/heads/bot/published-locales:refs/remotes/origin/bot/published-locales
+            current=$(python3 tools/publish_locales.py --pr-current origin/bot/published-locales)
+          fi
+          subject=$(git log -1 --format=%s)
+          dispatch=true
+          if [ "${current}" = "true" ]; then
+            head=$(git rev-parse origin/bot/published-locales)
+            # The latest state per context; a missing one is not "success".
+            bad=$(gh api "repos/$GITHUB_REPOSITORY/commits/${head}/status" \
+              --jq '["unit","authors","paths"] - [.statuses[] | select(.state == "success") | .context] | join(",")')
+            if [ -z "${bad}" ]; then dispatch=false; else echo "::notice::not passed on PR #${num}: ${bad}; dispatching the checks again"; fi
+          else
+            # The bot branch is rebuilt from main's tip.
+            git push --force --quiet origin HEAD:refs/heads/bot/published-locales
+            head=$(git rev-parse HEAD)
+            if [ -z "${num}" ]; then
+              gh pr create --base main --head bot/published-locales --title "${subject}" \
+                --body "Approved strings and the locale list from Weblate (ADR-0177), computed by tools/publish_locales.py. Only published/**/*.json changed (checked by the required paths check). Auto-merges when the required checks pass; ut-website then picks it up with its own pull request."
+              num=$(gh pr list --head bot/published-locales --base main --state open --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository | not)][0].number')
             fi
-            echo "push rejected (attempt ${attempt}), retrying"
-            sleep $((attempt * 5))
-          done
-          echo "::error::could not push the published-locales commit after 3 attempts"
-          exit 1
+          fi
+          if [ "${dispatch}" = "true" ]; then
+            # Checks never start on a GITHUB_TOKEN pull request; run them here.
+            gh workflow run test.yml --ref bot/published-locales
+            gh workflow run commit-attribution.yml --ref bot/published-locales
+          fi
+          # `--auto` merges at once when main requires no check. Refuse
+          # unless the ruleset requires unit, authors and paths (ut-infra).
+          # shellcheck disable=SC2016 # $c is jq's, not the shell's
+          missing=$(gh api "repos/$GITHUB_REPOSITORY/rules/branches/main" \
+            --jq '[.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context] as $c | ["unit","authors","paths"] | map(select(. as $n | $c | index($n) | not)) | join(",")')
+          if [ -n "${missing}" ]; then
+            echo "::error::main's ruleset does not require the status check(s): ${missing}. Not enabling auto-merge (it would merge at once). PR #${num} is left open; land the ut-infra ruleset first."
+            exit 1
+          fi
+          if ! gh pr merge "${num}" --auto --merge --match-head-commit "${head}" --subject "${subject}"; then
+            echo "::error::could not enable auto-merge on PR #${num} (repo setting 'Allow auto-merge' off, merge commits disallowed, or the PR head moved)"
+            exit 1
+          fi

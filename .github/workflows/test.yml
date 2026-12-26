@@ -14,8 +14,9 @@ on:
   push:
     branches: [main]
   pull_request:
-  # The sync PR is opened with GITHUB_TOKEN, which starts no pull_request
-  # run; sync-english dispatches this on its bot branch (ut-docs#4367).
+  # The bots' PRs are opened with GITHUB_TOKEN, which starts no pull_request
+  # run without a person's click; their jobs dispatch this on the bot branch
+  # (ut-docs#4367) and the `report` job below makes the result count.
   workflow_dispatch:
 
 permissions:
@@ -34,7 +35,7 @@ jobs:
         id: src
         run: |
           set -euo pipefail
-          commit=$(python3 -c 'import json; print(json.load(open("meta/source.json"))["main"]["commit"])')
+          commit=$(python3 -I -c 'import json; print(json.load(open("meta/source.json"))["main"]["commit"])')
           [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::meta/source.json main.commit is not a sha"; exit 1; }
           echo "commit=${commit}" >> "$GITHUB_OUTPUT"
 
@@ -78,11 +79,12 @@ jobs:
           UTT_REQUIRE_TILL: "1"
         run: python3 -W error::ResourceWarning -m unittest discover -s tests -v
 
-  # Required check `paths` (ut-docs#4367, review MEDIUM-1): the sync job's
-  # path gate runs once, on the runner, and a write user can push to the bot
-  # branch afterwards. This repeats it server side over the whole PR range.
-  # On every other branch it reports success at once (a required check that
-  # is skipped never reports).
+  # Required check `paths` (ut-docs#4367, review MEDIUM-1): a bot job's path
+  # gate runs once, on the runner, and a write user can push to the bot branch
+  # afterwards. This repeats it server side over the whole PR range, for the
+  # two bot branches whose pull requests merge by themselves. On every other
+  # branch it reports success at once (a required check that is skipped never
+  # reports).
   paths:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -95,18 +97,54 @@ jobs:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
-      - name: Sync branch carries only sync-owned paths
+      - name: A bot branch carries only its own paths
         env:
           HEAD_REF: ${{ github.head_ref || github.ref_name }}
         run: |
           set -euo pipefail
-          if [ "${HEAD_REF}" != "sync/english" ]; then
-            echo "not the sync branch (${HEAD_REF}): nothing to check"
+          if [ "${HEAD_REF}" != "sync/english" ] && [ "${HEAD_REF}" != "bot/published-locales" ]; then
+            echo "not an auto-merging bot branch (${HEAD_REF}): nothing to check"
             exit 0
           fi
           git fetch --quiet origin main:refs/remotes/origin/main
+          base=$(git merge-base origin/main HEAD)
+          if [ "${HEAD_REF}" = "bot/published-locales" ]; then
+            git diff --raw -z --no-renames "${base}..HEAD" | python3 tools/publish_locales.py --check-paths
+            exit 0
+          fi
           git show origin/main:meta/areas.json > "${RUNNER_TEMP}/areas.json"
           git show origin/main:config/surfaces.json > "${RUNNER_TEMP}/surfaces.json"
-          base=$(git merge-base origin/main HEAD)
           git diff --raw -z --no-renames "${base}..HEAD" \
             | python3 tools/sync_english.py --check-paths --raw --areas-file "${RUNNER_TEMP}/areas.json" --surfaces-file "${RUNNER_TEMP}/surfaces.json" --main-ref origin/main
+
+  # GitHub does not count a workflow_dispatch run's checks towards the ruleset
+  # on main, and the bots' pull requests get no other run (ut-docs#6442), so
+  # a dispatched run on a bot branch reports as commit statuses, which do count.
+  report:
+    needs: [unit, paths]
+    if: always() && github.event_name == 'workflow_dispatch' && contains(fromJSON('["refs/heads/sync/english", "refs/heads/weblate/pr", "refs/heads/bot/published-locales"]'), github.ref)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # statuses: write to post the result on the tested commit. This job checks
+    # out nothing and runs no code of the repo; the jobs that do are read-only.
+    permissions:
+      statuses: write
+    steps:
+      - name: Report the results as commit statuses
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          UNIT: ${{ needs.unit.result }}
+          PATHS_RESULT: ${{ needs.paths.result }}
+        run: |
+          set -euo pipefail
+          post() {
+            state=failure
+            if [ "$2" = success ]; then state=success; fi
+            gh api --silent -X POST "repos/${REPO}/statuses/${SHA}" -f "state=${state}" -f "context=$1" \
+              -f "description=dispatched run: ${2:-no result}" -f "target_url=${RUN_URL}"
+          }
+          post unit "${UNIT}"
+          post paths "${PATHS_RESULT}"

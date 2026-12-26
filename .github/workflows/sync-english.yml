@@ -33,12 +33,14 @@
 # ruleset exists the sync fails loudly and leaves the PR open: that is the
 # intended safe state, not a bug.
 #
-# A PR or push made with GITHUB_TOKEN starts no workflow, so the required
-# checks would never report. workflow_dispatch is the one event GITHUB_TOKEN
-# may start: the job dispatches test.yml and commit-attribution.yml on the
-# bot branch; their check runs attach to the branch head, which is the PR
-# head. UNVERIFIED (needs a throwaway branch + temporary ruleset): that a
-# dispatched run satisfies the required context on the PR head sha.
+# A PR made with GITHUB_TOKEN starts no workflow without a person's click, so
+# the required checks would never report. The job dispatches test.yml and
+# commit-attribution.yml on the bot branch. GitHub does NOT count a
+# workflow_dispatch run's checks towards a ruleset (docs, "Troubleshooting
+# required status checks"), so those runs post their results as commit
+# statuses named `unit`, `paths` and `authors` (their `report` jobs), which do
+# count (ut-docs#6442). Do not click "Approve workflows to run" on the PR: the
+# pull_request run of `authors` refuses the bot's commits by design.
 #
 # Merge method: merge commit, never squash (repo rule #250).
 #
@@ -157,7 +159,8 @@ jobs:
           else
             gh pr edit "${num}" --title "${subject}"
           fi
-          # Required checks never start on a GITHUB_TOKEN PR; run them here.
+          # Required checks never start on a GITHUB_TOKEN PR; run them here. They
+          # report as commit statuses (header).
           gh workflow run test.yml --ref sync/english
           gh workflow run commit-attribution.yml --ref sync/english
           # `--auto` merges at once when main requires no check. Refuse

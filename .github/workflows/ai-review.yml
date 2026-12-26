@@ -111,7 +111,7 @@ jobs:
         id: src
         run: |
           set -euo pipefail
-          commit=$(python3 -c 'import json; print(json.load(open("meta/source.json"))["main"]["commit"])')
+          commit=$(python3 -I -c 'import json; print(json.load(open("meta/source.json"))["main"]["commit"])')
           [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::meta/source.json main.commit is not a sha"; exit 1; }
           echo "commit=${commit}" >> "$GITHUB_OUTPUT"
 
