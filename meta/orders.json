@@ -47,6 +47,54 @@
       "main"
     ]
   },
+  "channel_orders.alert.ask_manager": {
+    "explanation": "Shown in the online order alert instead of the Open button to staff who may not open online orders.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "channel_orders.alert.help": {
+    "explanation": "Explanation beside the button that switches this till's alert for new web shop orders on or off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "channel_orders.alert.many_plural": {
+    "explanation": "Alert strip at the top of every till screen when several web shop orders wait; {count} is how many.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "channel_orders.alert.one": {
+    "explanation": "Alert strip at the top of every till screen when one web shop order waits for someone to accept or cancel it. The order number follows.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "channel_orders.alert.turn_off": {
+    "explanation": "Button on the Online orders page; switches this till's alert for new web shop orders off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "channel_orders.alert.turn_on": {
+    "explanation": "Button on the Online orders page; switches this till's alert for new web shop orders on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "channel_orders.blocked.count": {
     "explanation": "Label in front of the number of actions the cloud refused to take from this till.",
     "flags": "",
@@ -2335,6 +2383,374 @@
       "0.34"
     ]
   },
+  "online_orders.col.open": {
+    "explanation": "Column of accepted website orders the customer has not collected and paid yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.disable": {
+    "explanation": "Button that turns website orders off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.enable": {
+    "explanation": "Button that turns website orders on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.err.gone": {
+    "explanation": "Shown after a tap on an order that was answered already or ran out of time.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.err.item": {
+    "explanation": "Shown when accepting an order with an item that is off sale.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.err.price": {
+    "explanation": "Shown when accepting an order would charge more than the customer agreed to.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.limited": {
+    "explanation": "Banner on the website orders board when the cloud refuses new website orders because the shop reached its limit per 10 minutes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.none_open": {
+    "explanation": "Empty text of the second column on the website orders board.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.none_waiting": {
+    "explanation": "Empty text of the New column on the website orders board.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.not_sent": {
+    "explanation": "Warning on an accepted website order while the answer has not reached the cloud.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.off.body": {
+    "explanation": "Explains what turning website orders on means for the shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.off.manager": {
+    "explanation": "Shown instead of the button to staff without the settings permission.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.off.title": {
+    "explanation": "Heading when the shop has not turned website orders on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.offline": {
+    "explanation": "Banner on the website orders board when the till is offline.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.pause": {
+    "explanation": "Button that opens the choices for pausing online orders for a while. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.pause_help": {
+    "explanation": "Explains what pausing does, above the choices.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.pause_open_end": {
+    "explanation": "Choice for a pause without an end time.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.pause_website_help": {
+    "explanation": "Help above the website-only pause buttons on the website orders board.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.paused": {
+    "explanation": "Banner while online orders are paused without an end time.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.paused_until": {
+    "explanation": "Banner while online orders are paused. {time} is a clock time.",
+    "flags": "placeholders:\"{time}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.paused_website": {
+    "explanation": "Banner while only website orders are paused, open-ended.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.paused_website_until": {
+    "explanation": "Banner while only website orders are paused until a time. {time} is a local clock time.",
+    "flags": "placeholders:\"{time}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.pay_at_counter": {
+    "explanation": "Pill on a website order: nothing was paid online, the customer pays when collecting.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.pickup": {
+    "explanation": "Kind of a website order: the customer collects it at the shop. Followed by the total.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.refuse.busy": {
+    "explanation": "Reason for rejecting a website order. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.refuse.closing": {
+    "explanation": "Reason for rejecting a website order. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.refuse.other": {
+    "explanation": "Reason for rejecting a website order. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.refuse.sold_out": {
+    "explanation": "Reason for rejecting a website order. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.refuse_help": {
+    "explanation": "Under the question why an order is rejected.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.resume": {
+    "explanation": "Button that ends the pause. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.sold_out.back": {
+    "explanation": "Button that puts a sold-out item back on sale.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.sold_out.find": {
+    "explanation": "Heading of the item search for sold-out items.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.sold_out.help": {
+    "explanation": "Explains what sold out does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.sold_out.is": {
+    "explanation": "State of an item in the search result.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.sold_out.nothing": {
+    "explanation": "Shown when the item search finds nothing.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.sold_out.search": {
+    "explanation": "Label of the search field for sold-out items.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.sold_out.title": {
+    "explanation": "Heading of the list of items that are off sale online for now.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.sold_out.today": {
+    "explanation": "Button next to an item. It is back on sale the next morning.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.strip.from": {
+    "explanation": "Alert strip, next to the title: what kind of website order waits.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.strip.many_plural": {
+    "explanation": "Alert strip when several website orders wait.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.strip.mixed_plural": {
+    "explanation": "Alert strip when website and delivery orders wait together.",
+    "flags": "icu-message-format",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.strip.one": {
+    "explanation": "Alert strip at the top of every screen when one website order waits for an answer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.tab": {
+    "explanation": "Tab on the Online orders page that opens the website orders board. Very short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.take_payment": {
+    "explanation": "Link on an accepted website order to the open orders, where it is paid.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.title": {
+    "explanation": "Heading of the board of orders customers placed on the shop's own website, to be picked up.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "online_orders.told_expired": {
+    "explanation": "Warning on an accepted website order when the cloud refused the late accept: the customer already read that the order was not accepted.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "orders.btn.cancel": {
     "explanation": "",
     "flags": "",
@@ -3060,47 +3476,42 @@
     ]
   },
   "tracking.awaiting_payment": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "tracking.disclosure": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "tracking.not_found": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "tracking.title": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "tracking.updated": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   }

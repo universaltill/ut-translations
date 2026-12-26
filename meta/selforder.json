@@ -70,6 +70,14 @@
       "0.34"
     ]
   },
+  "selforder.checkout.busy": {
+    "explanation": "Notice on the self-order kiosk when the customer taps pay or Place order while another kiosk screen of the same till is checking out the same basket. Nothing happened on this screen; the customer can try again in a moment.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "selforder.checkout.declined": {
     "explanation": "",
     "flags": "",
@@ -167,6 +175,14 @@
       "0.34"
     ]
   },
+  "selforder.checkout.waiting": {
+    "explanation": "Shown to the customer on the self-order kiosk, in the payment window, while the till waits for them to pay on the card machine. The window has no Cancel button then; the customer cancels on the card machine itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "selforder.confirm.counter_hint": {
     "explanation": "",
     "flags": "",
@@ -237,6 +253,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "selforder.counter.order_unknown": {
+    "explanation": "Message on the self-order kiosk when the customer orders here and pays at the counter, and the kiosk got no answer or the till no longer has the order. It may have been placed: sends the customer to the counter before they order again. No payment was made, so it never speaks of one.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "selforder.counter.place_order": {

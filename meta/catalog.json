@@ -1,4 +1,342 @@
 {
+  "allergens.code.celery": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.cereals_gluten": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.crustaceans": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.eggs": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.fish": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.halal": {
+    "explanation": "Dietary choice for a food.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.kosher": {
+    "explanation": "Dietary choice for a food.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.lupin": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.milk": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.molluscs": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.mustard": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.nuts": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.peanuts": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.sesame": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.soybeans": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.sulphites": {
+    "explanation": "Name of an allergen in the legal list (Regulation (EU) No 1169/2011, Annex II). Use the official name of that list in your language.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.vegan": {
+    "explanation": "Dietary choice for a food.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.code.vegetarian": {
+    "explanation": "Dietary choice for a food.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.conflict": {
+    "explanation": "Warning after two people changed the same allergen declaration. Neither change is kept.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.contains": {
+    "explanation": "Before the list of allergens a food contains, e.g. 'Contains: Eggs, Milk'.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.dietary": {
+    "explanation": "Heading of the dietary choices (vegetarian, vegan, halal, kosher).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.error.dietary": {
+    "explanation": "Error when a dietary choice contradicts a declared allergen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.error.unclear": {
+    "explanation": "Error when the chosen allergen state and the ticked allergens disagree. 'Contains' is the choice named allergens.contains.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.intro": {
+    "explanation": "Explains the allergen declaration on the item form. Food safety text: never write 'allergen free'.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.list_unverified": {
+    "explanation": "Note under the allergen editor for a country without its own list.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.may_contain": {
+    "explanation": "Before the list of allergens a food may contain by accident (traces).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.none_declared": {
+    "explanation": "State chosen when a person says the food contains none of the listed allergens. Food safety text: never write 'allergen free'.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.not_declared": {
+    "explanation": "State of an item, variant or modifier option nobody has made an allergen declaration for. It must not read as 'has none'.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.off": {
+    "explanation": "Error when the allergen editor is not switched on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.option_hint": {
+    "explanation": "Hint above a modifier option's allergen declaration.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.renamed_cleared": {
+    "explanation": "Notice after a Save that renamed an item: the rename cleared its allergen declaration.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.save": {
+    "explanation": "Button that saves only the allergens of this record.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.saved": {
+    "explanation": "Shown after an allergen declaration was saved.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.title": {
+    "explanation": "Heading of the allergen declaration on the item form and on a modifier option.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "allergens.variant_hint": {
+    "explanation": "Hint above a variant's allergen declaration.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "backoffice.go_deeper": {
     "explanation": "",
     "flags": "",
@@ -4977,7 +5315,7 @@
     ]
   },
   "designer.receipt.show_tracking_qr": {
-    "explanation": "",
+    "explanation": "Checkbox in the receipt designer: print and show a QR code on receipts that opens the customer's order status page on our cloud. The brackets name the lowest plan that has it.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -5002,13 +5340,28 @@
       "0.34"
     ]
   },
-  "designer.receipt.tracking_qr_needs_cloud": {
-    "explanation": "",
+  "designer.receipt.tracking_qr_main_till_required": {
+    "explanation": "Note under the greyed-out 'Order tracking QR' box in the receipt designer when the cloud refuses this till's order list because another till is recorded as the shop's main till. Points to the help topic.",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
+      "main"
+    ]
+  },
+  "designer.receipt.tracking_qr_needs_cloud": {
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
+    "flags": "",
+    "labels": [],
+    "lines": [
       "0.34"
+    ]
+  },
+  "designer.receipt.tracking_qr_needs_plan": {
+    "explanation": "Note under the greyed-out 'Order tracking QR' box in the receipt designer: what the shop needs before it can be used: the plan, a link to our cloud, and order tracking switched on by Universal Till. Also shown to a shop that already has the plan.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "designer.receipt.voucher_slip_text": {
