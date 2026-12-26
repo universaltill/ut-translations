@@ -647,6 +647,46 @@
       "main"
     ]
   },
+  "power.eod.btn": {
+    "explanation": "Power panel: opens Reports, Day-end, where the day is closed (Z report).",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.eod.day_open": {
+    "explanation": "Power panel: shown when the till has sales since the last end-of-day close.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.eod.day_open_manager": {
+    "explanation": "Note on the Power panel for a user who may not close the day.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.eod.hint": {
+    "explanation": "Power panel: one line under the End of day entry.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.eod.manager_only": {
+    "explanation": "Shown on the Power panel in place of the End of day button when the signed-in user may not open Reports.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "power.error.cross_origin": {
     "explanation": "Power panel refusal when the request came from another web page rather than the till's own screen.",
     "flags": "max-length:80",
@@ -775,6 +815,14 @@
       "main"
     ]
   },
+  "power.refused.eod_running": {
+    "explanation": "Refusal on the Power panel, Settings and the update button while an end-of-day run is in progress.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "power.refused.fiscal_busy": {
     "explanation": "Power panel refusal while the receipt-signing device check runs.",
     "flags": "max-length:90",
@@ -891,6 +939,534 @@
     "explanation": "Heading of the Power panel.",
     "flags": "max-length:20",
     "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.close.btn": {
+    "explanation": "Power panel button: install the waiting update, then close the app.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.close.confirm": {
+    "explanation": "Confirm question for Update and close.\n\nPlaceholders:\n- %s: version number",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.confirm_ok": {
+    "explanation": "Confirm button for the Power panel update actions; the verb that commits it.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.error.start": {
+    "explanation": "Power panel error when Update and close could not start. Keep the two button names identical to their translations.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.failed_stays": {
+    "explanation": "Power panel: added after an update error, says what happens next. Keep the two button names identical to their translations.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.hint": {
+    "explanation": "Power panel: line under the update button.\n\nPlaceholders:\n- %s: version number",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.hint_download": {
+    "explanation": "Power panel: added to the update hint when the update is not on the till yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.android": {
+    "explanation": "Update line on an Android till. 'Software update' is settings.update.title.\n\nPlaceholders:\n- %s: new version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.checks_off": {
+    "explanation": "Update line when update checks are disabled for the install.\n\nPlaceholders:\n- %s: running version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.current": {
+    "explanation": "Update line: no newer version exists.\n\nPlaceholders:\n- %s: running version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.getting": {
+    "explanation": "Update line: the new version is downloading in the background.\n\nPlaceholders:\n- %s: new version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.installing": {
+    "explanation": "Update line: an install is under way.\n\nPlaceholders:\n- %s: new version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.main_current": {
+    "explanation": "Update line on an additional till.\n\nPlaceholders:\n- %s: running version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.main_unknown": {
+    "explanation": "Update line on an additional till that does not know its main till's version yet.\n\nPlaceholders:\n- %s: running version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.manual": {
+    "explanation": "Update line: this kind of install cannot replace itself.\n\nPlaceholders:\n- %s: new version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.not_checked": {
+    "explanation": "Update line before the first check for a new version has ended.\n\nPlaceholders:\n- %s: running version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.offline": {
+    "explanation": "Update line when the last check for a new version got no answer.\n\nPlaceholders:\n- %s: running version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.ready": {
+    "explanation": "Update line on the Power panel: a newer version can be installed now.\n\nPlaceholders:\n- %s: new version\n- %s: running version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.restart_pending": {
+    "explanation": "Update line: installed, but the old version still runs. 'Restart app' is power.restart.btn.\n\nPlaceholders:\n- %s: new version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.store": {
+    "explanation": "Update line on a Google Play or App Store build.\n\nPlaceholders:\n- %s: running version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.test_build": {
+    "explanation": "Update line on a development or test build.\n\nPlaceholders:\n- %s: running version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.no_answer": {
+    "explanation": "Power panel: the update failed because the update server could not be reached. The update button meant is the one in this panel.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.off.btn": {
+    "explanation": "Power panel button: install the waiting update, then turn the device off.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.off.confirm": {
+    "explanation": "Confirm question for Update and turn off.\n\nPlaceholders:\n- %s: version number",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.on_close_note": {
+    "explanation": "Power panel: note shown when closing or turning off the till from this panel installs the downloaded update first.\n\nPlaceholders:\n- %s: version number",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.restart.btn": {
+    "explanation": "Power panel button on a device that can neither close nor turn off: install the waiting update and restart.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.restart.confirm": {
+    "explanation": "Confirm question for Update and restart.\n\nPlaceholders:\n- %s: version number",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.status.downloading": {
+    "explanation": "Power panel status while the update downloads and installs.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.status.finishing_close": {
+    "explanation": "Power panel status after the new version started, before it closes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.status.finishing_off": {
+    "explanation": "Power panel status after the new version started, before the device turns off.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.status.gone": {
+    "explanation": "Power panel status once the till no longer answers after the update.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.status.installing": {
+    "explanation": "Power panel status while the update installs.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.status.not_closed": {
+    "explanation": "Power panel status: the new version runs but did not close or turn off the till, because it is in use or came up too late.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.status.slow": {
+    "explanation": "Power panel status when the update has run for several minutes.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.status.updated": {
+    "explanation": "Power panel status after an Update and restart finished.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.stopped_sale": {
+    "explanation": "Power panel: an update that was still downloading was stopped because someone started a sale, or restarted or closed the till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.acceptance_note": {
+    "explanation": "Note on a terms change notice about a new Merchant Terms version: where the acceptance is asked, and that selling goes on.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.applies_from": {
+    "explanation": "Label before the date a new version of the terms or agreement was published. Not the day it applies to the shop.",
+    "flags": "max-length:60",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.confirm": {
+    "explanation": "Button on a terms change notice. A statement of fact. Never translate as agree, accept or consent.",
+    "flags": "max-length:24",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.dates_fixed": {
+    "explanation": "Legal line above the buttons of a terms change notice: neither button changes the dates.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.done": {
+    "explanation": "Status line on a terms change notice that was read, when the date is not known.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.done_elsewhere": {
+    "explanation": "Status line on a terms change notice that was read on another till of the shop or by the owner on the web.\n\nPlaceholders:\n- %s: the date the notice was read",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.done_here": {
+    "explanation": "Status line on a terms change notice that was read on this till.\n\nPlaceholders:\n- %s: the date the notice was read",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.effect": {
+    "explanation": "Legal line above the buttons of a terms change notice. The button is a statement of fact. Never translate as agree, accept or consent.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.end_how": {
+    "explanation": "Legal sentence under the dates of a terms change notice: the right of Merchant Terms clause 22 and how to use it. Translate faithfully; keep the email address.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.facts_heading": {
+    "explanation": "Heading above the three dates of a terms change notice: applies from, first shown, last day to end.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.full_heading": {
+    "explanation": "Heading above the address and QR code of the full text of the new version.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.full_text": {
+    "explanation": "Line above the web address and QR code of the full text of the new terms or agreement version.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.last_day": {
+    "explanation": "Label before the day after which the new version takes the place of the earlier one for this shop: the day it was first shown the notice plus 30 days. Until the end of that day the shop may end the Merchant Terms without charge (clause 22).",
+    "flags": "max-length:60",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.later": {
+    "explanation": "Button on a terms change notice that closes the page without recording a reading.",
+    "flags": "max-length:24",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.later_hint": {
+    "explanation": "Hint under the Later button of a terms change notice.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.lead": {
+    "explanation": "Lead line of the terms change notice page. Says a new version exists and that the page never stops a sale.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.more": {
+    "explanation": "Line under a terms change notice when a second notice is waiting to be read.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.none": {
+    "explanation": "Shown on the terms change notice page when no notice exists.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.provisional": {
+    "explanation": "Line under the dates of a terms change notice while the cloud has not yet confirmed the day the shop was told.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.qr_alt": {
+    "explanation": "Alternative text of the QR code image that holds the web address of the full text.",
+    "flags": "max-length:80",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.settings_row": {
+    "explanation": "Fixed row at the top of Settings while a terms change notice has not been read.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.settings_row_action": {
+    "explanation": "Link in the Settings row that opens the terms change notice.",
+    "flags": "max-length:28",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.title": {
+    "explanation": "Title of the page that shows a new version of the Merchant Terms or of the Data Processing Agreement to a manager (ADR-0289).",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.notice.told_on": {
+    "explanation": "Label before the date this shop was first shown the terms change notice. The 30 days are counted from it.",
+    "flags": "max-length:60",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]

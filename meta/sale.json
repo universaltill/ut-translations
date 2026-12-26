@@ -2989,6 +2989,14 @@
       "main"
     ]
   },
+  "notifications.action.open_terms_notice": {
+    "explanation": "Button on the terms change notice row of the notification centre; opens the notice page.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "notifications.archive.empty": {
     "explanation": "Text of the empty Archive.",
     "flags": "",
@@ -3065,6 +3073,26 @@
     "explanation": "Expiry date of a notification that has one.\n\nPlaceholders:\n- %s: the expiry date",
     "flags": "placeholders:\"%s\"",
     "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.terms_notice.body": {
+    "explanation": "Body of the notification centre row about a terms change notice that waits to be read by a manager.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.terms_notice.title": {
+    "explanation": "Title of the notification centre row for a manager: a new version of the Merchant Terms or of the Data Processing Agreement waits to be read (ADR-0289).",
+    "flags": "max-length:60",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]
@@ -4106,6 +4134,14 @@
       "main"
     ]
   },
+  "pos.toast.payment_card_declined": {
+    "explanation": "Toast on the cashier till when the customer's card was refused on the card machine (by the bank or the card itself). The reason is never shown. Nothing was charged; the sale stays open.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.toast.payment_declined": {
     "explanation": "",
     "flags": "",
@@ -4125,6 +4161,16 @@
   },
   "pos.toast.payment_declined_connection_refresh": {
     "explanation": "Shown at the top of the cashier till's payment panel when the card payment connection was refused and will be renewed. Nothing was charged.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_declined_currency": {
+    "explanation": "Shown at the top of the cashier till's payment panel when the card payment plugin refused the sale's currency before contacting the card provider: the provider does not take this currency, or the shop's currency is not counted with 2 decimals. Nothing was charged; trying again will not help, so it points to another payment method or a manager.",
     "flags": "",
     "labels": [
       "legal"
@@ -4267,6 +4313,14 @@
       "main"
     ]
   },
+  "pos.toast.payment_failed_on_reader": {
+    "explanation": "Toast on the cashier till when the card machine reported that the payment failed for a reason that is not the customer's card (for example a connection problem on the machine). The payment was not completed and the sale stays open. Do not add a promise that nothing was charged: for these reasons the provider has not confirmed it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.toast.payment_insufficient": {
     "explanation": "",
     "flags": "",
@@ -4284,8 +4338,32 @@
       "main"
     ]
   },
+  "pos.toast.payment_locked_same_request": {
+    "explanation": "Error toast on the till when the cashier pays again for a sale whose card payment is still unclear but changed the payment reference: the new request is refused without asking the card machine, so the customer cannot be charged twice; pay again with the same reference.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.toast.payment_outcome_unknown": {
-    "explanation": "Error toast on the till when a card payment may have been charged but the reader could not confirm it: tells the cashier to tap Pay again to settle it and not to take another payment.",
+    "explanation": "Error toast on the till when a card payment may have been charged but the reader could not confirm it: tells the cashier to tap Pay again to settle it and not to take another payment. If it stays open, a manager checks it with the provider; New sale is the button that clears the sale.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_plugin_three_decimals": {
+    "explanation": "Shown at the top of the cashier till's payment panel when a payment method of a payment plugin (a card machine, for example) is used on a till whose currency has three decimals (Kuwaiti dinar, for example). The till refuses before the plugin is asked, so nothing was charged; tells the cashier to take the payment another way.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.payment_timed_out": {
+    "explanation": "Toast on the cashier till when nobody finished the payment on the card machine in time, the till asked the machine to stop and the machine confirmed nothing was charged. The sale stays open. Pay is the name of the pay button.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -4666,6 +4744,40 @@
       "main"
     ]
   },
+  "refund.error.closed_by_manager": {
+    "explanation": "Error on a refund screen that was still open when a manager marked the same, unconfirmed refund as handled. Must not say that the money went back: that is not known here.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.error.confirmed_changed": {
+    "explanation": "Reason, kept in the log, why the return of a refund a manager confirmed could not be recorded.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.error.currency": {
+    "explanation": "Error on the refund screen when the card payment plugin refused the refund's currency before contacting the card provider (the provider does not take this currency, or the shop's currency is not counted with 2 decimals). Nothing was refunded; points to the card provider's own portal (where such a refund can still be made) or another refund method.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.error.declined_earlier_unconfirmed": {
+    "explanation": "Error on the refund screen when the card provider or its plugin refuses a refund and an earlier refund of the same sale was never confirmed. Must stop the cashier from paying cash before somebody has checked with the provider.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.error.fiscal_cannot_sign": {
     "explanation": "",
     "flags": "",
@@ -4750,6 +4862,14 @@
       "main"
     ]
   },
+  "refund.error.not_sent_check_first": {
+    "explanation": "Error on the refund screen: the payment plugin sent nothing, because an earlier refund of the same payment may exist that this till does not know. Must never invite the cashier to try again or to use another method.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.error.other_refund_open": {
     "explanation": "Error on the refund screen when the cashier starts a different refund (another payment, quantity or method) of a sale whose earlier card refund is still unconfirmed or not recorded. Tells the cashier nothing was refunded, to repeat the same refund from the refund screen, and if that is refused or the till has restarted since (only then is the refund listed there), to ask a manager to check Payments needing attention.",
     "flags": "",
@@ -4798,8 +4918,24 @@
       "main"
     ]
   },
+  "refund.error.plugin_three_decimals": {
+    "explanation": "Error on the refund screen when the refund method comes from a payment plugin (a card machine, for example) and the sale is in a currency with three decimals (Kuwaiti dinar, for example). The till refuses before the plugin is asked, so nothing was refunded; tells the cashier to refund another way.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.error.provider_already_refunded": {
+    "explanation": "Error on the refund screen when the card provider refuses a refund because the payment is already refunded or the customer disputed it. The cashier must not pay the customer by another method.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.error.provider_declined": {
-    "explanation": "",
+    "explanation": "Error on the refund screen: the payment provider refused this refund for good and no earlier refund of the sale is unclear, so another method is safe.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -4899,6 +5035,22 @@
       "main"
     ]
   },
+  "refund.notice.call_manager": {
+    "explanation": "Tells a cashier with a waiting customer what to do when an earlier refund blocks a sale. A link to the list follows.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.notice.open_list": {
+    "explanation": "Link on the refund screen to the manager's list in the payment settings.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.notice.open_refund_prefilled": {
     "explanation": "Shown on the refund screen when an earlier refund of the sale is still unconfirmed and the form has been filled in with it. Tells the cashier to tap Refund to ask the payment provider again, and that changing anything makes a different refund, which is refused until the first one is confirmed.",
     "flags": "max-length:300",
@@ -4942,6 +5094,54 @@
   "refund.notice.open_refund_unmatched": {
     "explanation": "Shown on the refund screen when an earlier refund of the sale is still unconfirmed but the till could not fill the form in with it. Reads \"a refund of <amount> by <payment method>\", and tells the cashier to enter exactly that refund and tap Refund to ask the payment provider again.\n\nPlaceholders:\n- %s: refund amount\n- %s: payment method display name",
     "flags": "max-length:300, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.notice.open_row": {
+    "explanation": "One earlier refund in the warning on the refund screen. Placeholders: amount with currency, payment method, date and time.\n\nPlaceholders:\n- %s: amount with currency\n- %s: payment method\n- %s: date and time",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.notice.open_row_confirmed": {
+    "explanation": "Follows an earlier refund listed on the refund screen: the provider confirmed it, an older version closed it, and no return was recorded.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.notice.open_row_elsewhere": {
+    "explanation": "Follows an earlier refund listed on the refund screen of an additional till: the sale has a return this till does not count.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.notice.open_row_partial": {
+    "explanation": "Follows an earlier refund listed on the refund screen that was made only in part.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.notice.open_row_undecided": {
+    "explanation": "Follows an earlier refund listed on the refund screen: a manager closed it in an older version without saying what happened.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.notice.open_row_unrecorded": {
+    "explanation": "Follows an earlier refund listed on the refund screen: a manager closed it as refunded without a recorded return. Refunds a manager decided is the title of a list on the settings page.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"
@@ -5764,6 +5964,14 @@
   },
   "tap.reason.reader_unreachable": {
     "explanation": "One line under a card reader that cannot be chosen because the till cannot reach it (switched off, offline, out of range).",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tap.reason.state_not_reported": {
+    "explanation": "One line under a card machine in the reader picker whose payment provider cannot tell whether the machine is switched on. The machine can still be chosen; this is not an error.",
     "flags": "",
     "labels": [],
     "lines": [

@@ -89,6 +89,14 @@
       "0.34"
     ]
   },
+  "auth.error.kiosk_exit_manager_only": {
+    "explanation": "Shown above the PIN keypad that the lock icon of a self-order kiosk opens, when the PIN entered belongs to a user who is not a manager (for example a cashier). The till stays in kiosk mode and nobody is signed in. Tells staff that a manager's PIN is needed to leave kiosk mode.",
+    "flags": "max-length:140",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "auth.error.locked": {
     "explanation": "",
     "flags": "",
@@ -1081,6 +1089,14 @@
       "0.34"
     ]
   },
+  "elevation.summary.payments_card_wait": {
+    "explanation": "Manager PIN prompt summary: what approving does, it changes how long the card machine waits for the customer to pay.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "elevation.summary.payments_default": {
     "explanation": "",
     "flags": "placeholders:\"%s\"",
@@ -1338,6 +1354,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "elevation.summary.terms_notice": {
+    "explanation": "Summary line in the manager PIN prompt when recording that the terms change notice was read.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "elevation.summary.till_name": {

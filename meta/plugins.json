@@ -602,6 +602,14 @@
       "0.34"
     ]
   },
+  "plugin.view.action_unsure": {
+    "explanation": "Warning above a plugin page after a button or form ran out of time. The work (e.g. a booking) may be saved or not; the till does not know. Must not say that it failed or that it worked. 'Reload' is the button right after this text (plugin.view.reload): use the same word.",
+    "flags": "max-length:180",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugin.view.date_placeholder": {
     "explanation": "Placeholder of a plugin form's date field, seen only where the browser shows a plain text box instead of a date picker. Keep the ISO year-month-day form; translate the letters only if the locale writes them differently.",
     "flags": "max-length:12",
@@ -710,6 +718,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugin.view.reload": {
+    "explanation": "Button after the warning plugin.view.action_unsure: loads the plugin page, or only the plugin's panel, again so the operator can check whether the work was saved. One word.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugin.view.resize": {
@@ -909,6 +925,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "plugins.error.import_bad_min_till": {
+    "explanation": "Error when importing a plugin file whose manifest gives a minimum till version (min_pos_version) that is not a version number. %s is the value from the file, reduced to safe characters, max 40. Keep the quotes around it.\n\nPlaceholders:\n- %s: the minimum till version value from the plugin file",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "plugins.error.import_failed": {
@@ -1299,6 +1323,14 @@
       "0.34"
     ]
   },
+  "plugins.install.error.bad_min_till": {
+    "explanation": "Install-status message when a plugin version's manifest gives a minimum till version (min_pos_version) that is not a version number, for example a word. Shown on the Plugins page and the plugin store. The installed plugin version is not changed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.install.error.bundle_invalid": {
     "explanation": "Error on a Plugin Store listing page and store tile when the marketplace's stored copy of this plugin version is damaged (fails the marketplace's integrity check; permanent). 'Download' is the button label.",
     "flags": "",
@@ -1570,6 +1602,14 @@
   },
   "plugins.install.error.till_replaced": {
     "explanation": "Error shown when another till in the shop replaced this one so it can no longer download plugins: tells the owner to install plugins on the till that replaced it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.install.error.till_too_old": {
+    "explanation": "Install-status message when a plugin version, or its update, or an imported plugin file, needs a newer till than this one. Shown on the Plugins page and the plugin store. The installed plugin version is not changed.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -2222,9 +2262,11 @@
     ]
   },
   "plugins.permissions.desc.cloud_records": {
-    "explanation": "Plain-language line under the permission cloud:records on the plugin settings page and the plugin store detail, next to the raw name. Says the till uploads the plugin's declared record snapshots to the shop's cloud account.",
+    "explanation": "Consent line on the plugin install, update and permissions screen for the cloud:records permission: the plugin may send its own data (which can include staff details and customer references) to the Universal Till cloud for the shop's account and an online feature switched on in its settings. Switching the feature off makes the till ask the cloud to delete what was sent. Legally approved wording (legal review F3, ut-docs#8637): translate faithfully, do not shorten.",
     "flags": "",
-    "labels": [],
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]
@@ -3973,6 +4015,150 @@
   "plugins.update.permissions.question": {
     "explanation": "Question in the confirm dialog when a plugin update asks for new permissions: plugin name, new version, then the list of the new permissions in plain words, separated by semicolons.\n\nPlaceholders:\n- %s: plugin name\n- %s: new version number\n- %s: list of new permissions",
     "flags": "max-length:300, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.done_line": {
+    "explanation": "One line of that notice: plugin name, old version, new version, date and time.\n\nPlaceholders:\n- %s: the plugin name\n- %s: the old version\n- %s: the new version\n- %s: the date and time",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.done_title": {
+    "explanation": "Heading of the notice on the Plugins page after the till installed an urgent safety fix for a payment plugin by itself.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.waiting_line": {
+    "explanation": "One line of that notice: first %s is the plugin's name, second %s the version that waits. The reason for the fix and why it waits follow as separate sentences.\n\nPlaceholders:\n- %s: the plugin name\n- %s: the version that waits",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.waiting_title": {
+    "explanation": "Heading of the notice on the Plugins page while an urgent safety fix for a payment plugin is not installed yet.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.why.failed": {
+    "explanation": "Why an urgent payment update is not installed: the till tried it, it did not run, and the old version is in use again.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.why.manager": {
+    "explanation": "Why an urgent payment update waits: the till could not confirm that the release may install without a person, or the plugin came from a file.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.why.payment_open": {
+    "explanation": "Why an urgent payment update waits: a payment with an unknown result must be checked by a manager before the plugin is replaced.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.why.permissions": {
+    "explanation": "Why an urgent payment update waits: it wants a permission the installed version does not have.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.why.quiet": {
+    "explanation": "Why an urgent payment update waits: the till tried to switch it in by itself, but the switch took too long or failed several times, so it put the earlier version back and leaves the update to a manager.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.why.retry": {
+    "explanation": "Why an urgent payment update is not installed yet: for example no internet. Update is the button on the plugin's card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.why.rolled_back": {
+    "explanation": "Why an urgent payment update is not installed: a manager rolled it back.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.why.sale_open": {
+    "explanation": "Why an urgent payment update is not installed yet. Nothing to do.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.why.stuck": {
+    "explanation": "Why an urgent payment update waits: the switch to the new version did not end within 30 seconds, so the till keeps holding requests back until it is restarted. After the restart the till checks the plugin and keeps the new version if it is healthy, otherwise it goes back to the earlier one.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.urgent.why.till_too_old": {
+    "explanation": "Why an urgent payment update waits.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.error.plugin_stuck": {
+    "explanation": "Sale screen refusal when an urgent payment plugin switch has kept the till's requests on hold for 30 seconds and did not end (for example a restore that hangs). Nothing the cashier did ran. Restarting the till finishes or undoes the switch.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.error.plugin_updating": {
+    "explanation": "Sale screen alert: a request waited for an urgent payment plugin fix to switch in, and the switch was still running, so the request did not run. The cashier tries again in a few seconds.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.notice.plugin_updating": {
+    "explanation": "Sale screen alert while a request waits for an urgent payment plugin fix to switch in (shown after 2 seconds of waiting). The request goes on by itself when the switch is done.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "status.plugin_urgent_waiting": {
+    "explanation": "Status bar chip, seen by managers: an urgent safety fix for a payment plugin cannot install by itself and needs a manager. Opens the Plugins page.",
+    "flags": "max-length:40",
     "labels": [],
     "lines": [
       "main"
