@@ -132,9 +132,9 @@ class Workflow(unittest.TestCase):
         self.assertEqual(len(names), 5)  # upload + verify + two publish downloads + record
         for n in names:
             self.assertEqual(n, "bundle-${{ needs.validate.outputs.tag }}")
-        # group + 4 env bindings + the run title (display only, never executed;
+        # group + 5 env bindings + the run title (display only, never executed;
         # refresh-bundles matches on it, ut-docs#6114)
-        self.assertEqual(self.text.count("inputs.locale"), 6)
+        self.assertEqual(self.text.count("inputs.locale"), 7)
         self.assertRegex(self.text, r"(?m)^run-name: publish-bundle \$\{\{ inputs\.locale \}\} \$\{\{ inputs\.channel \}\}$")
         self.assertNotIn("github.event.inputs", self.text)  # the same raw input under another name
         for block in run_blocks(self.text):
@@ -145,8 +145,10 @@ class Workflow(unittest.TestCase):
         for name, job in self.jobs.items():
             perms = re.search(r"\n    permissions:\n((?:      .*\n)+)", job)
             self.assertIsNotNone(perms, f"{name} has no job-level permissions")
-            # ut-docs#7499: only the ledger-record job may write, and only contents
-            self.assertEqual(perms.group(1).strip(), "contents: write" if name == "record" else "contents: read", name)
+            # ut-docs#6442: no job writes anything to git. The build job also
+            # reads the live count from an earlier run's artifact.
+            got = [l.split("#")[0].strip() for l in perms.group(1).strip().splitlines()]
+            self.assertEqual(got, ["contents: read", "actions: read"] if name == "build" else ["contents: read"], name)
 
     def test_main_only_and_github_hosted(self):
         for name, job in self.jobs.items():
@@ -247,16 +249,30 @@ class Workflow(unittest.TestCase):
             self.assertNotIn(banned, rec.replace("tools/bundle_ledger.py", ""), banned)
         self.assertIn("sha256sum -c", rec)
         self.assertIn("needs.build.outputs.report_sha256", rec)
-        holders = [s for s in self.steps("record") if "github.token" in s]
-        self.assertEqual(len(holders), 1)
-        self.assertIn("git push", holders[0])
-        self.assertEqual(rec.count("github.token"), 1)
-        ledger = [s for s in self.steps("record") if "tools/bundle_ledger.py" in s]
-        self.assertEqual(len(ledger), 1)
-        self.assertNotIn("github.token", ledger[0])
-        self.assertNotIn("GH_TOKEN", ledger[0])
+        # ut-docs#6442: the entry is this run's artifact, never a commit.
+        for banned in ("github.token", "GH_TOKEN", "git push", "git commit"):
+            self.assertNotIn(banned, rec)
+        steps = self.steps("record")
+        i = next(n for n, s in enumerate(steps) if "tools/bundle_ledger.py record" in s)
+        up = steps[i + 1]
+        self.assertIn("actions/upload-artifact@", up)
+        self.assertIn("name: live-bundle-${{ needs.validate.outputs.tag }}-${{ inputs.channel }}\n", up)
+        self.assertIn("path: live-bundles/${{ needs.validate.outputs.tag }}.json\n", up)
+        self.assertIn("if-no-files-found: error", up)
+        self.assertIn("retention-days: 90", up)
+        self.assertEqual(self.text.count("name: live-bundle-"), 1)  # no other job can make one
         self.assertIn("persist-credentials: false", rec)
-        self.assertIn('git add "live-bundles/${TAG}.json"', holders[0])
+
+    def test_build_reads_the_live_count_before_it_builds(self):
+        steps = self.steps("build")
+        i = next(n for n, s in enumerate(steps) if "tools/bundle_ledger.py fetch" in s)
+        self.assertLess(i, next(n for n, s in enumerate(steps) if "tools/build_bundle.py" in s))
+        self.assertIn('--locale "$LOCALE" --channel "$CHANNEL"', steps[i])
+        self.assertIn("GH_TOKEN: ${{ github.token }}", steps[i])
+        self.assertNotIn("secrets.", steps[i])
+        self.assertNotIn("|| true", steps[i])
+        self.assertNotIn("continue-on-error", self.text)
+        self.assertEqual(self.text.count("github.token"), 1)
 
     def test_build_measures_the_floor_on_the_requested_channel(self):
         step = [s for s in self.steps("build") if "tools/build_bundle.py" in s][0]

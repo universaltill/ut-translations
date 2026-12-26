@@ -148,11 +148,9 @@ class CiCanRunOnTheBotBranch(unittest.TestCase):
 class CodeownersVsSyncPaths(unittest.TestCase):
     def test_sync_owned_data_paths_need_no_code_owner(self):
         owners = read(os.path.join(ROOT, ".github", "CODEOWNERS"))
-        rules = [l.split()[0] for l in owners.splitlines() if l.strip() and not l.startswith("#")]
-        # A code-owner review on these would stop the auto-merge ever
-        # completing. The sync job and the path gate guard them instead.
-        self.assertNotIn("/meta/", rules)
-        self.assertNotIn("/*/en.json", rules)
+        # Only rules that name an owner. That the sync's own files have none
+        # (or auto-merge never completes) is tests/test_codeowners.py.
+        rules = [l.split()[0] for l in owners.splitlines() if not l.startswith("#") and len(l.split()) > 1]
         # ...while everything that can carry code stays owned.
         for p in ("/tools/sync_english.py", "/.github/workflows/sync-english.yml", "/config/",
                   "/.github/CODEOWNERS", "/scripts/", "/.github/", "/tools/", "/tests/"):
@@ -184,7 +182,7 @@ class PathsCheckAndBotAllowance(unittest.TestCase):
         guard = read(os.path.join(ROOT, "scripts", "ci", "guard-commit-attribution.sh"))
         self.assertIn('"${GITHUB_EVENT_NAME:-}" = "workflow_dispatch"', guard)
         self.assertIn('"${ALLOW_ACTIONS_BOT:-}" = "true"', guard)
-        self.assertIn('"${GITHUB_REF:-}" = "refs/heads/sync/english"', guard)
+        self.assertIn("refs/heads/sync/english | refs/heads/weblate/pr | refs/heads/bot/published-locales) bot_ok=1", guard)
         self.assertIn('"${GITHUB_ACTOR:-}" = "github-actions[bot]"', guard)
 
 

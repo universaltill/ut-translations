@@ -49,6 +49,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_bundle  # noqa: E402
 import bundle_checks  # noqa: E402
 import i18n_map  # noqa: E402
+import sync_english  # noqa: E402
 import surfaces as surfaces_mod  # noqa: E402
 from provision_weblate import _RefuseRedirects  # noqa: E402
 
@@ -505,6 +506,56 @@ def write(repo, doc, files, previous):
     return changed
 
 
+def _git(repo, *args):
+    """stdout bytes, or None when git fails (no such ref or path)."""
+    r = subprocess.run(["git", "-C", repo, *args], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    return r.stdout if r.returncode == 0 else None
+
+
+# What the bot's pull request may carry. It merges by itself, so this is the
+# `paths` gate of bot/published-locales (test.yml).
+_PUBLISHED_PATH_RE = re.compile(r"\Apublished/(?:[a-z0-9][a-z0-9-]*/)*[A-Za-z0-9_@-]+\.json\Z")
+
+
+def check_paths(raw):
+    """Problems with `git diff --raw -z --no-renames` output: every entry must
+    be a regular-file add/modify/delete of published/**/*.json."""
+    paths, problems = sync_english.parse_raw(raw)
+    problems += [f"{p!r} is not published/**/*.json" for p in paths if not _PUBLISHED_PATH_RE.match(p)]
+    if not paths and not problems:
+        problems = ["no changed paths"]
+    return problems
+
+
+def pr_current(repo, ref, main_ref):
+    """True when `ref` (the open pull request's branch) already holds the
+    published/ tree on disk, timestamps aside, and changes nothing else. A
+    push would then only restart its checks (ut-docs#6442)."""
+    outside = _git(repo, "diff", "--name-only", f"{main_ref}...{ref}", "--", ".", f":!{PUBLISHED}")
+    names = _git(repo, "ls-tree", "-r", "-z", "--name-only", ref, "--", PUBLISHED)
+    if outside is None or outside.strip() or names is None:
+        return False
+    theirs = {n for n in names.decode().split("\0") if n}
+    ours = {os.path.relpath(os.path.join(d, f), repo).replace(os.sep, "/")
+            for d, _, fs in os.walk(os.path.join(repo, PUBLISHED)) for f in fs}
+    if theirs != ours:
+        return False
+    for rel in ours:
+        with open(os.path.join(repo, rel), "rb") as f:
+            mine = f.read()
+        other = _git(repo, "show", f"{ref}:{rel}")
+        if mine == other:
+            continue
+        if rel != f"{PUBLISHED}/locales.json":
+            return False
+        try:
+            if not same_content(json.loads(mine), json.loads(other)):
+                return False
+        except (TypeError, ValueError, AttributeError):
+            return False  # not a list this tool wrote
+    return True
+
+
 def check(repo, surfaces_file=None, allow_removed_english=False):
     """Offline validation of the committed published/ tree -> list of problems.
 
@@ -578,9 +629,21 @@ def main(argv=None):
     ap.add_argument("--surfaces-file", help="alternative surfaces.json (dry-run aid)")
     ap.add_argument("--dry-run", action="store_true", help="print the summary, write nothing")
     ap.add_argument("--check", action="store_true", help="validate the committed published/ tree offline")
+    ap.add_argument("--pr-current", metavar="REF", help="does this branch already hold the published/ tree on disk?")
+    ap.add_argument("--main-ref", default="origin/main", help="what --pr-current's branch is based on")
+    ap.add_argument("--check-paths", action="store_true",
+                    help="stdin is `git diff --raw -z --no-renames`; exit 1 unless only published/**/*.json changed")
     a = ap.parse_args(argv)
     repo = os.path.abspath(a.repo)
     try:
+        if a.check_paths:
+            problems = check_paths(sys.stdin.buffer.read().decode("utf-8", "surrogateescape"))
+            for p in problems:
+                print(f"refused: {p}", file=sys.stderr)
+            return 1 if problems else 0
+        if a.pr_current:
+            print("true" if pr_current(repo, a.pr_current, a.main_ref) else "false")
+            return 0
         if a.check:
             problems = check(repo, a.surfaces_file)
             for p in problems:

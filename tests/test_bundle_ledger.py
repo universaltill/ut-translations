@@ -9,6 +9,7 @@ import os
 import sys
 import tempfile
 import unittest
+import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -186,9 +187,185 @@ class Ledger(unittest.TestCase):
                 os.environ["GITHUB_OUTPUT"] = old
 
 
+MAIN = "c" * 40
+OLD = "b" * 40
+
+
+class FakeGitHub:
+    """The five reads `fetch` makes. Every field can be bent by a test."""
+
+    def __init__(self, tag="de", channel="stable"):
+        self.name = f"live-bundle-{tag}-{channel}"
+        self.artifacts, self.runs, self.zips = [], {}, {}
+        self.compare = {OLD: "ahead", MAIN: "identical"}
+
+    def add(self, run_id, doc, created="2026-12-26T10:00:00Z", member="de.json", expired=False, sha=OLD, **run):
+        aid = run_id * 10
+        self.artifacts.append({"id": aid, "name": self.name, "created_at": created, "expired": expired,
+                               "size_in_bytes": 500, "workflow_run": {"id": run_id}})
+        self.runs[run_id] = {"id": run_id, "path": ".github/workflows/publish-bundle.yml", "event": "workflow_dispatch",
+                             "head_branch": "main", "head_sha": sha,
+                             "head_repository": {"full_name": "o/r"}, **run}
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr(member, doc if isinstance(doc, str) else json.dumps(doc))
+        self.zips[aid] = buf.getvalue()
+
+    def json(self, path):
+        if path.startswith("repos/o/r/actions/artifacts?"):
+            q = dict(p.split("=") for p in path.split("?")[1].split("&"))
+            assert q["name"] == self.name, path
+            n, page = int(q["per_page"]), int(q.get("page", 1))
+            return {"total_count": len(self.artifacts), "artifacts": self.artifacts[n * (page - 1):n * page]}
+        if path == "repos/o/r/git/ref/heads/main":
+            return {"object": {"sha": MAIN}}
+        if path.startswith("repos/o/r/actions/runs/"):
+            return self.runs[int(path.rsplit("/", 1)[1])]
+        if path.startswith("repos/o/r/compare/"):
+            base, head = path.rsplit("/", 1)[1].split("...")
+            assert head == MAIN
+            return {"status": self.compare.get(base, "diverged")}
+        raise AssertionError(path)
+
+    def bytes(self, path):
+        return self.zips[int(path.split("/")[-2])]
+
+
+def ledger_doc(approved=3890, version="2.20261224.6834", run_id=5, tag="de", channel="stable"):
+    return {"schema": 1, "plugin_id": f"com.universaltill.language-{tag}", "locale": tag,
+            "channels": {channel: {"version": version, "approved_count": approved, "key_count": 6218,
+                                   "source_commit": "a" * 40, "published_at": "2026-12-24T01:53:54Z",
+                                   "run_id": run_id}}}
+
+
+class Fetch(unittest.TestCase):
+    """The build's floor comes from the last publish run's own artifact, which
+    only a run of main's publish-bundle.yml can have made (ut-docs#6442)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.repo = self.tmp.name
+        self.gh = FakeGitHub()
+        self.seed(3729, "2.20261030.4354")
+
+    def seed(self, approved, version):
+        os.makedirs(os.path.join(self.repo, "live-bundles"), exist_ok=True)
+        with open(os.path.join(self.repo, "live-bundles", "de.json"), "w") as f:
+            json.dump(ledger_doc(approved, version, 1), f)
+
+    def fetch(self):
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            changed = bl.fetch(self.repo, self.gh, "o/r", "de", "stable")
+        entry, why = bl.live_entry(self.repo, "de", "stable")
+        self.assertEqual(why, "")
+        return changed, entry["approved_count"], err.getvalue()
+
+    def test_the_last_publish_run_wins_over_the_committed_seed(self):
+        self.gh.add(5, ledger_doc())
+        self.assertEqual(self.fetch()[:2], (True, 3890))
+
+    def test_without_an_artifact_the_committed_seed_stands(self):
+        changed, n, err = self.fetch()
+        self.assertEqual((changed, n), (False, 3729))
+        self.assertIn("no usable", err)
+
+    def test_the_newest_artifact_is_used(self):
+        self.gh.add(4, ledger_doc(3800, "2.20261223.1", 4), created="2026-12-23T10:00:00Z")
+        self.gh.add(6, ledger_doc(3900, "2.20261225.1", 6), created="2026-12-25T10:00:00Z")
+        self.gh.add(5, ledger_doc(3850, "2.20261224.1", 5), created="2026-12-24T10:00:00Z")
+        self.assertEqual(self.fetch()[:2], (True, 3900))
+
+    def test_a_rerun_of_an_old_run_does_not_become_the_newest(self):
+        # "Re-run jobs" uploads again under the old run id, with a new date.
+        self.gh.add(4, ledger_doc(3800, "2.20261223.1", 4), created="2026-12-26T23:00:00Z")
+        self.gh.add(6, ledger_doc(3900, "2.20261225.1", 6), created="2026-12-25T10:00:00Z")
+        self.assertEqual(self.fetch()[:2], (True, 3900))
+
+    def test_every_page_of_artifacts_is_read(self):
+        for run_id in range(1, 101):
+            self.gh.add(run_id, ledger_doc(100 + run_id, "2.20261223.1", run_id), expired=True)
+        self.gh.add(101, ledger_doc(3900, "2.20261225.1", 101))
+        self.assertEqual(self.fetch()[:2], (True, 3900))
+
+    def test_a_newer_committed_entry_is_kept(self):
+        self.seed(4000, "2.20261226.1")
+        self.gh.add(5, ledger_doc())
+        self.assertEqual(self.fetch()[:2], (False, 4000))
+
+    def test_an_artifact_of_any_other_run_is_ignored(self):
+        cases = {
+            "another workflow": {"path": ".github/workflows/evil.yml"},
+            "a pull request (a fork may call its branch main)": {"event": "pull_request"},
+            "a push": {"event": "push"},
+            "another branch": {"head_branch": "weblate/translations"},
+            "another repository": {"head_repository": {"full_name": "evil/r"}},
+            "a deleted repository": {"head_repository": None},
+            # a tag called `main` has head_branch "main" too
+            "a commit that is not on main": {"sha": "e" * 40},
+        }
+        for name, bend in cases.items():
+            self.gh = FakeGitHub()
+            self.gh.add(5, ledger_doc(1), **bend)
+            changed, n, err = self.fetch()
+            self.assertEqual((changed, n), (False, 3729), name)
+            self.assertIn("ignored", err, name)
+
+    def test_a_forged_newer_artifact_does_not_hide_the_real_one(self):
+        self.gh.add(5, ledger_doc())
+        self.gh.add(9, ledger_doc(1, "2.20261226.9", 9), created="2026-12-26T23:00:00Z", event="push")
+        self.assertEqual(self.fetch()[:2], (True, 3890))
+
+    def test_expired_artifacts_are_skipped(self):
+        self.gh.add(5, ledger_doc(), expired=True)
+        self.assertEqual(self.fetch()[:2], (False, 3729))
+
+    def test_a_trusted_run_with_a_bad_entry_stops_the_build(self):
+        for name, args in {"bad json": ("{nope", {}), "other language": (ledger_doc(tag="pt"), {}),
+                           "other run": (ledger_doc(run_id=77), {}), "other channel": (ledger_doc(channel="beta"), {}),
+                           "no count": (ledger_doc(approved=0), {}),
+                           "other member": (ledger_doc(), {"member": "../de.json"})}.items():
+            self.gh = FakeGitHub()
+            self.gh.add(5, args[0], **args[1])
+            with self.assertRaises(bl.LedgerError, msg=name):
+                self.fetch()
+
+    def test_other_channels_of_the_seed_are_kept(self):
+        path = os.path.join(self.repo, "live-bundles", "de.json")
+        doc = ledger_doc(3729, "2.20261030.4354", 1)
+        doc["channels"]["beta"] = dict(doc["channels"]["stable"], approved_count=12)
+        with open(path, "w") as f:
+            json.dump(doc, f)
+        self.gh.add(5, ledger_doc())
+        self.fetch()
+        self.assertEqual(bl.live_entry(self.repo, "de", "beta")[0]["approved_count"], 12)
+
+    def test_cli_asks_github_only_for_a_language_with_a_floor(self):
+        os.makedirs(os.path.join(self.repo, "config"))
+        with open(os.path.join(ROOT, "config", "bundles.json")) as f, \
+                open(os.path.join(self.repo, "config", "bundles.json"), "w") as g:
+            g.write(f.read())
+        calls = []
+
+        class Boom:
+            def json(self, path):
+                calls.append(path)
+                raise bl.LedgerError("HTTP 500")
+
+        def run(code):
+            with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+                return bl.main(["fetch", "--locale", code, "--channel", "stable", "--repo", self.repo,
+                                "--github-repo", "o/r"], github=Boom())
+        self.assertEqual((run("fr"), calls), (0, []))
+        # GitHub not answering is a failure, never "no live bundle"
+        self.assertEqual(run("de"), 2)
+        self.assertEqual(len(calls), 1)
+
+
 class Seeds(unittest.TestCase):
     def test_seed_entries(self):
-        # live-bundles/ is the real ledger: every publish rewrites it, so pin the
+        # live-bundles/ holds the seeds the floor falls back to when no publish
+        # run's artifact is left (ut-docs#6442). Pin the
         # shape of the seeds, never their numbers or which locales exist yet (a publish on 2026-12-05 moved
         # es from 3997 to 3940 and turned this test red; ut-docs#7841).
         # Every language with a min_coverage needs one: without it the floor

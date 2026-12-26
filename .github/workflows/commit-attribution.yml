@@ -13,7 +13,7 @@ name: commit-attribution
 
 on:
   pull_request:
-  # Dispatched by sync-english on its bot branch (a GITHUB_TOKEN PR starts no
+  # Dispatched by the bot jobs on their own branches (a GITHUB_TOKEN PR starts no
   # pull_request run, ut-docs#4367). Range = origin/main..HEAD of that branch.
   workflow_dispatch:
 
@@ -47,3 +47,33 @@ jobs:
             HEAD_SHA=$(git rev-parse HEAD)
           fi
           git log --format='%H|%ae|%an' "$BASE_SHA..$HEAD_SHA" | bash scripts/ci/guard-commit-attribution.sh
+
+  # GitHub does not count a workflow_dispatch run's checks towards the ruleset
+  # on main, and the bots' pull requests get no other run (ut-docs#6442), so
+  # a dispatched run on a bot branch reports as a commit status, which does count.
+  report:
+    needs: [authors]
+    if: always() && github.event_name == 'workflow_dispatch' && contains(fromJSON('["refs/heads/sync/english", "refs/heads/weblate/pr", "refs/heads/bot/published-locales"]'), github.ref)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # statuses: write to post the result on the tested commit. This job checks
+    # out nothing and runs no code of the repo; the jobs that do are read-only.
+    permissions:
+      statuses: write
+    steps:
+      - name: Report the results as commit statuses
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          AUTHORS: ${{ needs.authors.result }}
+        run: |
+          set -euo pipefail
+          post() {
+            state=failure
+            if [ "$2" = success ]; then state=success; fi
+            gh api --silent -X POST "repos/${REPO}/statuses/${SHA}" -f "state=${state}" -f "context=$1" \
+              -f "description=dispatched run: ${2:-no result}" -f "target_url=${RUN_URL}"
+          }
+          post authors "${AUTHORS}"

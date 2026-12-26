@@ -41,10 +41,11 @@
 #            An empty human output runs neither. Both environments are
 #            limited to main. The token is an environment secret, passed to
 #            the one step that needs it, never echoed.
-#   record   after a successful publish only: writes the new live counts to
-#            live-bundles/<tag>.json (ut-docs#7499), which the next build's
-#            min_coverage floor is measured against. No secret, no
-#            environment; contents: write on this job alone.
+#   record   after a successful publish only: keeps the new live counts as the
+#            run artifact live-bundle-<tag>-<channel> (ut-docs#7499), which
+#            the next build's min_coverage floor is measured against. It
+#            commits nothing: main takes no direct push (ut-docs#6442). No
+#            secret, no environment, contents: read.
 #
 # source_commit (meta/source.json) must be on universal-till main or be a
 # vX.Y.Z tag's commit: GitHub serves a fork's commit by sha through the
@@ -52,7 +53,8 @@
 # before any till code runs (till_verify.require_released_commit).
 #
 # Least privilege: no workflow-level permissions; each job gets contents:
-# read only. GitHub-hosted runners only (public repo).
+# read only, and build also actions: read (the last publish run's live count).
+# GitHub-hosted runners only (public repo).
 
 name: publish-bundle
 # The locale goes in the run's title so refresh-bundles can tell which
@@ -123,6 +125,7 @@ jobs:
     environment: bundle-build
     permissions:
       contents: read
+      actions: read # the last publish run and its live-bundle artifact
     outputs:
       bundle: ${{ steps.build.outputs.bundle }}
       sha256: ${{ steps.build.outputs.sha256 }}
@@ -137,7 +140,7 @@ jobs:
         id: src
         run: |
           set -euo pipefail
-          commit=$(python3 -c 'import json; print(json.load(open("meta/source.json"))["main"]["commit"])')
+          commit=$(python3 -I -c 'import json; print(json.load(open("meta/source.json"))["main"]["commit"])')
           [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::meta/source.json main.commit is not a sha"; exit 1; }
           echo "commit=${commit}" >> "$GITHUB_OUTPUT"
 
@@ -161,6 +164,15 @@ jobs:
           if git -C till tag --points-at "$commit" | grep -Eqx 'v[0-9]+\.[0-9]+\.[0-9]+'; then exit 0; fi
           echo "::error::source_commit $commit is not on universal-till main and no vX.Y.Z tag points at it"
           exit 1
+
+      # The min_coverage floor's live count: the newest artifact that a
+      # publish run of main left, over the committed seed (ut-docs#6442).
+      - name: Live count from the last publish run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOCALE: ${{ inputs.locale }}
+          CHANNEL: ${{ inputs.channel }}
+        run: python3 tools/bundle_ledger.py fetch --locale "$LOCALE" --channel "$CHANNEL"
 
       - name: Build bundle
         id: build
@@ -208,7 +220,7 @@ jobs:
         id: src
         run: |
           set -euo pipefail
-          commit=$(python3 -c 'import json; print(json.load(open("meta/source.json"))["main"]["commit"])')
+          commit=$(python3 -I -c 'import json; print(json.load(open("meta/source.json"))["main"]["commit"])')
           [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::meta/source.json main.commit is not a sha"; exit 1; }
           echo "commit=${commit}" >> "$GITHUB_OUTPUT"
 
@@ -328,18 +340,17 @@ jobs:
           --sha256 "$SHA256" --report-sha256 "$REPORT_SHA256" --locale "$TAG" --channel "$CHANNEL"
 
   record:
-    # After a successful upload + approve, write the new live counts to
-    # live-bundles/<tag>.json (ut-docs#7499): the next build's min_coverage
-    # floor is measured against them. No environment and no marketplace or
-    # Weblate secret; the only credential is the run's GITHUB_TOKEN with
-    # contents: write, on this job alone, given to the push step alone. A dry
-    # run, a refused publish or a failed upload never reaches this job.
+    # After a successful upload + approve, keep the new live counts
+    # (ut-docs#7499) as an artifact of this run: the next build's min_coverage
+    # floor is measured against them. No environment, no secret, no write
+    # permission. A dry run, a refused publish or a failed upload never
+    # reaches this job, so the artifact exists only for a published bundle.
     needs: [validate, build, publish, publish-human]
     if: always() && github.ref == 'refs/heads/main' && inputs.publish && (needs.publish.result == 'success' || needs.publish-human.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -359,28 +370,17 @@ jobs:
           printf '%s  %s\n' "$REPORT_SHA256" dist/report.json | sha256sum -c
 
       - name: Record the live bundle
-        id: record
         env:
           CHANNEL: ${{ inputs.channel }}
           RUN_ID: ${{ github.run_id }}
         run: python3 tools/bundle_ledger.py record --report dist/report.json --channel "$CHANNEL" --run-id "$RUN_ID"
 
-      - name: Commit and push
-        if: steps.record.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.validate.outputs.tag }}
-          VERSION: ${{ needs.build.outputs.version }}
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "live-bundles/${TAG}.json"
-          git commit -m "live bundles: ${TAG} ${VERSION} (ut-docs#7499)"
-          for attempt in 1 2 3; do
-            git pull --rebase --quiet origin main
-            if git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main; then exit 0; fi
-            sleep $((attempt * 5))
-          done
-          echo "::error::could not push the ledger entry"
-          exit 1
+      # tools/bundle_ledger.py fetch reads it by this name. 90 days is the
+      # most GitHub keeps; after that the committed live-bundles/ seed counts.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: live-bundle-${{ needs.validate.outputs.tag }}-${{ inputs.channel }}
+          path: live-bundles/${{ needs.validate.outputs.tag }}.json
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: true # a re-run of this job replaces its own artifact
