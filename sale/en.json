@@ -520,6 +520,7 @@
   "pos.toast.payment_declined_reader_not_foreground": "The card reader screen is not in front. Nothing was charged. Bring the till to the front and try again, or choose another payment method.",
   "pos.toast.payment_declined_reader_not_ready": "The card reader could not start. Nothing was charged. Try again, or choose another payment method. If it keeps happening, ask a manager to check the card reader.",
   "pos.toast.payment_declined_reader_offline": "The card reader is not connected. Nothing was charged. Check that it is on and online, or choose another payment method.",
+  "pos.toast.payment_failed_not_charged": "The payment did not go through. Nothing was charged. Try again or choose another payment method.",
   "pos.toast.payment_failed_on_reader": "The payment did not go through on the card machine. Try again or choose another payment method.",
   "pos.toast.payment_insufficient": "Amount received does not cover the sale total",
   "pos.toast.payment_journal_unavailable": "This till could not record the card payment safely, so it was not taken. Nothing was charged. Try again, or use another method.",

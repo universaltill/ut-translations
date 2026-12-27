@@ -535,6 +535,22 @@
       "main"
     ]
   },
+  "backoffice.problems.currency_decimals.next": {
+    "explanation": "Back office, Recent problems card: next step when older amounts can show too large or too small. The owner must contact support before correcting prices or restoring a backup.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.problems.currency_decimals.reason": {
+    "explanation": "Back office, Recent problems card: plain reason when the number of decimals this till uses for its currency (for example the Rwandan franc) does not fit older sales, so their amounts and older prices show wrong: a hundred times too large where the currency lost its decimals, ten times too small where it went from two to three (for example the Kuwaiti dinar). The till changed nothing by itself.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "backoffice.problems.details": {
     "explanation": "Back office, Recent problems card: summary of the expandable section holding the full raw log lines of a problem.",
     "flags": "",

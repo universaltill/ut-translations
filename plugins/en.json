@@ -168,6 +168,7 @@
   "plugins.install.error.invalid_request": "The install request was invalid.",
   "plugins.install.error.needs_plan": "Report plugins need the Local Plus plan or above.",
   "plugins.install.error.network": "Network error",
+  "plugins.install.error.no_newer": "The marketplace has no newer version of this plugin for this till. The version you have stays installed.",
   "plugins.install.error.not_entitled": "This plugin needs approval before it can be installed — ask your merchant manager to approve it in the marketplace portal.",
   "plugins.install.error.not_found": "The selected plugin was not found in the catalog.",
   "plugins.install.error.not_registered": "This till isn't registered with Universal Till, so it can't download plugins. Selling is not affected.",
