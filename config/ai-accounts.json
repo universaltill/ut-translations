@@ -4,7 +4,8 @@
     "bot-universal-till-ai-reviewer-codex": {
       "model": "codex",
       "role": "reviewer",
-      "note": "Weblate bot (user id 12). Reviews and approves; never approves legal keys (a human-reviewers member does). The model label is the family; a future translator account must name a different model (ut-docs#4366)."
+      "legal_second_read_locales": ["de"],
+      "note": "Weblate bot (user id 12). Reviews and approves; its approval alone never publishes a legal key (a human-reviewers member does it; in German it is the second read beside the Fable reviewer). The model label is the family; a future translator account must name a different model (ut-docs#4366)."
     },
     "bot-universal-till-ai-reviewer-gemini": {
       "model": "gemini",
@@ -12,6 +13,13 @@
       "keychain": "weblate-gemini-reviewer",
       "token_env": "WEBLATE_GEMINI_REVIEWER_TOKEN",
       "note": "Weblate bot for the Gemini reviewer (ut-docs#5532, owner-approved 2026-11-04). A third family beside claude and codex. Reviews and approves strings written by another family; never approves legal, money, tax or receipt keys (a human does); can only escalate, never edits text. The Weblate user must be created before it is used; its token is Keychain weblate-gemini-reviewer."
+    },
+    "bot-universal-till-ai-reviewer-fable": {
+      "model": "claude-fable",
+      "role": "reviewer",
+      "person_list_locales": ["de"],
+      "token_env": "WEBLATE_FABLE_REVIEWER_TOKEN",
+      "note": "Weblate bot for Claude Fable. An AI review, never a person's: owner's order of 2026-12-26 for German (ADR-0160 section 4, amendment). There it may approve the texts that otherwise need a person, and legal texts after a second read by an account with legal_second_read_locales. Counts in no other language. It never writes a text. The Weblate user must be created before it is used; its token comes only from the environment variable named here."
     },
     "bot-universal-till-bootstrap-approver": {
       "model": "owner-bootstrap",

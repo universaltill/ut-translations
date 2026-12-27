@@ -28,6 +28,17 @@ class AIAccountsConfig(unittest.TestCase):
         self.assertIsNotNone(a)
         self.assertEqual(a.get("role"), "reviewer")
 
+    def test_fable_reviewer_is_an_ai_account_with_its_own_token_for_german_only(self):
+        a = accounts().get("bot-universal-till-ai-reviewer-fable") or {}
+        self.assertEqual((a.get("model"), a.get("role"), a.get("person_list_locales")), ("claude-fable", "reviewer", ["de"]))
+        others = [x.get("token_env") for n, x in accounts().items() if n != "bot-universal-till-ai-reviewer-fable"]
+        self.assertTrue(a.get("token_env"))
+        self.assertNotIn(a["token_env"], others + ["WEBLATE_REVIEWER_TOKEN", "WEBLATE_TOKEN"])
+
+    def test_no_other_account_has_the_order(self):
+        self.assertEqual([n for n, a in accounts().items() if a.get("person_list_locales")],
+                         ["bot-universal-till-ai-reviewer-fable"])
+
     def test_every_account_names_a_model_and_a_known_role(self):
         for name, a in accounts().items():
             self.assertTrue(a.get("model"), name)

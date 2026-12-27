@@ -18,8 +18,10 @@ Italian.
 Rules the code enforces:
   * only state 20 is ever sent (patch_body refuses anything else);
   * an approved unit (>= 30) is never touched;
-  * `legal`-labelled strings (meta) are never written: they go to a human
-    legal-review sheet instead;
+  * `legal`-labelled strings (meta) are never written: they go to a
+    legal-review sheet instead. --legal-reviewed FILE names those whose legal
+    review is done ({component: {key: text}}): only exactly that text is
+    written, waiting like any other;
   * idempotent: identical text in state 20 is left alone; a unit that already
     holds different text is kept unless --overwrite.
 
@@ -113,14 +115,14 @@ def is_legal_key(comp, key, meta):
     return "legal" in ((meta.get((comp, key)) or {}).get("labels") or [])
 
 
-def validate_map(comp, tr, english, meta, require_all=None, script="Latn", same=()):
+def validate_map(comp, tr, english, meta, require_all=None, script="Latn", same=(), legal_ok=None):
     """-> [(key, kind, detail)] for one component's merged translation map."""
     out = []
     for k, v in tr.items():
         if k not in english:
             out.append((k, "unknown_key", "not in en.json"))
             continue
-        if is_legal_key(comp, k, meta):
+        if is_legal_key(comp, k, meta) and (legal_ok or {}).get(comp, {}).get(k) != v:
             out.append((k, "legal", "legal strings go to the legal-review sheet, not Weblate"))
             continue
         bad = problems(english[k], v, meta.get((comp, k)), script, f"{comp}:{k}" in same)
@@ -131,7 +133,7 @@ def validate_map(comp, tr, english, meta, require_all=None, script="Latn", same=
     return out
 
 
-def upload_component(client, comp, locale, tr, meta, dry_run=False, overwrite=False, script="Latn", note=None, same=()):
+def upload_component(client, comp, locale, tr, meta, dry_run=False, overwrite=False, script="Latn", note=None, same=(), legal_ok=None):
     stats = {"written": 0, "unchanged": 0, "skipped_approved": 0, "skipped_legal": 0,
              "skipped_differs": 0, "rejected": [], "failed": [], "commented": 0}
     units = client.list(f"/api/translations/{PROJECT}/{comp}/{locale}/units/?page_size=1000") or []
@@ -145,8 +147,9 @@ def upload_component(client, comp, locale, tr, meta, dry_run=False, overwrite=Fa
         if state >= APPROVED:
             stats["skipped_approved"] += 1
             continue
-        if is_legal_key(comp, key, meta) or any((l.get("name") if isinstance(l, dict) else l) == "legal"
-                                                for l in u.get("labels") or []):
+        legal = is_legal_key(comp, key, meta) or any((l.get("name") if isinstance(l, dict) else l) == "legal"
+                                                     for l in u.get("labels") or [])
+        if legal and (legal_ok or {}).get(comp, {}).get(key) != tr[key]:
             stats["skipped_legal"] += 1
             continue
         text = tr[key]
@@ -257,6 +260,13 @@ def cmd_jobs(a):
     print(f"{n} strings in jobs under {a.dir}")
 
 
+def load_legal_ok(a):
+    if not a.legal_reviewed:
+        return {}
+    with open(a.legal_reviewed, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def cmd_validate(a, quiet=False):
     meta = load_meta()
     bad_total = 0
@@ -270,7 +280,8 @@ def cmd_validate(a, quiet=False):
             req = {k for k in en if not is_legal_key(comp, k, meta)}
             if a.skip_dir:
                 req -= set(read_dir(a.skip_dir, comp))
-        probs = validate_map(comp, tr, en, meta, req, script=script_of(a.locale), same=load_same(a.locale))
+        probs = validate_map(comp, tr, en, meta, req, script=script_of(a.locale), same=load_same(a.locale),
+                             legal_ok=load_legal_ok(a))
         bad_total += len(probs)
         print(f"{comp}: {len(tr)} strings, {len(probs)} problems")
         for k, kind, detail in probs[:a.show]:
@@ -301,7 +312,8 @@ def cmd_upload(a):
         tr = read_dir(a.dir, comp)
         if not tr:
             continue
-        s = upload_component(c, comp, a.locale, tr, meta, a.dry_run, a.overwrite, script=script_of(a.locale), note=a.note, same=load_same(a.locale))
+        s = upload_component(c, comp, a.locale, tr, meta, a.dry_run, a.overwrite, script=script_of(a.locale), note=a.note, same=load_same(a.locale),
+                             legal_ok=load_legal_ok(a))
         rej += [(comp, r) for r in s["rejected"]]
         print(comp, {k: (len(v) if isinstance(v, list) else v) for k, v in s.items()}, flush=True)
         for k, v in s.items():
@@ -340,6 +352,7 @@ def main(argv=None):
     p.add_argument("--require-all", action="store_true", help="validate: every non-legal key must be present")
     p.add_argument("--overwrite", action="store_true")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--legal-reviewed", metavar="FILE", help="legal texts whose legal review is done")
     p.add_argument("--note", help="upload: unit comment to add on each written string")
     p.add_argument("--weblate-url", default=os.environ.get("WEBLATE_URL", bulk_locale.WEBLATE_URL))
     a = p.parse_args(argv)

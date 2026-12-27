@@ -127,7 +127,7 @@ def reviewer_keychain(account, accounts):
 
 def reviewer_env(account, accounts):
     acc = accounts.get(account) or {}
-    if acc.get("keychain"):
+    if acc.get("keychain") or acc.get("token_env"):
         return acc.get("token_env") or "(none: Keychain only)"
     return "WEBLATE_REVIEWER_TOKEN"
 
@@ -136,8 +136,11 @@ def reviewer_token(account, accounts):
     """The Weblate token to write as `account`. An account with its own
     "keychain" entry never takes the generic WEBLATE_REVIEWER_TOKEN (that is
     the Claude reviewer's: it would write as the wrong user while the audit
-    names this account); it reads its Keychain item or its "token_env"."""
+    names this account); it reads its Keychain item or its "token_env". An
+    account with only a "token_env" reads nothing else."""
     acc = accounts.get(account) or {}
+    if acc.get("token_env") and not acc.get("keychain"):
+        return os.environ.get(acc["token_env"], "").strip() or None
     if isinstance(acc.get("keychain"), str) and acc["keychain"]:
         env = acc.get("token_env")
         return secret(acc["keychain"], *([env] if isinstance(env, str) and env else []))
@@ -220,6 +223,18 @@ def ai_reviewed(author, approver, accounts):
     return review_checks.family(acc.get("model")) != review_checks.family(model_of(author, accounts))
 
 
+def may_decide(account, accounts, lang, reason):
+    """The owner's order (ADR-0160 section 4, amendment of 2026-12-26): in the
+    named languages this AI account decides texts that otherwise need a
+    person. "legal_second_read_locales" covers legal texts only, and the
+    publish gate counts it only together with the final approval."""
+    acc = accounts.get(account) or {}
+    legal = (reason or "").startswith(("component ", "legal key"))
+    fable = "fable" in str(acc.get("model")).lower()  # the order names this model, no other
+    return (fable and lang in (acc.get("person_list_locales") or ())) or (
+        legal and lang in (acc.get("legal_second_read_locales") or ()))
+
+
 def audit_key(unit, src_sha, tgt_sha, prompt_version=review_prompt.PROMPT_VERSION):
     return f"{unit}:{src_sha}:{tgt_sha}:{prompt_version}"
 
@@ -290,6 +305,12 @@ def export(args):
     script = review_checks.script_for(lang, args.repo)
     include = set(args.include_reviewed_by or [])
     done = set() if args.re_review else prior_written(args.logs_root)
+    only = None
+    if args.list:
+        only = load_json(args.list)
+        if isinstance(only, dict):  # the shape upload_translations.py --legal-reviewed reads
+            only = [{"component": c, "key": k} for c, keys in only.items() for k in keys]
+        only = {(e["component"], e["key"]) for e in only if args.part in (None, e.get("part"))}
     records, approved_seen = [], []
     bots = {}
 
@@ -332,10 +353,12 @@ def export(args):
             text, author, approver = parties(history.get(u.get("id"), []))
             if len(target) == 1 and text != target[0]:
                 author = approver = None  # the history doesn't cover the current text (gate: no_history)
+            if only is not None and (comp, key) not in only:
+                continue
             m = meta.get(key) or {}
             human = review_checks.needs_human(key, comp, m, set(labels(u)), "\n".join(source))
             if approver and approver not in accounts and state >= APPROVED and not is_bot(approver):
-                if not human:
+                if not human or args.for_account:
                     continue  # a human approval counts as reviewed
             elif ai_reviewed(author, approver, accounts) and approver not in include:
                 continue
@@ -348,6 +371,8 @@ def export(args):
             rec["checks"] = review_checks.check_unit(rec, lang, m, glossary, plural_number, script)
             rec["checks"]["scans"] = "skipped" if comp in surface_comps else "pending"  # till scans: till only
             rec["needs_human"] = human
+            if human and args.for_account:
+                rec["reviewer_may"] = may_decide(args.for_account, accounts, lang, human)
             records.append(rec)
             if args.limit and len(records) >= args.limit:
                 break
@@ -407,7 +432,7 @@ def plan(out, doc, surf=None):
     decided, pending = [], {}
     for u in doc["units"]:
         bad = review_checks.failed(u["checks"])
-        if u.get("needs_human"):
+        if u.get("needs_human") and not u.get("reviewer_may"):
             decided.append({**u, "verdict": "needs-human", "reasons": ["legal"] + bad})
         elif bad:
             decided.append({**u, "verdict": "needs-fix", "reasons": bad})
@@ -559,13 +584,15 @@ def run_refusals(args, accounts, token, models):
             elif review_checks.family(m) != fam:
                 why.append(f"verdicts by {m} can't be recorded under {args.account} (model family "
                            f"{fam}, not {review_checks.family(m)})")
+            elif "fable" in str(acc.get("model")).lower() and "fable" not in m.lower():
+                why.append(f"verdicts by {m} can't be recorded under {args.account}: only a fable model's own")
     return why
 
 
-def final_verdict(u, v, surf=()):
+def final_verdict(u, v, surf=(), may=False):
     """-> (verdict, reasons, correction, note) or None (no verdict)."""
     bad = review_checks.failed(u["checks"])
-    if u.get("needs_human"):
+    if u.get("needs_human") and not may:
         return "needs-human", ["legal"] + bad, None, u["needs_human"]
     if bad:
         corr = v["correction"] if v and v["verdict"] == "needs-fix" else None
@@ -628,7 +655,9 @@ def apply(args):
     run_model =sorted(m for m in models if m)[0] if [m for m in models if m] else DETERMINISTIC
     lines, errors, stopped = [], 0, False
     for u, v, model, intact in work:
-        fv = final_verdict(u, v, surf) if intact else None
+        # asked again from the config: an export for one account gives no other account the right
+        may = may_decide(args.account, accounts, lang, u.get("needs_human"))
+        fv = final_verdict(u, v, surf, may) if intact else None
         verdict, reasons, corr, note = fv if fv else (None, [], None, "")
         line = {"ts": now(), "runner_version": RUNNER_VERSION, "prompt_version": review_prompt.PROMPT_VERSION,
                 "prompt_sha256": review_prompt.prompt_sha256(lang), "reviewer_model": model or run_model,
@@ -689,7 +718,12 @@ def apply(args):
         if u.get("author") == args.account:
             line["action"], line["error"] = "refused", "the reviewer account wrote this text"
             continue
-        if review_checks.family(model_of(u.get("author"), accounts)) == acc_family:
+        same_family = review_checks.family(model_of(u.get("author"), accounts)) == acc_family
+        if same_family and "fable" in model_of(args.account, accounts).lower() and \
+                lang in ((accounts.get(args.account) or {}).get("person_list_locales") or ()):
+            # the order names another model of the family, never the same one
+            same_family = "fable" in model_of(u.get("author"), accounts).lower()
+        if same_family:
             line["action"], line["error"] = "refused", f"author {u.get('author')} is of the reviewer's model family"
             continue
         try:
@@ -808,6 +842,12 @@ def parse(argv):
     e.add_argument("--include-reviewed-by", action="append", metavar="ACCOUNT",
                    help="re-review units this AI reviewer already approved (repeatable)")
     e.add_argument("--re-review", action="store_true", help="ignore earlier audits")
+    e.add_argument("--for-account", metavar="ACCOUNT",
+                   help="the reviewer that will answer: texts the owner's order gives it go to the model too, and "
+                        "whatever a person approved is left out")
+    e.add_argument("--list", metavar="FILE", help="only these texts: a JSON list of {component, key, part}, or "
+                   "{component: {key: text}}")
+    e.add_argument("--part", help="with --list: only this part")
     e.add_argument("--out")
     g = e.add_mutually_exclusive_group(required=True)
     g.add_argument("--till-source", help="universal-till checkout holding meta/source.json's commit (scans)")

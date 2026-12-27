@@ -102,6 +102,26 @@ python3 tools/review_runner.py apply --out .review-logs/<date>-fr
 python3 tools/review_runner.py apply --out .review-logs/<date>-fr --write
 ```
 
+## Fable reviewer (German only, ut-docs#8962)
+
+ADR-0160 section 4, amendment of 2026-12-26. In German (`de`) the account
+`bot-universal-till-ai-reviewer-fable` may approve texts that otherwise need a
+person. Its approvals are AI reviews and never count as a person's.
+
+- `export --for-account <fable account>` sends those texts to the model and
+  leaves out what a person approved. `--list FILE --part A` limits the run.
+- `apply` takes only verdicts by a `fable` model for this account, and writes
+  only with the token in `WEBLATE_FABLE_REVIEWER_TOKEN`.
+- A `legal` text needs two approvals: first the second reader
+  (`legal_second_read_locales`, another model family), then Fable. Otherwise
+  the bundle leaves it out (`legal_needs_second_read`).
+- The verdict file names its own model, and the runner cannot prove that name.
+  So the token must be given only to a session that really runs Fable.
+- `upload_translations.py --legal-reviewed FILE` saves `legal` texts as
+  waiting, only with exactly the text in the file.
+
+The required reviewer of `bundle-publish-human` does not change.
+
 ## Gemini reviewer (third family, ut-docs#5532)
 
 Gemini reviews strings written by Claude, Codex or a local model. Its account

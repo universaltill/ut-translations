@@ -32,7 +32,10 @@ NEW, APPROVE, ACCEPT, CHANGE = bb.A_NEW, bb.A_APPROVE, bb.A_ACCEPT, bb.A_CHANGE
 BOOT = "bot-universal-till-bootstrap-approver"
 ACCOUNTS = {
     "rv-claude": {"model": "claude", "role": "reviewer"},
-    "rv-codex": {"model": "codex", "role": "reviewer"},
+    "rv-codex": {"model": "codex", "role": "reviewer", "legal_second_read_locales": ["de"]},
+    "rv-opus-order": {"model": "claude", "role": "reviewer", "person_list_locales": ["de"]},
+    "rv-fable": {"model": "claude-fable", "role": "reviewer", "person_list_locales": ["de"],
+                 "token_env": "WEBLATE_FABLE_REVIEWER_TOKEN"},
     BOOT: {"model": "owner-bootstrap", "role": "reviewer"},
     "tr-local": {"model": "local-ollama", "role": "translator"},
     "tr-claude": {"model": "claude-opus-5.5", "role": "translator"},
@@ -116,7 +119,7 @@ class RunnerCase(unittest.TestCase):
         self.addCleanup(self.srv.server_close)
         self.addCleanup(self.srv.shutdown)
         for name, team, bot in (("alice", False, False), ("bob", True, False), ("rv-claude", False, True),
-                                ("rv-codex", False, True), (BOOT, False, True), ("tr-local", False, True),
+                                ("rv-codex", False, True), ("rv-fable", False, True), ("rv-opus-order", False, True), (BOOT, False, True), ("tr-local", False, True),
                                 ("tr-claude", False, True)):
             self.fake.add_user(name, team=team, bot=bot)
         env = {"WEBLATE_URL": self.fake.base(), "WEBLATE_REVIEWER_TOKEN": TOKEN, "UTT_NO_KEYCHAIN": "1"}
@@ -481,6 +484,100 @@ class Apply(RunnerCase):
         self.assertEqual(self.apply("--write"), 0, self.stderr)
         self.assertEqual(self.by_key()["pos.total"]["action"], "none")
         self.assertEqual(self.non_get(), [])
+
+
+class PersonList(RunnerCase):
+    """The owner's order of 2026-12-26 (ADR-0160 §4 amendment): German only."""
+    FABLE = "anthropic/claude-fable-5-1"
+
+    def setUp(self):
+        super().setUp()
+        os.environ["WEBLATE_FABLE_REVIEWER_TOKEN"] = TOKEN
+
+    def money(self, lang="de", **kw):
+        return self.unit("pos.tax_rate", "Steuersatz", [(NEW, "tr-claude", "Steuersatz")], source="Rate", lang=lang, **kw)
+
+    def legal(self):
+        return self.unit("receipt.vat", "inkl. MwSt.", [(NEW, "tr-local", "inkl. MwSt.")], area="receipts-and-legal",
+                         lang="de")
+
+    def run_as(self, account, model, *extra, lang="de"):
+        self.fake.actor = account
+        self.export("--for-account", account, *extra, lang=lang)
+        self.verdicts(model=model)
+        return self.apply("--write", "--re-review", account=account)
+
+    def test_fable_approves_a_money_text_under_its_own_account(self):
+        self.money()
+        self.assertEqual(self.run_as("rv-fable", self.FABLE), 0, self.stderr)
+        a = self.by_key()["pos.tax_rate"]
+        self.assertEqual((a["action"], a["account"], a["reviewer_model"]), ("approved", "rv-fable", self.FABLE))
+
+    def test_another_language_still_needs_a_person(self):
+        self.money(lang="fr")
+        self.assertEqual(self.run_as("rv-fable", self.FABLE, lang="fr"), 0, self.stderr)
+        self.assertEqual(self.by_key()["pos.tax_rate"]["verdict"], "needs-human")
+        self.assertEqual(self.non_get(), [])
+
+    def test_another_reviewer_gets_no_money_text(self):
+        self.money()
+        self.assertEqual(self.run_as("rv-codex", "openai/gpt-6-luna"), 0, self.stderr)
+        self.assertEqual(self.by_key()["pos.tax_rate"]["verdict"], "needs-human")
+        self.assertEqual(self.non_get(), [])
+
+    def test_no_other_claude_account_can_use_the_order(self):
+        self.legal()
+        self.assertEqual(self.run_as("rv-opus-order", MODEL), 0, self.stderr)
+        self.assertEqual(self.by_key()["receipt.vat"]["verdict"], "needs-human")
+        self.assertEqual(self.non_get(), [])
+
+    def test_the_fable_account_never_writes_with_another_reviewers_token(self):
+        self.money()
+        del os.environ["WEBLATE_FABLE_REVIEWER_TOKEN"]  # the generic one is still set
+        self.assertEqual(self.run_as("rv-fable", self.FABLE), 2)
+        self.assertEqual(self.non_get(), [])
+
+    def test_an_export_for_fable_gives_no_other_account_the_right(self):
+        self.money()
+        self.export("--for-account", "rv-fable", lang="de")
+        self.verdicts(model="openai/gpt-6-luna")
+        self.assertEqual(self.apply("--write", account="rv-codex"), 0, self.stderr)
+        self.assertEqual(self.non_get(), [])
+
+    def test_a_verdict_by_another_claude_is_never_recorded_as_fable(self):
+        self.money()
+        self.assertEqual(self.run_as("rv-fable", MODEL), 2)
+        self.assertIn("fable", self.stderr)
+        self.assertEqual(self.non_get(), [])
+
+    def test_a_persons_approval_is_not_replaced(self):
+        self.unit("pos.tax_rate", "Steuersatz", [(NEW, "tr-local", "Steuersatz"), (APPROVE, "bob", "Steuersatz")],
+                  source="Rate", lang="de")
+        self.assertEqual(self.run_as("rv-fable", self.FABLE), 0, self.stderr)
+        self.assertEqual(self.non_get(), [])
+
+    def test_second_read_covers_legal_and_fable_can_follow(self):
+        self.legal()
+        self.assertEqual(self.run_as("rv-codex", "openai/gpt-6-luna"), 0, self.stderr)
+        self.assertEqual(self.by_key()["receipt.vat"]["action"], "approved")
+        self.assertEqual(self.run_as("rv-fable", self.FABLE, "--include-reviewed-by", "rv-codex", "--re-review"), 0,
+                         self.stderr)
+        self.assertEqual(self.by_key()["receipt.vat"]["account"], "rv-fable")
+        self.assertEqual(self.by_key()["receipt.vat"]["action"], "approved")
+        gate = bb.Accounts(None, "human-reviewers", ACCOUNTS)
+        history = self.fake.changes[("receipts-and-legal", "de")]
+        self.assertIsNone(bb.review_verdict("inkl. MwSt.", history, True, gate, "de"))
+        self.assertEqual(bb.review_verdict("inkl. MwSt.", history[:-1], True, gate, "de"), "legal_needs_human")
+
+    def test_only_the_named_part_is_exported(self):
+        self.money()
+        self.unit("pos.total", "Summe", [(NEW, "tr-local", "Summe")], lang="de")
+        lst = os.path.join(self.tmp.name, "list.json")
+        with open(lst, "w") as f:
+            json.dump([{"component": "sale", "key": "pos.tax_rate", "part": "A"},
+                       {"component": "sale", "key": "pos.total", "part": "B"}], f)
+        self.export("--for-account", "rv-fable", "--list", lst, "--part", "A", lang="de")
+        self.assertEqual([u["key"] for u in bb.load_json(os.path.join(self.out, "units.json"))["units"]], ["pos.tax_rate"])
 
 
 class Refusals(RunnerCase):
