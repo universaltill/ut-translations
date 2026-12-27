@@ -58,6 +58,8 @@
   "backoffice.problems.copy.title": "Universal Till — problem report",
   "backoffice.problems.copy_show": "Show the text for support",
   "backoffice.problems.count_plural": "{count, plural, one {# time} other {# times}}",
+  "backoffice.problems.currency_decimals.next": "Contact support first. Until then, do not correct prices and do not restore another backup.",
+  "backoffice.problems.currency_decimals.reason": "Older amounts and prices on this till can show wrong, much too large or too small. An old backup was probably restored with an earlier version of the till. Nothing was changed.",
   "backoffice.problems.details": "Show technical details",
   "backoffice.problems.fiscal_signed_no_sale.next": "Open Settings, then Payments, and find it under Signed, no sale. Write down the sale number shown and tell your tax adviser.",
   "backoffice.problems.fiscal_signed_no_sale.reason": "The receipt-signing service (TSE) signed, or may have signed, a sale or refund, but the till could not save it. There is no sale and no receipt.",

@@ -1448,6 +1448,14 @@
       "0.34"
     ]
   },
+  "plugins.install.error.no_newer": {
+    "explanation": "Install-status message when someone installs or updates a plugin and the newest version the marketplace offers this till is older than the installed one. Nothing is changed. Shown on the Plugins page and the plugin store.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.install.error.not_entitled": {
     "explanation": "",
     "flags": "",

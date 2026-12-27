@@ -4353,6 +4353,14 @@
       "main"
     ]
   },
+  "pos.toast.payment_failed_not_charged": {
+    "explanation": "Toast on the cashier till when a card payment was refused or failed and the provider itself confirmed that nothing was charged. It may have failed before it reached a card machine, or on a phone that takes the card itself, so do not name a machine or a reason. The sale stays open.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.toast.payment_failed_on_reader": {
     "explanation": "Toast on the cashier till when the card machine reported that the payment failed for a reason that is not the customer's card (for example a connection problem on the machine). The payment was not completed and the sale stays open. Do not add a promise that nothing was charged: for these reasons the provider has not confirmed it.",
     "flags": "",
