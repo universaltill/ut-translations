@@ -891,6 +891,14 @@
       "main"
     ]
   },
+  "dl.version.file": {
+    "explanation": "Text before the version number of one download, shown under a button whose file is older than the latest version, for example 'Version: 1.2.2'. Ends with a colon and a space; the page appends the number.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "dl.version.prefix": {
     "explanation": "Text before the latest version number on the download page, for example 'Latest version: 1.2.3'. Ends with a colon and a space; the page appends the number.",
     "flags": "",

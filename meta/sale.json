@@ -4757,6 +4757,22 @@
       "main"
     ]
   },
+  "refund.card_instead.button": {
+    "explanation": "Button on the refund screen below 'The card machine could not cancel this payment'. Starts a refund to the card (German: Gutschrift). Also the confirm button of the question that follows.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.card_instead.confirm": {
+    "explanation": "Question before the till sends a refund to the card after the card machine could not cancel the payment. The confirm button says 'Refund to the card'.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.col.refund_qty": {
     "explanation": "",
     "flags": "",
@@ -5022,6 +5038,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "refund.error.void_not_possible": {
+    "explanation": "Error on the refund screen when the till asked the card machine to cancel a card payment of today (German: Storno) and the machine refused. No money moved. The next step, a button below, is a separate refund to the card (German: Gutschrift) for which the customer presents the card.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "refund.fully_refunded": {

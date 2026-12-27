@@ -107,6 +107,7 @@
   "dl.steps": "See the 3 steps",
   "dl.sub": "Free and offline-first. Pick your device — we've guessed the best one for you.",
   "dl.title": "Download Universal Till",
+  "dl.version.file": "Version: ",
   "dl.version.prefix": "Latest version: ",
   "dl.win.d": "Windows 10 or 11, 64-bit.",
   "dl.win.exe": "Windows installer (.exe)",
