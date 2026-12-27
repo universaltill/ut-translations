@@ -194,6 +194,9 @@ class PublishTest(unittest.TestCase):
             self.assertTrue(de["published"], de["surfaces"]["website"])
             self.assertTrue(de["machine_label"])
             self.assertFalse(de["human_reviewed"])
+            # ADR-0177 section 2: true only when a person approved every legal key
+            self.assertFalse(de["legal_approved"])
+            self.assertFalse(de["surfaces"]["website"]["legal_approved"])
             return key in json.loads(files["published/website/de.json"]), de["surfaces"]["website"]["omitted"]
         self.assertTrue(run("a.one", 1, "rv-fable")[0])
         self.assertTrue(run("a.legal", 4, "rv-codex", "rv-fable")[0])

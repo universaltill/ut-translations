@@ -250,7 +250,7 @@ def is_legal(meta):
 # --- one (language, surface) -----------------------------------------------
 
 def translate_surface(client, cfg, comp, wl, en, meta):
-    """-> dict(strings, omitted Counter, review_verified, human_approved)."""
+    """-> dict(strings, omitted Counter, review_verified, human_approved, human_keys)."""
     base = f"/api/translations/{cfg.project}/{comp}/{wl}"
     omitted, strings, defective = Counter(), {}, set()
     units = client.list(f"{base}/units/?q=state%3Aapproved&page_size=1000") or []
@@ -273,7 +273,7 @@ def translate_surface(client, cfg, comp, wl, en, meta):
             for v in history.values():
                 v.sort(key=lambda c: (c.get("timestamp") or "", c.get("id") or 0))
     accounts = PublicAccounts(cfg.ai, cfg.human_reviewers)
-    human = 0
+    human_keys = set()
     for u in approved:
         key = u.get("context")
         if key not in en:
@@ -305,9 +305,9 @@ def translate_surface(client, cfg, comp, wl, en, meta):
             continue
         strings[key] = target
         if approver and accounts.is_human_reviewer(approver):
-            human += 1
-    return {"strings": strings, "omitted": omitted, "review_verified": readable, "human_approved": human,
-            "defective": defective}
+            human_keys.add(key)
+    return {"strings": strings, "omitted": omitted, "review_verified": readable, "human_approved": len(human_keys),
+            "human_keys": human_keys, "defective": defective}
 
 
 def _approver(history, target):
@@ -378,9 +378,11 @@ def compute(repo, cfg, client, previous=None, now=None, source_commit=None):
             legal_keys = sum(1 for k in en if is_legal(meta.get(k) or {}))
             if code == SOURCE:
                 strings, omitted, verified, human, defective = dict(en), Counter(), True, total, set()
+                human_keys = set(en)
             else:
                 r = translate_surface(client, cfg, cfg.surfaces[name]["component"], code, en, meta)
                 strings, omitted, verified, human, defective = r["strings"], r["omitted"], r["review_verified"], r["human_approved"], r["defective"]
+                human_keys = r["human_keys"]
             broken_n = sum(v for k, v in omitted.items() if k.startswith("broken_"))
             # a legal-tier key not shipped is English by design (ADR-0160 s4): outside the
             # coverage denominator and the core test, reported as omitted_legal. A legal key
@@ -403,7 +405,8 @@ def compute(repo, cfg, client, previous=None, now=None, source_commit=None):
             ok = why is None
             entry = {"published": ok, "approved": len(strings), "total": total, "coverage": cov, "core_ok": core_ok,
                      "omitted_broken": broken_n, "omitted_legal": len(legal_out), "omitted": dict(sorted(omitted.items())),
-                     "legal_approved": all(k in strings for k in en if is_legal(meta.get(k) or {})),
+                     # a person approved every legal key (ADR-0177 section 2); an AI approval never sets it
+                     "legal_approved": all(k in human_keys for k in en if is_legal(meta.get(k) or {})),
                      "legal_keys": legal_keys, "review_verified": verified}
             if not ok:
                 entry["reason"] = why
