@@ -42,7 +42,8 @@ token, an account not in config/ai-accounts.json or not a reviewer, the
 bootstrap approver, a verdict model of another family than the account's
 model, or an unknown verdict model. Per unit (skipped, recorded): the
 author is the reviewer account or of the same model family, the text
-changed since export (stale), or the verdict file doesn't match its batch.
+or its state changed since export, or somebody else touched the unit since
+(stale: a person's decision wins), or the verdict file doesn't match its batch.
 Dry run is the default.
 
 Idempotent: an audit key (unit, source sha, target sha, prompt version)
@@ -365,7 +366,8 @@ def export(args):
             rec = {"id": u["id"], "key": key, "component": comp, "lang": lang, "state": state,
                    "source": source, "target": target, "src_sha": sha(source), "tgt_sha": sha(target),
                    "author": author, "approver": approver, "labels": labels(u), "flags": u.get("flags") or "",
-                   "plural_number": plural_number}
+                   "plural_number": plural_number,
+                   "last_change": max((c.get("id") or 0 for c in history.get(u.get("id"), [])), default=0)}
             if audit_key(rec["id"], rec["src_sha"], rec["tgt_sha"]) in done:
                 continue
             rec["checks"] = review_checks.check_unit(rec, lang, m, glossary, plural_number, script)
@@ -534,6 +536,18 @@ class Writer:
         of re-fetches), not throttled or counted; None on 404."""
         return self._send("GET", path, None, write=False)
 
+    def retry(self, read):
+        """A paged read with the same 429 handling."""
+        for _ in range(20):
+            try:
+                return read()
+            except WeblateError as e:
+                if "HTTP 429" not in str(e):
+                    raise
+                m = re.search(r"(\d+)\s*second", str(e))
+                self.sleep(min(int(m.group(1)) if m else 30, 300))
+        raise WeblateError("throttled for too long")
+
     def _send(self, method, path, body, write):
         for _ in range(20):
             if write:
@@ -561,6 +575,29 @@ class Writer:
             return out
         self.streak += write
         raise WeblateError(f"{method} {path}: throttled for too long")
+
+
+def changed_since_export(client, writer, u, fresh, args, generated_at):
+    """Why this unit may not be written: somebody else touched it after the
+    export (a person's "needs editing", approval or comment), or its state is
+    not the exported one. A person's decision always wins (ADR-0160 section 4)."""
+    if (fresh.get("state") or 0) != u["state"]:
+        return f"state is {fresh.get('state')}, was {u['state']} at the export"
+    if "last_change" not in u:
+        return "the export is from an older runner: export again"
+    # a day of margin for the export's own duration and clock differences; the change id decides
+    since = dt.datetime.fromisoformat(generated_at.replace("Z", "+00:00")) - dt.timedelta(days=1)
+    query = urllib.parse.urlencode({"page_size": 1000, "timestamp_after": since.strftime("%Y-%m-%dT%H:%M:%SZ")})
+    path = f"/api/translations/{PROJECT}/{u['component']}/{u['lang']}/changes/?{query}"
+    changes = writer.retry(lambda: client.list(path))
+    if changes is None:
+        raise WeblateError("the change history can't be read: nothing written")
+    for ch in changes:
+        if build_bundle.unit_id(ch.get("unit")) == u["id"] and (ch.get("id") or 0) > u["last_change"]:
+            who = build_bundle.username(ch.get("user"))
+            if who != args.account:
+                return f"changed by {who or 'Weblate'} after the export"
+    return None
 
 
 def run_refusals(args, accounts, token, models):
@@ -727,6 +764,10 @@ def apply(args):
             line["action"], line["error"] = "refused", f"author {u.get('author')} is of the reviewer's model family"
             continue
         try:
+            why = changed_since_export(client, writer, u, fresh, args, doc["generated_at"])
+            if why:
+                line["action"], line["error"] = "stale", why
+                continue
             line["action"] = write_unit(writer, u, fresh, line, args)
             line["written"] = True
             done.add(audit_key(u["id"], u["src_sha"], u["tgt_sha"]))

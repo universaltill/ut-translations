@@ -569,6 +569,39 @@ class PersonList(RunnerCase):
         self.assertIsNone(bb.review_verdict("inkl. MwSt.", history, True, gate, "de"))
         self.assertEqual(bb.review_verdict("inkl. MwSt.", history[:-1], True, gate, "de"), "legal_needs_human")
 
+    def after_the_export(self, account, model, act):
+        """The second reader has approved; `act` happens between this
+        account's export and its apply. -> the writes of that apply."""
+        self.legal()
+        if account == "rv-fable":
+            self.assertEqual(self.run_as("rv-codex", "openai/gpt-6-luna"), 0, self.stderr)
+        self.fake.actor = account
+        self.export("--for-account", account, "--include-reviewed-by", "rv-codex", "--re-review", lang="de")
+        self.verdicts(model=model)
+        n = len(self.fake.writes)
+        act(self.fake.units[("receipts-and-legal", "de")][0])
+        self.assertEqual(self.apply("--write", "--re-review", account=account), 0, self.stderr)
+        self.assertEqual(self.by_key()["receipt.vat"]["action"], "stale")
+        return self.fake.writes[n:]
+
+    def person_does(self, u, action, state):
+        self.fake.ts += 1
+        u["state"] = state
+        self.fake.changes[("receipts-and-legal", "de")].append({
+            "id": self.fake.ts, "unit": f"{self.fake.base()}/api/units/{u['id']}/", "action": action,
+            "user": self.fake.user_url("bob"), "author": None, "target": u["target"][0], "details": {},
+            "timestamp": "2026-11-04T11:00:00Z"})
+
+    def test_a_persons_decision_after_the_export_wins(self):
+        for account, model in (("rv-fable", self.FABLE), ("rv-codex", "openai/gpt-6-luna")):
+            for name, action, state in (("marked for editing", bb.A_MARKED_EDIT, 10), ("approved", APPROVE, 30),
+                                        ("back to waiting", bb.A_MARKED_EDIT, None), ("commented", 999, None)):
+                with self.subTest(account=account, person=name):
+                    self.fake.units.clear()
+                    self.fake.changes.clear()
+                    self.assertEqual(self.after_the_export(account, model, lambda u: self.person_does(
+                        u, action, u["state"] if state is None else state)), [])
+
     def test_only_the_named_part_is_exported(self):
         self.money()
         self.unit("pos.total", "Summe", [(NEW, "tr-local", "Summe")], lang="de")

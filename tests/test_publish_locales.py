@@ -177,6 +177,31 @@ class PublishTest(unittest.TestCase):
         _, files = self.run_compute()
         self.assertNotIn("a.three", json.loads(files["published/website/de.json"]))
 
+    def test_fable_counts_in_german_and_never_as_a_person(self):
+        make_repo(self.tmp, policy={"min_coverage": 0.9})
+        path = os.path.join(self.tmp, "config/ai-accounts.json")
+        with open(path, "w") as f:
+            json.dump({"accounts": {**ACCOUNTS,
+                       "rv-fable": {"model": "claude-fable", "role": "reviewer", "person_list_locales": ["de"]},
+                       "rv-codex": {"model": "codex", "role": "reviewer", "legal_second_read_locales": ["de"]}}}, f)
+
+        def run(key, uid, *approvers):
+            t = GOOD_DE[key]
+            h = [change(uid, 2, "alice", t)] + [{**change(uid, 36, a, t), "id": 900 + n} for n, a in enumerate(approvers)]
+            de_data(self.fake, GOOD_DE, {key: h})
+            doc, files = self.run_compute()
+            de = self.loc(doc, "de")
+            self.assertTrue(de["published"], de["surfaces"]["website"])
+            self.assertTrue(de["machine_label"])
+            self.assertFalse(de["human_reviewed"])
+            return key in json.loads(files["published/website/de.json"]), de["surfaces"]["website"]["omitted"]
+        self.assertTrue(run("a.one", 1, "rv-fable")[0])
+        self.assertTrue(run("a.legal", 4, "rv-codex", "rv-fable")[0])
+        for approvers in (["rv-codex"], ["rv-fable"]):
+            shipped, omitted = run("a.legal", 4, *approvers)
+            self.assertFalse(shipped)
+            self.assertEqual(omitted.get("legal_english_only"), 1)
+
     def test_unreadable_history_ships_on_state_and_marks_unverified(self):
         de_data(self.fake, GOOD_DE)
         self.fake.changes[(COMP, "de")] = pl.AuthRequired("401")

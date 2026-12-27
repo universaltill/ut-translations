@@ -160,6 +160,21 @@ class Export(BundleCase, unittest.TestCase):
         self.assertEqual(legal("ai-rv-codex", (CHANGE, "rita", "mit MwSt."), (CHANGE, "ai-tr-opus", "inkl. MwSt."),
                                "ai-rv-fable"), "legal_needs_second_read")
 
+    def test_fable_needs_the_second_read_in_the_whole_legal_component(self):
+        # the runner calls all of receipts-and-legal legal; so does the bundle for Fable's approvals
+        self.unit("receipt.thanks", "Danke", [(NEW, "alice", "Danke"), (APPROVE, "ai-rv-fable", "Danke")],
+                  area="receipts-and-legal")
+        self.unit("receipt.thanks", "Gracias", [(NEW, "alice", "Gracias"), (APPROVE, "ai-rv-qwen", "Gracias")],
+                  area="receipts-and-legal", lang="es")
+        en = bb.load_json(f"{self.repo}/receipts-and-legal/en.json")
+
+        def one(locale):
+            b = bb.Builder(self.repo, locale, WeblateClient(self.fake.base(), TOKEN), self.till, "api", now=NOW)
+            b.export_area("receipts-and-legal", en, {})  # no label on any key
+            return b.details.get("receipt.thanks") or b.strings["receipt.thanks"]
+        self.assertEqual(one("de"), "legal_needs_second_read")
+        self.assertEqual(one("es"), "Gracias")  # every other language as before
+
     def test_approval_by_an_account_in_no_reviewing_role_is_omitted(self):
         # Deny by default (review finding 3): an approver must be a listed AI
         # account or a human-reviewers member. carol is neither.

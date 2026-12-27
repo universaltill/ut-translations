@@ -182,7 +182,7 @@ class Accounts:
         return not self.is_ai(name) and self.in_team(name)
 
 
-def review_verdict(target, history, legal, accounts, locale=None):
+def review_verdict(target, history, legal, accounts, locale=None, area=None):
     """None when the current text carries a valid approval, else the omission
     reason. `history` is the unit's changes, oldest first.
 
@@ -191,7 +191,8 @@ def review_verdict(target, history, legal, accounts, locale=None):
     final approval of a legal text, after a second AI reviewer
     ("legal_second_read_locales", another model family than author and
     approver) approved the same text (ADR-0160 section 4, amendment of
-    2026-12-26). The model is checked as well as the config entry: no other AI
+    2026-12-26). For Fable's approvals all of receipts-and-legal (`area`) is
+    legal, labelled or not, as in review_runner. The model is checked as well as the config entry: no other AI
     account can approve a legal text, whatever its entry says."""
     text, author, approver, readers = None, None, None, set()
     for ch in history:
@@ -229,7 +230,7 @@ def review_verdict(target, history, legal, accounts, locale=None):
     fable = "fable" in (accounts.model(approver) or "").lower()
     if fable and locale not in ordered:
         return "not_ordered_for_locale"
-    if legal and fable:
+    if fable and (legal or area in review_checks.HUMAN_COMPONENTS):
         families = {review_checks.family(accounts.model(a)) for a in (approver, author)}
         if not any(locale in ((accounts.ai.get(r) or {}).get("legal_second_read_locales") or ())
                    and review_checks.family(accounts.model(r)) not in families for r in readers):
@@ -340,7 +341,7 @@ class Builder:
                 continue
             m = meta.get(key) or {}
             legal = LEGAL in (m.get("labels") or []) or LEGAL in unit_labels(u)
-            why = review_verdict(target, history.get(u.get("id"), []), legal, self.accounts, self.code)
+            why = review_verdict(target, history.get(u.get("id"), []), legal, self.accounts, self.code, area)
             if why:
                 self.omit(key, why)
                 continue

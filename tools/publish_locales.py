@@ -287,12 +287,12 @@ def translate_surface(client, cfg, comp, wl, en, meta):
             continue
         approver = None
         if readable:
-            why = build_bundle.review_verdict(target, history.get(u.get("id"), []), legal, accounts)
+            why = build_bundle.review_verdict(target, history.get(u.get("id"), []), legal, accounts, wl, comp)
             # an approver the public API can't classify is a human outside the list: fine for a standard key
             if why == "unknown_approver" and not legal:
                 why = None
             if why:
-                omitted["legal_english_only" if why == "legal_needs_human" else "review_" + why] += 1
+                omitted["legal_english_only" if why in ("legal_needs_human", "legal_needs_second_read") else "review_" + why] += 1
                 continue
             approver = _approver(history.get(u.get("id"), []), target)
         elif legal:
