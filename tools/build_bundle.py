@@ -76,6 +76,7 @@ import bundle_ledger  # noqa: E402
 import locales  # noqa: E402
 import i18n_map  # noqa: E402
 import sync_english  # noqa: E402
+import review_checks  # noqa: E402
 import till_verify  # noqa: E402
 from provision_weblate import WeblateClient, WeblateError  # noqa: E402
 
@@ -181,24 +182,34 @@ class Accounts:
         return not self.is_ai(name) and self.in_team(name)
 
 
-def review_verdict(target, history, legal, accounts):
+def review_verdict(target, history, legal, accounts, locale=None, area=None):
     """None when the current text carries a valid approval, else the omission
-    reason. `history` is the unit's changes, oldest first."""
-    text, author, approver = None, None, None
+    reason. `history` is the unit's changes, oldest first.
+
+    The Fable reviewer counts only in the Weblate languages of its
+    "person_list_locales" (config/ai-accounts.json). There it may also give the
+    final approval of a legal text, after a second AI reviewer
+    ("legal_second_read_locales", another model family than author and
+    approver) approved the same text (ADR-0160 section 4, amendment of
+    2026-12-26). For Fable's approvals all of receipts-and-legal (`area`) is
+    legal, labelled or not, as in review_runner. The model is checked as well as the config entry: no other AI
+    account can approve a legal text, whatever its entry says."""
+    text, author, approver, readers = None, None, None, set()
     for ch in history:
         action = ch.get("action")
         if action in INVALIDATING:
-            approver = None
+            approver, readers = None, set()
             continue
         tgt = ch.get("target")
         if action in TEXT_ACTIONS and isinstance(tgt, str) and tgt != text:
             text = tgt
             author = username(ch.get("author")) or username(ch.get("user"))
-            approver = None
+            approver, readers = None, set()
         is_approval = action == A_APPROVE or (
             action == A_ACCEPT and (ch.get("details") or {}).get("state") == STATE_APPROVED)
         if is_approval and tgt == text:
             approver = username(ch.get("user"))
+            readers.add(approver)
     if text != target:
         return "no_history"  # the current text has no recorded author
     if not approver:
@@ -215,7 +226,16 @@ def review_verdict(target, history, legal, accounts):
                 return "unknown_ai_account"
             if accounts.model(author) == accounts.model(approver):
                 return "same_model"
-    if legal and not accounts.is_human_reviewer(approver):
+    ordered = (accounts.ai.get(approver) or {}).get("person_list_locales") or []
+    fable = "fable" in (accounts.model(approver) or "").lower()
+    if fable and locale not in ordered:
+        return "not_ordered_for_locale"
+    if fable and (legal or area in review_checks.HUMAN_COMPONENTS):
+        families = {review_checks.family(accounts.model(a)) for a in (approver, author)}
+        if not any(locale in ((accounts.ai.get(r) or {}).get("legal_second_read_locales") or ())
+                   and review_checks.family(accounts.model(r)) not in families for r in readers):
+            return "legal_needs_second_read"
+    elif legal and not accounts.is_human_reviewer(approver):
         return "legal_needs_human"
     # Deny by default: a listed AI account, or a human-reviewers member.
     if approver not in accounts.ai and not accounts.is_human_reviewer(approver):
@@ -321,7 +341,7 @@ class Builder:
                 continue
             m = meta.get(key) or {}
             legal = LEGAL in (m.get("labels") or []) or LEGAL in unit_labels(u)
-            why = review_verdict(target, history.get(u.get("id"), []), legal, self.accounts)
+            why = review_verdict(target, history.get(u.get("id"), []), legal, self.accounts, self.code, area)
             if why:
                 self.omit(key, why)
                 continue

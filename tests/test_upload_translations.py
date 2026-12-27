@@ -99,6 +99,13 @@ class Writing(unittest.TestCase):
         self.assertEqual(c.patches, [])
         self.assertEqual(s["skipped_legal"], 1)
 
+    def test_legal_unit_is_written_waiting_only_with_exactly_the_reviewed_text(self):
+        for reviewed, patches in (("IVA", 1), ("IVA incl.", 0)):
+            c = FakeClient([unit(2, "legal.k", "VAT")])
+            up.upload_component(c, "sale", "it", {"legal.k": "IVA"}, META, legal_ok={"sale": {"legal.k": reviewed}})
+            self.assertEqual(len(c.patches), patches)
+            self.assertTrue(all("20" in str(x) and "30" not in str(x) for x in c.patches), c.patches)
+
     def test_rerun_changes_nothing(self):
         c, s = self.run_up([unit(1, "a", "Total: %s", 20, "Totale: %s")], {"a": "Totale: %s"})
         self.assertEqual(c.patches, [])

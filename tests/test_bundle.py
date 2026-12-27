@@ -23,7 +23,11 @@ from provision_weblate import WeblateClient  # noqa: E402
 NOW = dt.datetime(2026, 10, 16, 12, 30, 5, tzinfo=dt.timezone.utc)
 AI = {"ai-tr-opus": {"model": "claude-opus-5.5", "role": "translator"},
       "ai-rv-qwen": {"model": "qwen3.8-27b", "role": "reviewer"},
-      "ai-rv-opus": {"model": "claude-opus-5.5", "role": "reviewer"}}
+      "ai-rv-opus": {"model": "claude-opus-5.5", "role": "reviewer"},
+      "ai-rv-codex": {"model": "codex", "role": "reviewer", "legal_second_read_locales": ["de"]},
+      "ai-rv-opus-order": {"model": "claude-opus-5.6", "role": "reviewer", "person_list_locales": ["de"],
+                           "legal_second_read_locales": ["de"]},
+      "ai-rv-fable": {"model": "claude-fable", "role": "reviewer", "person_list_locales": ["de"]}}
 
 NEW, APPROVE, ACCEPT, CHANGE, SOURCE_CHANGE = bb.A_NEW, bb.A_APPROVE, bb.A_ACCEPT, bb.A_CHANGE, bb.A_SOURCE_CHANGE
 
@@ -123,6 +127,53 @@ class Export(BundleCase, unittest.TestCase):
             shipped = json.load(tf.extractfile("locales/de.json"))
         self.assertNotIn("receipt.vat", shipped)
         self.assertNotIn("VAT included", shipped.values())  # never written as English
+
+    # Owner's order of 2026-12-26 (ADR-0160 §4 amendment): for German, Fable
+    # approves the person's list and, with a second read, legal texts.
+    def test_fable_approval_ships_in_german_only(self):
+        self.unit("pos.total", "Summe", [(NEW, "ai-tr-opus", "Summe"), (APPROVE, "ai-rv-fable", "Summe")])
+        self.unit("pos.total", "Total", [(NEW, "ai-tr-opus", "Total"), (APPROVE, "ai-rv-fable", "Total")], lang="es")
+        b, _ = self.build()
+        self.assertEqual(self.shipped(b), {"pos.total": "Summe"})
+        _, rep = self.build("es")
+        self.assertEqual(rep["omitted"]["pos.total"], "not_ordered_for_locale")
+
+    def test_legal_needs_fable_and_the_second_read(self):
+        def legal(*approvers):
+            self.fake.units.clear()
+            self.fake.changes.clear()
+            self.unit("receipt.vat", "inkl. MwSt.", [(NEW, "ai-tr-opus", "inkl. MwSt.")] + [
+                a if isinstance(a, tuple) else (APPROVE, a, "inkl. MwSt.") for a in approvers], area="receipts-and-legal")
+            b, rep = self.build()
+            return self.shipped(b).get("receipt.vat") or rep["omitted"]["receipt.vat"]
+        self.assertEqual(legal("ai-rv-codex", "ai-rv-fable"), "inkl. MwSt.")
+        self.assertEqual(legal("ai-rv-fable"), "legal_needs_second_read")
+        self.assertEqual(legal("ai-rv-qwen", "ai-rv-fable"), "legal_needs_second_read")
+        self.assertEqual(legal("ai-rv-fable", "ai-rv-codex"), "legal_needs_human")
+        # no other account can use the order, whatever its config entry says
+        self.assertEqual(legal("ai-rv-codex", "ai-rv-opus"), "same_model")
+        self.assertEqual(legal("ai-rv-codex", "ai-rv-opus-order"), "legal_needs_human")
+        # a Claude is no independent second reader of a Claude's text
+        self.assertEqual(legal("ai-rv-opus-order", "ai-rv-fable"), "legal_needs_second_read")
+        self.assertEqual(legal("ai-rv-codex", (SOURCE_CHANGE, None, "inkl. MwSt."), "ai-rv-fable"),
+                         "legal_needs_second_read")
+        self.assertEqual(legal("ai-rv-codex", (CHANGE, "rita", "mit MwSt."), (CHANGE, "ai-tr-opus", "inkl. MwSt."),
+                               "ai-rv-fable"), "legal_needs_second_read")
+
+    def test_fable_needs_the_second_read_in_the_whole_legal_component(self):
+        # the runner calls all of receipts-and-legal legal; so does the bundle for Fable's approvals
+        self.unit("receipt.thanks", "Danke", [(NEW, "alice", "Danke"), (APPROVE, "ai-rv-fable", "Danke")],
+                  area="receipts-and-legal")
+        self.unit("receipt.thanks", "Gracias", [(NEW, "alice", "Gracias"), (APPROVE, "ai-rv-qwen", "Gracias")],
+                  area="receipts-and-legal", lang="es")
+        en = bb.load_json(f"{self.repo}/receipts-and-legal/en.json")
+
+        def one(locale):
+            b = bb.Builder(self.repo, locale, WeblateClient(self.fake.base(), TOKEN), self.till, "api", now=NOW)
+            b.export_area("receipts-and-legal", en, {})  # no label on any key
+            return b.details.get("receipt.thanks") or b.strings["receipt.thanks"]
+        self.assertEqual(one("de"), "legal_needs_second_read")
+        self.assertEqual(one("es"), "Gracias")  # every other language as before
 
     def test_approval_by_an_account_in_no_reviewing_role_is_omitted(self):
         # Deny by default (review finding 3): an approver must be a listed AI

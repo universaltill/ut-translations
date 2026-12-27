@@ -102,6 +102,46 @@ python3 tools/review_runner.py apply --out .review-logs/<date>-fr
 python3 tools/review_runner.py apply --out .review-logs/<date>-fr --write
 ```
 
+## Fable reviewer (German only, ut-docs#8962)
+
+ADR-0160 section 4, amendment of 2026-12-26. In German (`de`) the account
+`bot-universal-till-ai-reviewer-fable` may approve texts that otherwise need a
+person. Its approvals are AI reviews and never count as a person's.
+
+- `export --for-account <fable account>` sends those texts to the model and
+  leaves out what a person approved. `--list FILE --part A` limits the run.
+- `apply` takes only verdicts by a `fable` model for this account, and writes
+  only with the token in `WEBLATE_FABLE_REVIEWER_TOKEN`.
+- A `legal` text needs two approvals: first the second reader
+  (`legal_second_read_locales`, another model family), then Fable. Otherwise
+  the bundle leaves it out (`legal_needs_second_read`). For Fable's approvals
+  the whole component `receipts-and-legal` counts as legal. Elsewhere only the
+  label `legal` makes the bundle ask for the second read, so label a text
+  before Fable approves it if it must have one.
+- Fable's step comes after the second reader's approval and needs two more
+  options, or its export is empty:
+
+  ```sh
+  python3 tools/review_runner.py export --lang de --for-account bot-universal-till-ai-reviewer-fable \
+    --include-reviewed-by bot-universal-till-ai-reviewer-codex --re-review --list FILE --till-source TILL --out RUN
+  python3 tools/review_runner.py apply --out RUN --account bot-universal-till-ai-reviewer-fable --re-review    # dry run; then --write
+  ```
+
+  Start with `--max-writes 1`, and read that text's history in Weblate before
+  the rest: both approvals must be there.
+- `apply` writes nothing to a text that anybody else touched after the export,
+  or whose state changed: a person's decision wins. This holds for every
+  reviewer account. An export of an older runner must be made again.
+- The author in Weblate is the account that saved the text. German texts
+  written by Claude were saved by the local translator account, so the tools
+  see `local-ollama` as their author. Do not read that as the real model.
+- The verdict file names its own model, and the runner cannot prove that name.
+  So the token must be given only to a session that really runs Fable.
+- `upload_translations.py --legal-reviewed FILE` saves `legal` texts as
+  waiting, only with exactly the text in the file.
+
+The required reviewer of `bundle-publish-human` does not change.
+
 ## Gemini reviewer (third family, ut-docs#5532)
 
 Gemini reviews strings written by Claude, Codex or a local model. Its account
