@@ -284,6 +284,14 @@
       "main"
     ]
   },
+  "journal.detail.card_by_hand": {
+    "explanation": "Journal, one sale, payments: note under a card payment that a manager entered by hand.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "journal.detail.change": {
     "explanation": "",
     "flags": "",
@@ -1463,6 +1471,14 @@
   "reports.eod.staff_nobody": {
     "explanation": "Sale lines where no staff member was chosen: a row on the end-of-day report and the Reports library.",
     "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.eod.time.label": {
+    "explanation": "Label of the time at which the till runs the end-of-day report by itself; a time picker follows. Short.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"
@@ -3934,6 +3950,26 @@
     "explanation": "Printed end-of-day (Z) report on the receipt printer: footer line naming who generated the close. The placeholder is a person name or user id.\n\nPlaceholders:\n- %s: name of the person who generated the report",
     "flags": "max-length:20, placeholders:\"%s\"",
     "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.zpaper.hand_refunds": {
+    "explanation": "Day-end report, on screen and printed: row label for card refunds a person confirmed because they were made by hand on the terminal; their amount is printed after it.\n\nPlaceholders:\n- %d: number of these refunds",
+    "flags": "placeholders:\"%d\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.zpaper.hand_refunds_note": {
+    "explanation": "Day-end report, on screen and printed: note under the row for card refunds made by hand. They are already inside the refunds, not extra.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]

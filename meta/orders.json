@@ -2949,6 +2949,86 @@
       "0.34"
     ]
   },
+  "printersetup.error.address": {
+    "explanation": "Refusal when my. sends this till a printer address outside the shop's private network, one of the till itself, or one with another port than 9100 to 9109 that the till's own last printer search did not find. Shown in the change's result in my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "printersetup.error.device": {
+    "explanation": "Refusal when my. sends this till a printer connection that is not a printer port, for example a normal file. Shown in the change's result in my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "printersetup.error.item_not_found": {
+    "explanation": "Refusal when my. chooses kitchen stations for an item that the main till no longer has. Shown in the change's result in my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "printersetup.error.queue": {
+    "explanation": "Refusal when my. sends the name of a printer set up on the computer and the name cannot be used. Shown in the change's result in my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "shopbasics.error.cloud_only_at_till": {
+    "explanation": "Reason shown in my. when the main till refuses to keep end-of-day reports in the cloud only. That choice makes the till delete its own copy, so it is made at the till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "shopbasics.error.currency_moved": {
+    "explanation": "Refusal when the shop's currency was changed by somebody else at the same moment. Shown on the till's Settings page and in the change's result in my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "shopbasics.error.currency_unknown": {
+    "explanation": "Refusal when my. sends a currency code this till does not offer. Shown in the change's result in my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "shopbasics.error.has_sales": {
+    "explanation": "Refusal when my. changes the currency of a shop that has recorded sales. Shown in the change's result in my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "shopbasics.error.joined_till": {
+    "explanation": "Refusal of a currency change while an additional till cannot be shown to be without sales. {till} is that till's name. Shown on the till's Settings page and in the change's result in my.",
+    "flags": "placeholders:\"{till}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "shopbasics.error.sale_open": {
+    "explanation": "Refusal when my. changes the currency while a sale is open or parked on the main till. Shown in the change's result in my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tables.activate": {
     "explanation": "",
     "flags": "",
@@ -3109,6 +3189,22 @@
       "main"
     ]
   },
+  "tables.error.changed_since": {
+    "explanation": "Refusal of an edit to a table (name, area, seats, shape) made in my.: someone changed the same table on the till after my. last showed it. The till keeps its newer values. Shown in the change's result on my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tables.error.characters": {
+    "explanation": "Refusal of a table name or area that holds a line break or an invisible character.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tables.error.create": {
     "explanation": "",
     "flags": "",
@@ -3143,6 +3239,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tables.error.moved_since": {
+    "explanation": "Refusal of a move on the floor plan made in my.: the tables named after a colon were moved on the till after my. last showed them and stay where the till has them. Shown in the change's result on my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tables.error.not_found": {

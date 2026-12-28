@@ -2961,6 +2961,14 @@
       "main"
     ]
   },
+  "pay.attention.explain.refund_by_hand": {
+    "explanation": "Settings, Payments, Payments needing attention: explains an entry where a manager noted a refund made by hand but the return is not recorded yet.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pay.attention.explain.refund_confirmed_closed": {
     "explanation": "Explanation on a refund row an older till version closed with Mark as handled, although the provider had confirmed the refund.",
     "flags": "",
@@ -8148,6 +8156,46 @@
       "main"
     ]
   },
+  "settings.fiscal_connect.proof.sandbox": {
+    "explanation": "Cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#8922). Shown under the two steps while the test account is used. Plain words; says what the till does, never claims compliance or certification; no vendor name.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.proof.self_test": {
+    "explanation": "Cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#8922). Second step, done: an ordinary sale was signed by the service. Plain words; says what the till does, never claims compliance or certification; no vendor name.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.proof.self_test_missing": {
+    "explanation": "Cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#8922). Second step, open: what the owner does next. Plain words; says what the till does, never claims compliance or certification; no vendor name.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.proof.start_receipt": {
+    "explanation": "Cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#8922). First of two steps before real sales: the service accepted the receipt that starts the signing queue. Plain words; says what the till does, never claims compliance or certification; no vendor name.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.fiscal_connect.queue.label": {
     "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
     "flags": "",
@@ -8260,6 +8308,16 @@
       "main"
     ]
   },
+  "settings.fiscal_connect.remove.confirm_body_live": {
+    "explanation": "Cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#8922). Question before removing the token in a shop that already takes real sales: the till stops recording them. Plain words; says what the till does, never claims compliance or certification; no vendor name.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.fiscal_connect.remove.confirm_dismiss": {
     "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: button.",
     "flags": "",
@@ -8312,6 +8370,106 @@
     "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
     "flags": "",
     "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.start": {
+    "explanation": "Heading and button. Starts the live signing queue, once. Says what the till does, never claims compliance (ut-docs#8923).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.start.confirm_body": {
+    "explanation": "Question before the start receipt is sent. Says what the till does, never claims compliance (ut-docs#8923).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.start.confirm_ok": {
+    "explanation": "Confirm button of that question. Says what the till does, never claims compliance (ut-docs#8923).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.start.details": {
+    "explanation": "Above the shop's details on the card that starts the live signing service. Never claims compliance (ut-docs#8926).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.start.details_check": {
+    "explanation": "Checkbox the owner must tick before the start receipt is sent (ut-docs#8926).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.start.details_missing": {
+    "explanation": "Refusal when that box is not ticked (ut-docs#8926).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.start.failed": {
+    "explanation": "Shown after a failed start; a sentence naming the failed step follows. Says what the till does, never claims compliance (ut-docs#8923).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.start.intro": {
+    "explanation": "Explains the start receipt before the press. Says what the till does, never claims compliance (ut-docs#8923).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.start.not_entered": {
+    "explanation": "In the list of the shop's details on that card, after a label such as VAT number: this till has no value (ut-docs#8926).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.start.unavailable": {
+    "explanation": "Refusal when the start receipt cannot be sent now. Says what the till does, never claims compliance (ut-docs#8923).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]
@@ -8384,6 +8542,26 @@
     "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string. Context: error or status sentence.",
     "flags": "",
     "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.queue_closed": {
+    "explanation": "Reason shown when the start receipt cannot work because the signing queue is not running (yet). Says what the till does, never claims compliance (ut-docs#8923).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_connect.step.request_refused": {
+    "explanation": "Fiscal provider screen, result of the connection test: the provider answered that the request was wrong (HTTP 400), which usually means a wrong account id or access token.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]
@@ -8512,6 +8690,16 @@
     "explanation": "English source for the cloud signing connect screen (Settings > Fiscal / TSE provider > Connect, ut-docs#7296). Plain words; says what the till does, never claims compliance or certification; the vendor name is never part of the string.",
     "flags": "",
     "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.blocked.card_unreadable": {
+    "explanation": "Why the signing provider was not changed: a signing card was set up on this till and cannot be read now. Never claim compliance or certification.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]
@@ -9007,6 +9195,14 @@
       "main"
     ]
   },
+  "settings.fiscal_unsigned.download_outages": {
+    "explanation": "Link downloading the list of times when the signing service could not be used, as a CSV file.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.fiscal_unsigned.empty": {
     "explanation": "Empty state of the list.",
     "flags": "",
@@ -9211,6 +9407,16 @@
     "explanation": "Outage cause: the signer failed several asks in a row.",
     "flags": "",
     "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_unsigned.outage.reason_no_signer": {
+    "explanation": "Cause of a signing outage in the list of unsigned sales: the till had no active signing add-on, or the add-on was not set up. States a fact, never a compliance claim.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]
@@ -10876,6 +11082,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.payments.plain_card": {
+    "explanation": "Settings, Payments: checkbox label, also shown in my. Quotes the button tender.card_other_device, so keep the two identical. The button only records a card payment.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.payments.plain_card_help": {
+    "explanation": "Settings, Payments: help under the checkbox settings.payments.plain_card, also shown in my. Quotes the buttons tender.card_other_device and tender.card, so keep the names identical.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.payments.tip_presets": {
@@ -14128,6 +14350,22 @@
       "main"
     ]
   },
+  "settings.update.error.no_file": {
+    "explanation": "Shown when someone presses the update button on a kind of computer we never build the till for (for example an Intel Mac). Nothing was installed and waiting does not help.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.error.not_ready": {
+    "explanation": "Shown when someone presses the update button but the new version has no file for this kind of computer yet. Nothing was installed and nothing is broken; the file usually follows within hours.",
+    "flags": "max-length:120",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.update.error.release_unreachable_plural": {
     "explanation": "Banner after Update now failed: the till could not read the release information from the update server, even after retrying ({count} is how many tries it made; plural forms per language). The till keeps selling. A sentence saying when it tries again follows.",
     "flags": "icu-message-format",
@@ -14290,6 +14528,22 @@
   "settings.update.managed_by_store": {
     "explanation": "Settings → Software update on the Google Play build: one status line saying Google Play updates the app, so the till has no update check or install button. Keep the store's official name.",
     "flags": "max-length:70",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.no_file": {
+    "explanation": "Result of 'Check for updates' when a newer version is published, but we never build the till for this kind of computer (for example an Intel Mac). Waiting does not help.\n\nPlaceholders:\n- %s: new version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.not_ready": {
+    "explanation": "Result of 'Check for updates' when a newer version is published but its file for this kind of computer (Mac, Windows, Linux, tablet) is not there yet.\n\nPlaceholders:\n- %s: new version",
+    "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [
       "main"

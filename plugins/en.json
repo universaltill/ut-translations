@@ -285,6 +285,7 @@
   "plugins.permissions.desc.payments_reconciliation": "Receive the payment details of each sale, to match them with your payment provider's records.",
   "plugins.permissions.desc.payout_suggest": "Suggest tip amounts for the tip payout form from its own records. You confirm every amount.",
   "plugins.permissions.desc.pos_tender": "Take payments at the till.",
+  "plugins.permissions.desc.provider_live": "Reach this one internet address only while the signing provider named here is the selected provider, its connection is set to the live environment, and Universal Till has switched on real signing for this shop. This is the live address: what is sent there is real.",
   "plugins.permissions.desc.provider_sandbox": "Reach this one internet address only while the signing provider named here is the selected provider and its connection is set to sandbox (test). It never reaches a live address.",
   "plugins.permissions.desc.records_sync": "Share this plugin's records between your tills.",
   "plugins.permissions.desc.schedule": "Run on a repeating schedule in the background.",

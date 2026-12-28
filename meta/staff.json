@@ -1115,6 +1115,14 @@
       "0.34"
     ]
   },
+  "elevation.summary.payments_plain_card": {
+    "explanation": "Manager PIN dialog: what the PIN allows when the setting settings.payments.plain_card is changed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "elevation.summary.payments_tips": {
     "explanation": "Manager PIN prompt summary: what approving does, it changes the tip settings used at checkout.",
     "flags": "",
@@ -1156,6 +1164,16 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "elevation.summary.real_sales_off": {
+    "explanation": "Text in the PIN dialog before the owner turns the real-sales setting off in a country where receipts must be signed. fiscal.system_of_record is the name of the setting: never translate it. States what the till does, never a legal judgement or compliance claim.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
     ]
   },
   "elevation.summary.reduce_line_qty": {
@@ -2462,6 +2480,14 @@
       "0.34"
     ]
   },
+  "shifts.float_in": {
+    "explanation": "Shifts page, cash form: choice for cash that staff put into the drawer, for example change money from the safe. Not a sale.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "shifts.formula": {
     "explanation": "",
     "flags": "",
@@ -3229,6 +3255,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "users.cashier_no": {
+    "explanation": "Users page, under a user's name: the number a cloud signing service gets instead of the name. %d is the number.\n\nPlaceholders:\n- %d: the cashier number",
+    "flags": "placeholders:\"%d\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "users.change_role": {
