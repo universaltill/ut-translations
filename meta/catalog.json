@@ -3465,6 +3465,134 @@
       "0.34"
     ]
   },
+  "catalog.modifiers.tax_code_hint": {
+    "explanation": "Explanation above the modifier cards of what a tax code on a modifier option does. The highest rate is charged when the chosen options disagree.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_code_invalid": {
+    "explanation": "Inline refusal when a modifier option is saved with a tax code that was deleted or switched off meanwhile.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_code_item": {
+    "explanation": "First choice of the tax code list of a modifier option: the option has no tax code of its own, so the item's tax code applies.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_code_off": {
+    "explanation": "Inline refusal when a tax code is saved on a modifier option while the function is switched off for the shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_code_old_tills": {
+    "explanation": "Lasting warning on the Tills and Modifiers pages.\n\nPlaceholders:\n- %s: the names of the tills",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_code_silent": {
+    "explanation": "Next to a till in the list of tills that are too old for tax codes on options.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_code_tills": {
+    "explanation": "Above the list of additional tills that are too old for tax codes on options. %s is a version number.\n\nPlaceholders:\n- %s: the version needed",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_code_tills_refused": {
+    "explanation": "Error when an option gets a tax code while additional tills are too old.\n\nPlaceholders:\n- %[1]s: the version needed\n- %[2]s: the names of the tills",
+    "flags": "placeholders:\"%[1]s\":\"%[2]s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_code_unused": {
+    "explanation": "Button: the person confirms that this till is not used any more.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_code_unused_confirm": {
+    "explanation": "Question before a till is confirmed as no longer used.\n\nPlaceholders:\n- %s: the name of the till",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_code_unused_refused": {
+    "explanation": "Error when a till that is in use is confirmed as no longer used.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_example": {
+    "explanation": "Under an option while it is edited: heads the lines that show the tax rate of one real item with this option.\n\nPlaceholders:\n- %[1]s: the name of the item\n- %[2]s: the price with the option",
+    "flags": "placeholders:\"%[1]s\":\"%[2]s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_example_always": {
+    "explanation": "Stands in place of Dine in / Takeaway in a shop that does not ask for the order type.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_example_blocked": {
+    "explanation": "Shown instead of the example when the tax plugin does not work.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_example_none": {
+    "explanation": "Shown instead of the example when no item with a price has this modifier group.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.modifiers.tax_example_row": {
+    "explanation": "One line of the example, for one order type.\n\nPlaceholders:\n- %[1]s: Dine in or Takeaway, or 'Every sale'\n- %[2]s: the tax rate with this option, for example 19.00%\n- %[3]s: the tax amount\n- %[4]s: the tax rate of the item without this option",
+    "flags": "placeholders:\"%[1]s\":\"%[2]s\":\"%[3]s\":\"%[4]s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "catalog.modifiers.title": {
     "explanation": "",
     "flags": "",
@@ -6452,6 +6580,16 @@
     "explanation": "Warning on an import row whose file named a tag that could not be added; the item itself was imported. Sits in a narrow table cell after other status text: lower case, no full stop of its own.\n\nPlaceholders:\n- %s: the tag as written in the file, e.g. 'Summer sale'\n- %s: the reason, a full sentence from the item form, e.g. 'A tag can be 40 characters at most.'",
     "flags": "placeholders:\"%s\"",
     "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "import.status.takeaway_kept": {
+    "explanation": "Warning in an import's result: a tax code the shop already had charges another takeaway rate than the file; the import left it as it is. A link to the Tax codes page follows.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]

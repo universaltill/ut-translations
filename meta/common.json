@@ -1063,8 +1063,24 @@
       "main"
     ]
   },
+  "power.update.line.no_file": {
+    "explanation": "Update line when a newer version is published, but we never build the till for this kind of computer (for example an Intel Mac). Waiting does not help.\n\nPlaceholders:\n- %s: new version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "power.update.line.not_checked": {
     "explanation": "Update line before the first check for a new version has ended.\n\nPlaceholders:\n- %s: running version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.not_ready": {
+    "explanation": "Update line when a newer version is published but its file for this kind of computer (Mac, Windows, Linux, tablet) is not there yet. The till looks again every hour by itself.\n\nPlaceholders:\n- %s: new version",
     "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [

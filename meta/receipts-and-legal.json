@@ -2098,6 +2098,16 @@
       "0.34"
     ]
   },
+  "fiscaldevice.error.real_signing_off": {
+    "explanation": "Shown when the per-shop switch for real signing, set by Universal Till staff, is not on. States a fact and what to do; never claim compliance or certification.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "fiscaldevice.error.server": {
     "explanation": "",
     "flags": "",
@@ -2107,6 +2117,16 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "fiscaldevice.error.shop_details_missing": {
+    "explanation": "Shown when real sales are turned on, or the details are emptied, without the full name and address of the seller. States a fact and what to do; never claim compliance.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
     ]
   },
   "fiscaldevice.intro": {
@@ -4170,6 +4190,26 @@
       "0.34"
     ]
   },
+  "taxcodes.err.takeaway_moved": {
+    "explanation": "Refusal when a manager settles a tax code's takeaway rate on a page whose rates are out of date. Nothing was saved.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "taxcodes.err.takeaway_zero": {
+    "explanation": "Error on the Tax codes page when a manager types 0 as the takeaway rate: the installed tax plugin cannot charge 0 % for takeaway.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "taxcodes.manage_overrides_link": {
     "explanation": "",
     "flags": "",
@@ -4327,6 +4367,76 @@
   "taxcodes.starter.title_sample": {
     "explanation": "Heading of a warning on the Tax codes page: the sample-data items are linked to tax codes meant for another country (the tax codes themselves are fine).",
     "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "taxcodes.takeaway_charge_btn": {
+    "explanation": "Button in a tax code's row: charge the takeaway rate saved on the code from the next sale.\n\nPlaceholders:\n- %s: the saved takeaway rate, formatted, e.g. 7%",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "taxcodes.takeaway_charge_confirm": {
+    "explanation": "Confirmation question before the till starts to charge the takeaway rate saved on a tax code.\n\nPlaceholders:\n- %s: the tax code's name\n- %s: the saved takeaway rate, formatted, e.g. 7%\n- %s: the rate charged until now, formatted, e.g. 19%",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "taxcodes.takeaway_charge_ok": {
+    "explanation": "Confirm button of the question before the till starts to charge the takeaway rate saved on a tax code; the question names both rates.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "taxcodes.takeaway_differs": {
+    "explanation": "Notice in a tax code's row when the takeaway rate saved on the code is not the rate takeaway sales are charged.\n\nPlaceholders:\n- %s: the rate charged now, formatted, e.g. 19%\n- %s: the takeaway rate saved on the code, formatted, e.g. 7%",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "taxcodes.takeaway_keep_btn": {
+    "explanation": "Button in a tax code's row: keep charging the present takeaway rate and write it to the tax code. No price changes.\n\nPlaceholders:\n- %s: the rate charged now, formatted, e.g. 19%",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "taxcodes.takeaway_taken": {
+    "explanation": "Notice after the tax add-on's first install: from now on the takeaway rates already saved on the tax codes are charged. A list of codes follows.\n\nPlaceholders:\n- %s: the install date, e.g. 2027-01-05",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "taxcodes.takeaway_taken_row": {
+    "explanation": "One tax code in the list after the tax add-on's first install.\n\nPlaceholders:\n- %s: the tax code's name\n- %s: the takeaway rate charged now, formatted, e.g. 7%\n- %s: the dine-in rate, formatted, e.g. 19%",
+    "flags": "placeholders:\"%s\"",
     "labels": [
       "legal"
     ],

@@ -2444,6 +2444,14 @@
       "main"
     ]
   },
+  "plugins.permissions.desc.provider_live": {
+    "explanation": "Plain-language line under a provider-scoped network permission on the plugin settings page and store detail, next to the raw name provider:<provider>:net:<host>, for the provider's live address (its sandbox address has a line of its own). Says the address is reachable only while that signing provider is the selected one, its connection is in the live environment and Universal Till has switched on real signing for the shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "plugins.permissions.desc.provider_sandbox": {
     "explanation": "Plain-language line under a provider-scoped network permission on the plugin settings page and store detail, next to the raw name provider:<provider>:net:<host>. Says the address is reachable only while that signing provider is the selected one and its connection is in sandbox (test) mode, never a live address.",
     "flags": "",

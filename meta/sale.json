@@ -1524,6 +1524,14 @@
       "main"
     ]
   },
+  "cardreadersetup.error.gone": {
+    "explanation": "Refusal when my. changes or removes a card reader that this till no longer has. Shown in the change's result in my.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "customers.add": {
     "explanation": "Button on the Customers page that opens the form to add a customer by hand.",
     "flags": "max-length:24",
@@ -3037,6 +3045,14 @@
       "main"
     ]
   },
+  "notifications.action.open_tills": {
+    "explanation": "Button of a notification; opens the Tills page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "notifications.archive.empty": {
     "explanation": "Text of the empty Archive.",
     "flags": "",
@@ -3112,6 +3128,22 @@
   "notifications.expires": {
     "explanation": "Expiry date of a notification that has one.\n\nPlaceholders:\n- %s: the expiry date",
     "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.option_tax_old_till.body": {
+    "explanation": "Body of the notification about additional tills that are too old for tax codes on options.\n\nPlaceholders:\n- %s: the names of the tills",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "notifications.kind.option_tax_old_till.title": {
+    "explanation": "Title of the lasting warning about an additional till that is too old for tax codes on options.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"
@@ -3669,6 +3701,16 @@
       "0.34"
     ]
   },
+  "pfand.error.cannot_be_recorded": {
+    "explanation": "Refusal when staff try to pay out a bottle deposit on a till that sells for real with a cloud signing service.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "pfand.modal.amount": {
     "explanation": "",
     "flags": "",
@@ -3711,6 +3753,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "pfand.modal.vat_rate": {
+    "explanation": "Deposit refund window: label of the choice of the VAT rate of the goods whose bottles or jars come back. Shown only when a signing service needs it.",
+    "flags": "max-length:45",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "pfand.recorded": {
@@ -4077,6 +4127,22 @@
       "main"
     ]
   },
+  "pos.toast.card_by_hand_not_here": {
+    "explanation": "Sale screen message: Card by hand was refused, for example because no card terminal is connected.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.card_by_hand_unclear": {
+    "explanation": "Sale screen message: Card by hand was refused because an earlier card payment of this sale may have gone through.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.toast.customer_linked": {
     "explanation": "",
     "flags": "placeholders:\"%s\"",
@@ -4093,6 +4159,16 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "pos.toast.fiscal_additional_till": {
+    "explanation": "Notice on the sale screen of an additional till (one that follows a main till) in a market with a signing duty: this till cannot sign sales, only the main till can. The basket is kept. Never claim compliance or certification.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
     ]
   },
   "pos.toast.fiscal_cannot_sign": {
@@ -4113,6 +4189,46 @@
       "0.34"
     ]
   },
+  "pos.toast.fiscal_first_sale_cash": {
+    "explanation": "Notice on the sale screen: the shop takes real sales, but its new signing account has not signed a sale yet. Only a sale paid fully in cash can be the first. Never claim compliance or certification.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.fiscal_first_sale_not_signed": {
+    "explanation": "Notice on the sale screen: the first sale of a new signing account was not confirmed as signed, so it was not recorded. The cashier hands the cash back. Never claim compliance or certification.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.fiscal_first_sale_tip": {
+    "explanation": "The first real sale of a new signing account was refused because of its tip. Says what to do. Never claims compliance (ut-docs#8922).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.fiscal_first_sale_voucher": {
+    "explanation": "The first real sale of a new signing account was refused because it sells or uses a gift voucher. Says what to do. Never claims compliance (ut-docs#8922).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.toast.fiscal_never_configured": {
     "explanation": "",
     "flags": "",
@@ -4120,6 +4236,16 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "pos.toast.fiscal_real_signing_off": {
+    "explanation": "Shown when the per-shop switch for real signing, set by Universal Till staff, is not on. fiscal.system_of_record is the name of a setting as the All Settings list shows it: never translate it. States a fact and what to do; never claim compliance or certification.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
     ]
   },
   "pos.toast.fiscal_tse_failing": {
@@ -4420,6 +4546,14 @@
   },
   "pos.toast.payment_timed_out": {
     "explanation": "Toast on the cashier till when nobody finished the payment on the card machine in time, the till asked the machine to stop and the machine confirmed nothing was charged. The sale stays open. Pay is the name of the pay button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.plain_card_hidden": {
+    "explanation": "Sale screen message: a plain card payment was refused because a card terminal is connected.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -4757,6 +4891,220 @@
       "main"
     ]
   },
+  "refund.by_hand.check_first": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): warning before the form.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.closed_unrecorded": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): result when the money is noted but no return fits the amount.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.error.cannot_sign": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): the money is noted, but the signing service refuses this sale's data.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.error.choose_payment": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): refusal, the sale has several card payments and none was chosen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.error.kind": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): refusal, nothing was chosen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.error.method": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): refusal, the payment did not go through a connected card terminal.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.error.no_signing": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): the money is noted, but signing is not connected on this till.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.error.not_recorded": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): the money is noted, but the return could not be stored.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.error.other_till": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): refusal on an additional till, or for a sale made on another till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.error.reason": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): refusal, the reason is missing or holds a card number.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.error.several_payments": {
+    "explanation": "Refund screen, Already paid back on the card terminal: refusal when the sale has more than one card payment and none has a terminal reference.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.error.slip": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): refusal, the slip number is missing or looks wrong.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.error.slip_used": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): refusal, the slip number was used today. The journal is the till's own journal.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.error.total": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): refusal, the typed total does not match.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.error.void_whole": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): refusal, a cancelled payment with only some of the goods chosen.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.help": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): help under the heading.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.kind": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): question above two choices.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.kind.refund": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): second choice, the terminal refunded an amount.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.kind.void": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): first choice, the terminal cancelled the whole payment.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.open": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): the line that opens this part.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.reason": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): field label for a short free text.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.receipt_note": {
+    "explanation": "Printed on the customer's return receipt under the payment line of a refund made by hand on the card terminal.\n\nPlaceholders:\n- %s: receipt number on the terminal's slip",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.slip": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): field label. The number is printed by the card terminal, not by the till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.submit": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.summary": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): text in the manager PIN dialog, says what the PIN confirms.\n\nPlaceholders:\n- %s: amount paid back with currency\n- %s: receipt number of the original sale\n- %s: name of the payment method\n- %s: receipt number on the terminal's slip",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.by_hand.total": {
+    "explanation": "Refund screen, Already paid back on the card terminal (a manager records a refund that staff made by hand on the terminal): field label. All money the terminal shows as paid back for this payment, earlier refunds included. The currency follows in brackets.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.card_instead.button": {
     "explanation": "Button on the refund screen below 'The card machine could not cancel this payment'. Starts a refund to the card (German: Gutschrift). Also the confirm button of the question that follows.",
     "flags": "",
@@ -4850,6 +5198,16 @@
       "main"
     ]
   },
+  "refund.error.fiscal_additional_till": {
+    "explanation": "Refusal of a refund, cash paid in or cash paid out on an additional till: this till cannot sign, only the main till can. Never claim compliance or certification.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.error.fiscal_cannot_sign": {
     "explanation": "",
     "flags": "",
@@ -4868,6 +5226,16 @@
       "0.34"
     ]
   },
+  "refund.error.fiscal_first_sale": {
+    "explanation": "A refund or cash movement was refused because the shop's new signing account waits for its first signed sale. Says what to do. Never claims compliance (ut-docs#8922).",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "refund.error.fiscal_never_configured": {
     "explanation": "",
     "flags": "",
@@ -4875,6 +5243,16 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "refund.error.fiscal_real_signing_off": {
+    "explanation": "Shown when the per-shop switch for real signing, set by Universal Till staff, is not on. fiscal.system_of_record is the name of a setting as the All Settings list shows it: never translate it. States a fact and what to do; never claim compliance or certification.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
     ]
   },
   "refund.error.fiscal_tse_failing": {
@@ -7013,9 +7391,41 @@
       "0.34"
     ]
   },
+  "tender.card_by_hand": {
+    "explanation": "Pay screen: button for one card payment a manager enters by hand because the connected terminal is broken. Keep it short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.card_by_hand.sub": {
+    "explanation": "Pay screen: small second line on the button tender.card_by_hand.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.card_by_hand.summary": {
+    "explanation": "Manager PIN dialog after the button tender.card_by_hand; the PIN is the yes to this question. Do not quote a word from the terminal's slip.\n\nPlaceholders:\n- %s: amount to pay with currency",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tender.card_external": {
     "explanation": "Payment method name on the X and Z reports, receipts and refunds for a card paid on the shop's own terminal that is not connected to the till.",
     "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "tender.card_other_device": {
+    "explanation": "Name of the plain Card button on the pay screen, in a split payment, on the self-order kiosk, in the refund's method list and in the payment settings, only on a till with a connected card terminal. It is for a card machine that is NOT connected to the till and only records the payment. Receipts and reports say tender.card. Keep it short.",
+    "flags": "max-length:28",
     "labels": [],
     "lines": [
       "main"
