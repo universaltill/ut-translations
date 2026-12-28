@@ -166,6 +166,7 @@
   "plugins.install.error.invalid_request": "Die Installationsanfrage war ungültig.",
   "plugins.install.error.needs_plan": "Berichts-Plugins benötigen den Tarif Local Plus oder höher.",
   "plugins.install.error.network": "Netzwerkfehler",
+  "plugins.install.error.no_newer": "Der Marktplatz hat keine neuere Version dieses Plugins für diese Kasse. Ihre Version bleibt installiert.",
   "plugins.install.error.not_entitled": "Für dieses Plugin ist eine Freigabe erforderlich, bevor es installiert werden kann — bitten Sie Ihren Manager, es im Marketplace-Portal freizugeben.",
   "plugins.install.error.not_found": "Das gewählte Plugin wurde im Katalog nicht gefunden.",
   "plugins.install.error.not_registered": "Diese Kasse ist nicht bei Universal Till registriert und kann daher keine Plugins herunterladen. Der Verkauf ist nicht betroffen.",
