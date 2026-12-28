@@ -23,6 +23,8 @@
   "backoffice.problems.copy.title": "Universal Till — Problembericht",
   "backoffice.problems.copy_show": "Text für den Support anzeigen",
   "backoffice.problems.count_plural": "{count, plural, one {# Mal} other {# Mal}}",
+  "backoffice.problems.currency_decimals.next": "Wenden Sie sich zuerst an den Support. Korrigieren Sie bis dahin keine Preise und stellen Sie kein anderes Backup wieder her.",
+  "backoffice.problems.currency_decimals.reason": "Ältere Beträge und Preise auf dieser Kasse können falsch angezeigt werden, viel zu hoch oder zu niedrig. Wahrscheinlich wurde ein altes Backup mit einer früheren Version der Kasse wiederhergestellt. Es wurde nichts geändert.",
   "backoffice.problems.details": "Technische Details anzeigen",
   "backoffice.problems.generic.cloud_sync.next": "Sie müssen nichts tun, solange die Meldung nicht bestehen bleibt. Falls doch, verwenden Sie „Für den Support kopieren“.",
   "backoffice.problems.generic.cloud_sync.reason": "Die Kasse konnte sich nicht mit der Cloud synchronisieren. Verkäufe funktionieren offline weiter.",
