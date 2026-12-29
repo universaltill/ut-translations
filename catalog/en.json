@@ -875,6 +875,7 @@
   "inventory.stocktake.no_change": "No change",
   "inventory.stocktake.none_counted": "Enter at least one count to review.",
   "inventory.stocktake.note": "Note (optional)",
+  "inventory.stocktake.read_as": "Read as {value} with 3 decimals, not as {whole}. If you counted {whole}, type {whole}.",
   "inventory.stocktake.replica_hint": "Stock-takes are done on the main till.",
   "inventory.stocktake.review": "Review",
   "inventory.stocktake.review_title": "Check before applying",

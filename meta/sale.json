@@ -5345,7 +5345,7 @@
     ]
   },
   "refund.error.outcome_unknown": {
-    "explanation": "Error shown on the refund screen when the card provider could not confirm whether a refund was sent to the customer. Tells the cashier it may already have been sent, that nothing is recorded yet, to tap Refund again on the same screen, and not to use another method or reload.",
+    "explanation": "Error shown on the refund screen when the card provider could not confirm whether a refund was sent to the customer. Tells the cashier it may already have been sent, that nothing is recorded yet, to tap Refund again on the same screen, and not to give cash, use another method or reload.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -5353,7 +5353,7 @@
     ]
   },
   "refund.error.partial": {
-    "explanation": "Error shown on the refund screen when a refund over several card payments was sent back on some of them but failed on the rest. Tells the cashier nothing is recorded yet, to tap Refund again on the same screen to finish, and not to use another method or reload.",
+    "explanation": "Error shown on the refund screen when a refund over several card payments was sent back on some of them but failed on the rest. Tells the cashier nothing is recorded yet, to tap Refund again on the same screen to finish, and not to give cash, use another method or reload.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -5385,7 +5385,7 @@
     ]
   },
   "refund.error.provider_declined": {
-    "explanation": "Error on the refund screen: the payment provider refused this refund for good and no earlier refund of the sale is unclear, so another method is safe.",
+    "explanation": "Error on the refund screen: this refund was not carried out (for example the card machine is busy or not reachable, or the payment plugin is not set up) and no earlier refund of the sale is unclear, so another method is safe. A clear refusal of the card has its own text, refund.error.refused_check_then_cash.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -5395,6 +5395,14 @@
   },
   "refund.error.refunded_not_recorded": {
     "explanation": "Error on the refund screen when the card provider sent the money back to the customer but the till could not record the return. Tells the cashier not to refund again and that a manager must check Payments needing attention.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "refund.error.refused_check_then_cash": {
+    "explanation": "Error on the refund screen: the card machine or payment provider clearly refused to pay the card back, so this try moved no money. Tells staff to give no cash yet, that a manager checks the slips and journal first (an empty journal proves nothing) and that the customer has not disputed the payment with the bank (chargeback), and that only then the refund is paid once in cash on this same screen, after the till has recorded it. Never used when the outcome is not clear. 'Refund to' is refund.method and 'Cash' is the cash payment method, as on the screen.",
     "flags": "",
     "labels": [],
     "lines": [

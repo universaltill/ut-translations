@@ -4043,6 +4043,14 @@
       "0.34"
     ]
   },
+  "registers.error.changed": {
+    "explanation": "Reason shown in Manage shop when a register's name was changed at the till after the owner opened the page. Nothing was written.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "registers.error.create": {
     "explanation": "",
     "flags": "",
@@ -4059,6 +4067,22 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "registers.error.name_used": {
+    "explanation": "Reason shown in Manage shop when another register, a retired one included, already has the name the owner typed.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.error.not_found": {
+    "explanation": "Reason shown in Manage shop when the register the owner changed is not on the till any more.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "registers.error.rename": {
@@ -4088,6 +4112,14 @@
       "0.34"
     ]
   },
+  "registers.error.retire_in_use": {
+    "explanation": "Reason shown on the Registers page and in Manage shop when a register that an enrolled till still sells on is retired. Tells what to do first.",
+    "flags": "max-length:190",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "registers.error.retire_last": {
     "explanation": "Registers page error after pressing Retire on the only active register. Shown in a red line at the top of the page.",
     "flags": "max-length:90",
@@ -4107,6 +4139,14 @@
   "registers.error.retire_self": {
     "explanation": "Registers page error after pressing Retire on the register of the till the manager is using; that one can never be retired.",
     "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "registers.error.retire_tills_unknown": {
+    "explanation": "Reason shown on the Registers page and in Manage shop when a register cannot be retired because a till is off, or too old to tell which register it uses.",
+    "flags": "max-length:210",
     "labels": [],
     "lines": [
       "main"
@@ -8808,22 +8848,6 @@
       "main"
     ]
   },
-  "settings.fiscal_provider.fiskaly.name": {
-    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
-    "flags": "",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "settings.fiscal_provider.fiskaly.reason": {
-    "explanation": "Reason shown on the managed signing provider card that cannot be chosen yet.",
-    "flags": "",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "settings.fiscal_provider.hardware.desc": {
     "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
     "flags": "",
@@ -8841,14 +8865,6 @@
     ]
   },
   "settings.fiscal_provider.hardware.needs_main_till": {
-    "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
-    "flags": "",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "settings.fiscal_provider.hardware.unavailable_build": {
     "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
     "flags": "",
     "labels": [],
@@ -8874,6 +8890,14 @@
   },
   "settings.fiscal_provider.none.name": {
     "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.fiscal_provider.none.old_choice": {
+    "explanation": "Fiscal / TSE provider page, on the None card, when a provider that is no longer offered is still stored (ut-docs#8918).",
     "flags": "",
     "labels": [],
     "lines": [
@@ -11512,6 +11536,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.printer.test_off": {
+    "explanation": "Settings, receipt printer: shown next to the test print button, and in the online shop manager, when no printer is set up on this till, so nothing was printed.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.printer.test_ok": {

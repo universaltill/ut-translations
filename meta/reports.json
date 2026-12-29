@@ -934,6 +934,26 @@
       "main"
     ]
   },
+  "reports.eod.closing_confirmed": {
+    "explanation": "Reports, End of day, next to the Run button after a day end, only on a till that signs its sales through a signing service: the service has recorded the closing of this day. It says nothing about the law.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.eod.closing_open": {
+    "explanation": "Reports, End of day, next to the Run button after a day end, only on a till that signs its sales through a signing service: the closing was sent, and the service has not answered yet. Staff only leave the till switched on.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "reports.eod.day_x.as_of": {
     "explanation": "Reports, End of day tab, day so far: label before the time the figures were read.",
     "flags": "max-length:30",
