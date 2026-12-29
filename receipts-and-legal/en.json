@@ -6,6 +6,7 @@
   "fiscal.chip_ok": "Fiscal signing OK",
   "fiscal.chip_ok_title": "This till's fiscal signing is healthy",
   "fiscal.chip_unsigned_count": "unsigned today",
+  "fiscal.closing_wait": "The signing service is still closing the day. This can take up to 30 seconds. Do not press again, and leave the till switched on.",
   "fiscal.device.actions.check_again": "Check again",
   "fiscal.device.actions.export": "Export",
   "fiscal.device.actions.pick_volume": "Choose the card",

@@ -75,6 +75,16 @@
       "0.34"
     ]
   },
+  "fiscal.closing_wait": {
+    "explanation": "Line at the top of any till screen while a payment, a return or a cash movement waits for its signature, because the signing service still works on the day closing. Shown only in that moment. It says nothing about the law.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "fiscal.device.actions.check_again": {
     "explanation": "English source for the hardware signing card screens (ux phase of ut-docs#7349). Never claim compliance or certification; says what the card does.",
     "flags": "",

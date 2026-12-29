@@ -7732,6 +7732,14 @@
       "main"
     ]
   },
+  "inventory.stocktake.read_as": {
+    "explanation": "Inventory > Stock-take: note under a Counted box and in the review, when the comma or point somebody typed could also be a thousands mark (1,234). {value} is the number as the till read it, {whole} the other reading without a mark (1234). Keep both placeholders.",
+    "flags": "placeholders:\"{value}\":\"{whole}\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "inventory.stocktake.replica_hint": {
     "explanation": "Inventory page on an additional (replica) till: replaces the Stock-take button, because counts must be made on the main till.",
     "flags": "",

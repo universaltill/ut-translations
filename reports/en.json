@@ -105,6 +105,8 @@
   "reports.eod.by_operator": "By operator",
   "reports.eod.by_order_type": "By order type",
   "reports.eod.by_staff": "By staff",
+  "reports.eod.closing_confirmed": "The signing service has confirmed this day closing.",
+  "reports.eod.closing_open": "The signing service has not confirmed this day closing yet. Leave the till switched on. It asks again by itself.",
   "reports.eod.day_x.as_of": "Figures as of",
   "reports.eod.day_x.empty": "Nothing sold since the last day close.",
   "reports.eod.day_x.failed": "The day-so-far figures could not be loaded. Tap Show day so far to try again.",
