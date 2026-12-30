@@ -107,6 +107,7 @@
   "dl.steps": "عرض الخطوات الثلاث",
   "dl.sub": "مجاني ويعمل دون اتصال أولًا. اختر جهازك — لقد خمّنا الأنسب لك.",
   "dl.title": "تنزيل Universal Till",
+  "dl.version.file": "الإصدار: ",
   "dl.version.prefix": "أحدث إصدار: ",
   "dl.win.d": "Windows 10 أو 11، 64 بت.",
   "dl.win.exe": "مثبّت Windows (.exe)",
