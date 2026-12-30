@@ -1132,7 +1132,6 @@
   "settings.update.android.banner_version": "Διαθέσιμη ενημέρωση: v%s",
   "settings.update.android.busy": "Υπάρχει ανοιχτή πώληση — ολοκληρώστε την πρώτα",
   "settings.update.android.confirm_version": "Πατήστε ξανά για εγκατάσταση της έκδοσης %s.",
-  "settings.update.android.download_window": "Κάθε βράδυ μεταξύ %s και %s αυτό το ταμείο κατεβάζει την ενημέρωση — κρατήστε τότε την εφαρμογή ανοιχτή στην οθόνη. Δεν εγκαθίσταται μόνη της: ένας υπεύθυνος πατά για εγκατάσταση όταν δεν υπάρχει ανοιχτή πώληση ή παραγγελία.",
   "settings.update.android.downloaded": "Ενημέρωση v%s έτοιμη — πατήστε",
   "settings.update.android.downloading": "Λήψη σε εξέλιξη — Το Android θα σας ζητήσει επιβεβαίωση όταν είναι έτοιμο",
   "settings.update.android.failed": "Δεν ήταν δυνατή η ενημέρωση — ελέγξτε τη σύνδεση και δοκιμάστε ξανά.",

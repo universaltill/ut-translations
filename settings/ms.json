@@ -1099,7 +1099,6 @@
   "settings.update.android.banner_version": "Kemas kini tersedia: v%s",
   "settings.update.android.busy": "Jualan atau pesanan masih terbuka — selesaikan, kemudian pasang",
   "settings.update.android.confirm_version": "Ketik sekali lagi untuk pasang v%s",
-  "settings.update.android.download_window": "Setiap malam antara %s dan %s daftar tunai ini memuat turun kemas kini — biarkan aplikasi terbuka pada skrin ketika itu. Ia tidak memasang sendiri: pengurus mengetik untuk memasangnya apabila tiada jualan atau pesanan terbuka.",
   "settings.update.android.downloaded": "Kemas kini v%s sedia — ketik untuk memasang",
   "settings.update.android.downloading": "Menjana muat turun — Android akan meminta anda mengesahkan apabila sedia",
   "settings.update.android.failed": "Gagal memulakan kemas kini — semak sambungan dan cuba lagi",

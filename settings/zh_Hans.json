@@ -1099,7 +1099,6 @@
   "settings.update.android.banner_version": "有可用更新：v%s",
   "settings.update.android.busy": "仍有销售或订单未结——请先完成，再安装",
   "settings.update.android.confirm_version": "再次点击以安装 v%s",
-  "settings.update.android.download_window": "每晚 %s 至 %s 之间，此收银机会下载更新——届时请保持应用在屏幕上打开。它不会自动安装：经理在没有未结销售或订单时点按即可安装。",
   "settings.update.android.downloaded": "更新 v%s 已就绪——点按安装",
   "settings.update.android.downloading": "正在下载——完成后 Android 将提示您确认",
   "settings.update.android.failed": "无法启动更新，请检查网络连接后重试",

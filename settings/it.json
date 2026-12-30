@@ -1132,7 +1132,6 @@
   "settings.update.android.banner_version": "Aggiornamento disponibile: v%s",
   "settings.update.android.busy": "Vendita o ordine ancora aperti: finisci, poi installa",
   "settings.update.android.confirm_version": "Tocca di nuovo per installare v%s",
-  "settings.update.android.download_window": "Ogni notte tra le %s e le %s questa cassa scarica l'aggiornamento — tieni l'app aperta sullo schermo. Non si installa da solo: un responsabile tocca per installarlo quando non c'è nessuna vendita o ordine aperto.",
   "settings.update.android.downloaded": "Aggiornamento v%s pronto: tocca",
   "settings.update.android.downloading": "Download in corso: Android ti chiederà di confermare quando è pronto",
   "settings.update.android.failed": "Impossibile avviare l'aggiornamento: controlla la connessione e riprova",
