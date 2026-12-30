@@ -1781,7 +1781,7 @@
     ]
   },
   "reports.library.col.week": {
-    "explanation": "Reports library: column heading, the week (shown as the date of its Monday).",
+    "explanation": "Reports library: column heading, the week (shown as the date of its first day).",
     "flags": "",
     "labels": [],
     "lines": [
@@ -3372,6 +3372,30 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "reports.week_start.country_default": {
+    "explanation": "First choice in the 'Week starts on' list: the shop has not picked a day, so the day usual in its country is used. The day in brackets is that day.\n\nPlaceholders:\n- %s: the weekday name, already translated (one of reports.wd_*)",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.week_start.help": {
+    "explanation": "Tooltip on the 'Week starts on' list on the Reports Day-end tab.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "reports.week_start.label": {
+    "explanation": "Label of the list on the Reports Day-end tab that picks the first day of the shop's week. Short.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "reports.yoy": {

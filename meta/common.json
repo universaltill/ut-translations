@@ -943,6 +943,30 @@
       "main"
     ]
   },
+  "power.update.android.confirm": {
+    "explanation": "Confirmation question before installing an Android update and closing the app.\n\nPlaceholders:\n- %s: new version",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.android.hint": {
+    "explanation": "Power panel hint under the Android Update and close button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.android.permission": {
+    "explanation": "Power panel status when Android has not allowed this app to install updates.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "power.update.close.btn": {
     "explanation": "Power panel button: install the waiting update, then close the app.",
     "flags": "max-length:30",
@@ -1000,7 +1024,7 @@
     ]
   },
   "power.update.line.android": {
-    "explanation": "Update line on an Android till. 'Software update' is settings.update.title.\n\nPlaceholders:\n- %s: new version",
+    "explanation": "Update line on an Android till, where the Power panel has an Update and close button.\n\nPlaceholders:\n- %s: new version",
     "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [
