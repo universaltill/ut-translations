@@ -137,6 +137,12 @@ class Config:
         self.policy = pol
         self.project = pol.get("project", "universal-till")
         self.human_reviewers = set(pol.get("human_reviewers") or [])
+        self.not_published = pol.get("not_published") or {}
+        if not isinstance(self.not_published, dict):
+            raise PublishError("config/publish-policy.json: not_published must map a language code to its reason")
+        for code, why in self.not_published.items():
+            if not CODE_RE.fullmatch(code) or code == SOURCE or not isinstance(why, str) or not why.strip():
+                raise PublishError(f"config/publish-policy.json: not_published {code!r} must be a language code other than {SOURCE!r}, with a reason")
         ai = load_json(os.path.join(repo, "config/ai-accounts.json")).get("accounts") or {}
         self.ai = ai
         if surfaces_file:
@@ -358,7 +364,8 @@ def compute(repo, cfg, client, previous=None, now=None, source_commit=None):
     langs = client.list(f"/api/projects/{cfg.project}/languages/")
     if langs is None:
         raise PublishError(f"Weblate project {cfg.project!r} not found")
-    codes = sorted({l["code"] for l in langs if l.get("code")} | {SOURCE})
+    # A language in Weblate for the till only (not_published) gets no address here.
+    codes = sorted(({l["code"] for l in langs if l.get("code")} | {SOURCE}) - set(cfg.not_published))
     for c in codes:
         if not CODE_RE.fullmatch(c):
             raise PublishError(f"Weblate language code {c!r} is not a plain code")

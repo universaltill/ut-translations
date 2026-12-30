@@ -1,0 +1,43 @@
+# Does Weblate hold the English that is on main? (ut-docs#6442)
+#
+# GitHub's push webhook makes Weblate pull and rescan. When that breaks, new
+# English silently never reaches a translator (190 keys, November 2026). This
+# job goes red instead. tools/weblate_totals.py says what it compares and how
+# to repair it.
+#
+# Hourly, 40 minutes after sync-english starts, so a merged sync has had time
+# to arrive; a mismatch is looked at once more 10 minutes later.
+#
+# Least privilege: contents: read. Weblate's public API only, no secret, no
+# write anywhere. GitHub-hosted runner (public repo).
+
+name: weblate-totals
+
+on:
+  schedule:
+    - cron: "3 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: weblate-totals
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Compare Weblate's English with main
+        env:
+          WEBLATE_URL: ${{ vars.WEBLATE_URL }}
+        run: python3 tools/weblate_totals.py --tries 2 --wait 600

@@ -273,6 +273,35 @@ class PublishTest(unittest.TestCase):
         with self.assertRaisesRegex(pl.PublishError, "both map to url locale"):
             self.run_compute()
 
+    def test_a_not_published_language_is_left_out(self):
+        # en_GB would claim en-gb, the source's own address (ut-docs#6442).
+        make_repo(self.tmp, policy={"not_published": {"en_GB": "English is en-gb already"}})
+        self.fake.languages.append({"code": "en_GB"})
+        de_data(self.fake, GOOD_DE)
+        doc, files = self.run_compute()
+        self.assertEqual([l["weblate"] for l in doc["locales"]], ["de", "en"])
+        self.assertNotIn("published/website/en_GB.json", files)
+        self.assertEqual(doc["withdrawn"], [])
+
+    def test_a_language_that_is_live_cannot_be_left_out_silently(self):
+        de_data(self.fake, GOOD_DE)
+        doc1, _ = self.run_compute()
+        make_repo(self.tmp, policy={"not_published": {"de": "test"}})
+        doc2, _ = self.run_compute(previous=doc1)
+        self.assertIn({"url": "de-de", "surface": "website"}, doc2["withdrawn"])
+
+    def test_not_published_is_checked(self):
+        for bad in ({"en": "the source"}, {"en_GB": ""}, {"../x": "path"}, ["en_GB"]):
+            make_repo(self.tmp, policy={"not_published": bad})
+            with self.assertRaisesRegex(pl.PublishError, "not_published"):
+                pl.Config(self.tmp)
+
+    def test_this_repos_config_gives_every_weblate_language_one_address(self):
+        cfg = pl.Config(REPO)
+        self.assertEqual(sorted(cfg.not_published), ["en_GB", "en_US"])
+        urls = [v["url"] for v in cfg.regions.values()]
+        self.assertEqual(len(urls), len(set(urls)))
+
     def test_unknown_language_without_babel_fails_asking_for_override(self):
         if pl_has_babel():
             self.skipTest("Babel installed: derives instead")
@@ -293,7 +322,7 @@ class PublishTest(unittest.TestCase):
 
     def test_all_owner_regions(self):
         want = {"en": "en-gb", "de": "de-de", "tr": "tr-tr", "zh_Hans": "zh-cn", "fa": "fa-ir", "pt": "pt-pt", "es": "es-es",
-                "fr": "fr-fr", "ar": "ar-sa", "it": "it-it", "ms": "ms-my", "el": "el-gr"}
+                "fr": "fr-fr", "ar": "ar-sa", "it": "it-it", "ms": "ms-my", "el": "el-gr", "ar_QA": "ar-qa"}
         reg = json.load(open(os.path.join(REPO, "config/locale-regions.json")))["locales"]
         self.assertEqual({k: v["url"] for k, v in reg.items()}, want)
 
