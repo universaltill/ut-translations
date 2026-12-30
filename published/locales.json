@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T18:09:34Z",
-  "source_commit": "aed4d5d900872e424d663924c65c3c40d65f8f76",
+  "generated_at": "2026-12-30T12:31:23Z",
+  "source_commit": "d1285de300ea7e38b2c6e2320a044ece92717ba9",
   "locales": [
     {
       "code": "ar",
@@ -11,6 +11,36 @@
       "dir": "rtl",
       "english_name": "Arabic",
       "native_name": "العربية",
+      "published": true,
+      "reason": "",
+      "human_reviewed": false,
+      "machine_label": true,
+      "review_verified": true,
+      "legal_approved": false,
+      "surfaces": {
+        "website": {
+          "published": true,
+          "approved": 452,
+          "total": 577,
+          "coverage": 1.0,
+          "core_ok": true,
+          "omitted_broken": 0,
+          "omitted_legal": 125,
+          "omitted": {},
+          "legal_approved": false,
+          "legal_keys": 125,
+          "review_verified": true
+        }
+      }
+    },
+    {
+      "code": "ar_QA",
+      "weblate": "ar_QA",
+      "url": "ar-qa",
+      "bcp47": "ar-QA",
+      "dir": "rtl",
+      "english_name": "Arabic (Qatar)",
+      "native_name": "العربية (قطر)",
       "published": false,
       "reason": "website: no approved strings",
       "human_reviewed": false,
@@ -21,14 +51,16 @@
         "website": {
           "published": false,
           "approved": 0,
-          "total": 557,
+          "total": 577,
           "coverage": 0.0,
           "core_ok": false,
           "omitted_broken": 0,
-          "omitted_legal": 118,
-          "omitted": {},
+          "omitted_legal": 125,
+          "omitted": {
+            "review_no_approval": 2
+          },
           "legal_approved": false,
-          "legal_keys": 118,
+          "legal_keys": 125,
           "review_verified": true,
           "reason": "no approved strings"
         }
@@ -43,7 +75,7 @@
       "english_name": "German",
       "native_name": "Deutsch",
       "published": false,
-      "reason": "website: coverage 0.86 below 0.9",
+      "reason": "website: coverage 0.84 below 0.9",
       "human_reviewed": false,
       "machine_label": true,
       "review_verified": false,
@@ -52,18 +84,18 @@
         "website": {
           "published": false,
           "approved": 379,
-          "total": 557,
-          "coverage": 0.8633,
+          "total": 577,
+          "coverage": 0.8385,
           "core_ok": false,
           "omitted_broken": 0,
-          "omitted_legal": 118,
+          "omitted_legal": 125,
           "omitted": {
             "review_no_approval": 2
           },
           "legal_approved": false,
-          "legal_keys": 118,
+          "legal_keys": 125,
           "review_verified": true,
-          "reason": "coverage 0.86 below 0.9"
+          "reason": "coverage 0.84 below 0.9"
         }
       }
     },
@@ -85,14 +117,14 @@
         "website": {
           "published": false,
           "approved": 0,
-          "total": 557,
+          "total": 577,
           "coverage": 0.0,
           "core_ok": false,
           "omitted_broken": 0,
-          "omitted_legal": 118,
+          "omitted_legal": 125,
           "omitted": {},
           "legal_approved": false,
-          "legal_keys": 118,
+          "legal_keys": 125,
           "review_verified": true,
           "reason": "no approved strings"
         }
@@ -115,15 +147,15 @@
       "surfaces": {
         "website": {
           "published": true,
-          "approved": 557,
-          "total": 557,
+          "approved": 577,
+          "total": 577,
           "coverage": 1.0,
           "core_ok": true,
           "omitted_broken": 0,
           "omitted_legal": 0,
           "omitted": {},
           "legal_approved": true,
-          "legal_keys": 118,
+          "legal_keys": 125,
           "review_verified": true
         }
       }
@@ -146,16 +178,16 @@
         "website": {
           "published": false,
           "approved": 4,
-          "total": 557,
-          "coverage": 0.0091,
+          "total": 577,
+          "coverage": 0.0088,
           "core_ok": false,
           "omitted_broken": 0,
-          "omitted_legal": 118,
+          "omitted_legal": 125,
           "omitted": {
             "review_no_approval": 2
           },
           "legal_approved": false,
-          "legal_keys": 118,
+          "legal_keys": 125,
           "review_verified": true,
           "reason": "coverage 0.01 below 0.9"
         }
@@ -170,7 +202,7 @@
       "english_name": "Persian",
       "native_name": "فارسی",
       "published": false,
-      "reason": "website: coverage 0.67 below 0.9",
+      "reason": "website: coverage 0.65 below 0.9",
       "human_reviewed": false,
       "machine_label": true,
       "review_verified": false,
@@ -179,16 +211,16 @@
         "website": {
           "published": false,
           "approved": 294,
-          "total": 557,
-          "coverage": 0.6697,
+          "total": 577,
+          "coverage": 0.6504,
           "core_ok": false,
           "omitted_broken": 0,
-          "omitted_legal": 118,
+          "omitted_legal": 125,
           "omitted": {},
           "legal_approved": false,
-          "legal_keys": 118,
+          "legal_keys": 125,
           "review_verified": true,
-          "reason": "coverage 0.67 below 0.9"
+          "reason": "coverage 0.65 below 0.9"
         }
       }
     },
@@ -210,14 +242,14 @@
         "website": {
           "published": false,
           "approved": 0,
-          "total": 557,
+          "total": 577,
           "coverage": 0.0,
           "core_ok": false,
           "omitted_broken": 0,
-          "omitted_legal": 118,
+          "omitted_legal": 125,
           "omitted": {},
           "legal_approved": false,
-          "legal_keys": 118,
+          "legal_keys": 125,
           "review_verified": true,
           "reason": "no approved strings"
         }
@@ -241,14 +273,14 @@
         "website": {
           "published": false,
           "approved": 0,
-          "total": 557,
+          "total": 577,
           "coverage": 0.0,
           "core_ok": false,
           "omitted_broken": 0,
-          "omitted_legal": 118,
+          "omitted_legal": 125,
           "omitted": {},
           "legal_approved": false,
-          "legal_keys": 118,
+          "legal_keys": 125,
           "review_verified": true,
           "reason": "no approved strings"
         }
@@ -272,14 +304,14 @@
         "website": {
           "published": false,
           "approved": 0,
-          "total": 557,
+          "total": 577,
           "coverage": 0.0,
           "core_ok": false,
           "omitted_broken": 0,
-          "omitted_legal": 118,
+          "omitted_legal": 125,
           "omitted": {},
           "legal_approved": false,
-          "legal_keys": 118,
+          "legal_keys": 125,
           "review_verified": true,
           "reason": "no approved strings"
         }
@@ -303,16 +335,16 @@
         "website": {
           "published": false,
           "approved": 4,
-          "total": 557,
-          "coverage": 0.0091,
+          "total": 577,
+          "coverage": 0.0088,
           "core_ok": false,
           "omitted_broken": 0,
-          "omitted_legal": 118,
+          "omitted_legal": 125,
           "omitted": {
             "review_no_approval": 2
           },
           "legal_approved": false,
-          "legal_keys": 118,
+          "legal_keys": 125,
           "review_verified": true,
           "reason": "coverage 0.01 below 0.9"
         }
@@ -327,7 +359,7 @@
       "english_name": "Turkish",
       "native_name": "Türkçe",
       "published": false,
-      "reason": "website: coverage 0.70 below 0.9",
+      "reason": "website: coverage 0.68 below 0.9",
       "human_reviewed": false,
       "machine_label": true,
       "review_verified": false,
@@ -336,18 +368,18 @@
         "website": {
           "published": false,
           "approved": 307,
-          "total": 557,
-          "coverage": 0.6993,
+          "total": 577,
+          "coverage": 0.6792,
           "core_ok": false,
           "omitted_broken": 0,
-          "omitted_legal": 118,
+          "omitted_legal": 125,
           "omitted": {
-            "review_self_approved": 78
+            "review_self_approved": 62
           },
           "legal_approved": false,
-          "legal_keys": 118,
+          "legal_keys": 125,
           "review_verified": true,
-          "reason": "coverage 0.70 below 0.9"
+          "reason": "coverage 0.68 below 0.9"
         }
       }
     },
@@ -360,7 +392,7 @@
       "english_name": "Chinese (Simplified)",
       "native_name": "中文（简体）",
       "published": false,
-      "reason": "website: coverage 0.73 below 0.9",
+      "reason": "website: coverage 0.71 below 0.9",
       "human_reviewed": false,
       "machine_label": true,
       "review_verified": false,
@@ -369,16 +401,16 @@
         "website": {
           "published": false,
           "approved": 321,
-          "total": 557,
-          "coverage": 0.7312,
+          "total": 577,
+          "coverage": 0.7102,
           "core_ok": false,
           "omitted_broken": 0,
-          "omitted_legal": 118,
+          "omitted_legal": 125,
           "omitted": {},
           "legal_approved": false,
-          "legal_keys": 118,
+          "legal_keys": 125,
           "review_verified": true,
-          "reason": "coverage 0.73 below 0.9"
+          "reason": "coverage 0.71 below 0.9"
         }
       }
     }
