@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T12:31:23Z",
-  "source_commit": "d1285de300ea7e38b2c6e2320a044ece92717ba9",
+  "generated_at": "2026-12-30T17:49:30Z",
+  "source_commit": "fcc20b745aa6648995ee89001a67c10517675b39",
   "locales": [
     {
       "code": "ar",
@@ -26,7 +26,9 @@
           "core_ok": true,
           "omitted_broken": 0,
           "omitted_legal": 125,
-          "omitted": {},
+          "omitted": {
+            "legal_english_only": 125
+          },
           "legal_approved": false,
           "legal_keys": 125,
           "review_verified": true
