@@ -7,7 +7,7 @@
   "catalog": {
     "name": "Catalog",
     "description": "Items, categories, modifiers, stock, promotions, vouchers, imports and the menu designer.",
-    "keys": 1164
+    "keys": 1184
   },
   "orders": {
     "name": "Orders",
@@ -27,12 +27,12 @@
   "settings": {
     "name": "Settings",
     "description": "Settings, admin menus, locations, registers, country settings, translations and the subscription.",
-    "keys": 1838
+    "keys": 1859
   },
   "tills": {
     "name": "Tills",
     "description": "Tills and devices: sync, pairing, Bluetooth devices, status chips, diagnostics, recovery and uninstall.",
-    "keys": 694
+    "keys": 697
   },
   "setup": {
     "name": "Setup",
@@ -42,7 +42,7 @@
   "selforder": {
     "name": "Self-order",
     "description": "The self-order kiosk's customer pages.",
-    "keys": 49
+    "keys": 60
   },
   "receipts-and-legal": {
     "name": "Receipts and legal",
@@ -52,16 +52,16 @@
   "plugins": {
     "name": "Plugins",
     "description": "The plugin marketplace, plugin pages and the assistant.",
-    "keys": 488
+    "keys": 492
   },
   "support": {
     "name": "Support",
     "description": "Help, the user manual links and issue reports.",
-    "keys": 88
+    "keys": 90
   },
   "common": {
     "name": "Common",
     "description": "Shared words and messages used across many screens.",
-    "keys": 176
+    "keys": 184
   }
 }

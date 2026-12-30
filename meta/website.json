@@ -2754,57 +2754,7 @@
       "main"
     ]
   },
-  "pricing.f.plus.2": {
-    "explanation": "One bullet in the feature list of the Local Plus plan card on the Pricing page. Describes only what exists today. Plan names are product names; keep them as written.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
-  "pricing.f.plus.3": {
-    "explanation": "One bullet in the feature list of the Local Plus plan card on the Pricing page. Describes only what exists today. Plan names are product names; keep them as written.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
   "pricing.f.pro.1": {
-    "explanation": "One bullet in the feature list of the Pro plan card on the Pricing page. Describes only what exists today. Plan names are product names; keep them as written.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
-  "pricing.f.pro.2": {
-    "explanation": "One bullet in the feature list of the Pro plan card on the Pricing page. Describes only what exists today. Plan names are product names; keep them as written.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
-  "pricing.f.pro.3": {
-    "explanation": "One bullet in the feature list of the Pro plan card on the Pricing page. Describes only what exists today. Plan names are product names; keep them as written.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
-  "pricing.f.pro.4": {
     "explanation": "One bullet in the feature list of the Pro plan card on the Pricing page. Describes only what exists today. Plan names are product names; keep them as written.",
     "flags": "",
     "labels": [
@@ -2824,8 +2774,8 @@
       "main"
     ]
   },
-  "pricing.f.shop.2": {
-    "explanation": "One bullet in the feature list of the Shop plan card on the Pricing page. Describes only what exists today. Plan names are product names; keep them as written.",
+  "pricing.free.card": {
+    "explanation": "Second line under \"Free\" on the Local plan card. Same claim as the FAQ answer faq.a2.",
     "flags": "",
     "labels": [
       "legal"
@@ -2834,8 +2784,18 @@
       "main"
     ]
   },
-  "pricing.f.shop.3": {
-    "explanation": "One bullet in the feature list of the Shop plan card on the Pricing page. Describes only what exists today. Plan names are product names; keep them as written.",
+  "pricing.free.note": {
+    "explanation": "Line under \"Free\" on the Local plan card.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.gap.accountant": {
+    "explanation": "The accountant line of the \"Not yet\" list on every Pricing page but the German one. Same claim as wiz.gap.accountant, without the German DATEV example.",
     "flags": "",
     "labels": [
       "legal"
@@ -2845,7 +2805,27 @@
     ]
   },
   "pricing.lede": {
-    "explanation": "Intro paragraph under the Pricing heading. Claims: the app is free on the shop's own hardware, paid features are in the cloud plans, the software is never charged per till, and in Germany the shop also needs a fiscal device (TSE), a separate product that is not part of any plan price. Must not say or imply that we do not sell a TSE, or that a plan includes one.",
+    "explanation": "Intro paragraph under the Pricing heading. Claims: the app is free on the shop's own hardware, paid features are in the cloud plans, and one main till is free with any number of connected tills. Shown in every country; the German fiscal device sentence is pricing.lede.de.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.lede.de": {
+    "explanation": "Second intro sentence of the Pricing page, shown on the German page only: a fiscal device (TSE) is needed and is a separate product. Must not say or imply that we do not sell a TSE, or that a plan includes one.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.legal.merchant": {
+    "explanation": "Link text to the Merchant Terms (legal page) at the foot of the German and eurozone Pricing pages.",
     "flags": "",
     "labels": [
       "legal"
@@ -2875,7 +2855,7 @@
     ]
   },
   "pricing.market.eu": {
-    "explanation": "Heading and button label for the price list that applies in euro countries other than Germany. Country group plus the currency code.",
+    "explanation": "Heading and button label for the price list of the euro countries. Country group plus the currency code.",
     "flags": "",
     "labels": [
       "legal"
@@ -2962,6 +2942,1216 @@
       "main"
     ]
   },
+  "pricing.t.about": {
+    "explanation": "Accessible name of the \"?\" button next to a feature.\n\nPlaceholders:\n- 1: {feature} — the feature name of that row",
+    "flags": "placeholders:\"{feature}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.accounts": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.age": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.appointments": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.appointments.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Appointment calendar on the till\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.approval": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.approval.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Manager approval with a PIN\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.archive": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.bookingpage": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.bookingpage.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Online booking page\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.bookingsync": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.browserreports": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.card": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.card.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Card payments with your own provider\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.cash": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.catalogue": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.catalogue.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"One cloud catalogue for all tills\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.categories": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.connector": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.connector.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Connect ChatGPT or Claude\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.copy": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.copy.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Download a copy of your shop data\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.count": {
+    "explanation": "Next to the heading 'Included in every plan': how many features the list has. Always more than 1.\n\nPlaceholders:\n- 1: {n} — the number of features",
+    "flags": "placeholders:\"{n}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.csv": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.customers": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.customers.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Customer list\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.dayend": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.drawer": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.drawer.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Cash drawer\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.feature": {
+    "explanation": "Heading of the first column of the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.forecast": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.g.cloud": {
+    "explanation": "Group heading in the plan comparison table. Short.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.g.extras": {
+    "explanation": "Group heading in the plan comparison table. Short.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.g.online": {
+    "explanation": "Group heading in the plan comparison table. Short.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.g.payments": {
+    "explanation": "Group heading in the plan comparison table. Short.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.g.reports": {
+    "explanation": "Group heading in the plan comparison table. Short.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.g.selling": {
+    "explanation": "Group heading in the plan comparison table. Short.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.g.staff": {
+    "explanation": "Group heading in the plan comparison table. Short.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.g.stock": {
+    "explanation": "Group heading in the plan comparison table. Short.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.g.support": {
+    "explanation": "Group heading in the plan comparison table. Short.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.goodsin": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.held": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.help": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.import": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.import.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Product import and export\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.invoices": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.kiosk": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.kiosk.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Self-order kiosk\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.kitchen": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.kitchen.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Kitchen printers and screens\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.labels": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.labels.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Shelf and price labels\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.languages": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.languages.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Other languages on the till\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.levels": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.locations": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.looks": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.looks.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Themes\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.manage": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.manage.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Manage the shop from a browser\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.margins": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.members": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.members.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"People managing from a browser\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.messages": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.mobilesync": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.new": {
+    "explanation": "Heading of a group of rows in the plan comparison table: the features that start with this plan.\n\nPlaceholders:\n- 1: {plan} — the plan name, a product name",
+    "flags": "placeholders:\"{plan}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.no": {
+    "explanation": "Screen-reader text of a dash in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.offline": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.oldvouchers": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.orderadvice": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.ordering": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.ownroles": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.ownroles.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Your own staff roles\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.phone": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.photos": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.plugins": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.promotions": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.receipts": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.report": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.sales": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.same": {
+    "explanation": "Heading of the closed list of features that every plan has, the free one included.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.scan": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.scan.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Barcode scanning\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.sell": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.sharedcatalogue": {
+    "explanation": "Name of a feature in the plan comparison table and on the Multi-location card. Not available yet: always shown with the word Coming.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.sharedreports": {
+    "explanation": "Name of a feature in the plan comparison table and on the Multi-location card. Not available yet: always shown with the word Coming.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.shifts": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.soon": {
+    "explanation": "Cell text: planned on this plan, not available yet. Very short.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.soon.note": {
+    "explanation": "Note under the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.split": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.status": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.stocklocations": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.stocklocations.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Several stock locations\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.stocktake": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.tables": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.tillai": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.tillai.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"AI assistant on the till\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.tills": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.tills.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Several tills in one shop\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.tippayout": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.tips": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.title": {
+    "explanation": "Heading above the plan comparison table. The table shows only the features that differ between the plans.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.tracking": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.tracking.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Order tracking on the customer’s phone\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.ukvat": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.ukvat.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Eat-in and takeaway VAT\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.updates": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.v.basic": {
+    "explanation": "Cell text: the basic extent of this feature. Very short.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.v.local": {
+    "explanation": "Cell text: kept on the till only, not in the cloud. Very short.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.v.members": {
+    "explanation": "Cell text: the owner and up to {n} more people. Very short.\n\nPlaceholders:\n- 1: {n} — number of people besides the owner",
+    "flags": "placeholders:\"{n}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.v.multi": {
+    "explanation": "Cell text: locations included, and the most possible with paid extra locations.\n\nPlaceholders:\n- 1: {n} — locations included\n- 2: {max} — the most locations in total",
+    "flags": "placeholders:\"{n}\":\"{max}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.v.owner": {
+    "explanation": "Cell text: only the owner. Very short.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.v.year": {
+    "explanation": "Cell text: how long the cloud archive is kept.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.v.years": {
+    "explanation": "Cell text: how long the cloud archive is kept.\n\nPlaceholders:\n- 1: {n} — number of years",
+    "flags": "placeholders:\"{n}\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.variants": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.vouchers": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.webhook": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.webhook.more": {
+    "explanation": "Short explanation behind the \"?\" of the feature \"Webhook connector\" in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.webshop": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.website": {
+    "explanation": "Feature name (row heading) in the plan comparison table of the Pricing page. Short; says only what exists today, or is marked Coming in its cells.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.t.yes": {
+    "explanation": "Screen-reader text of a tick in the plan comparison table.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "pricing.talk": {
     "explanation": "Price line of the Enterprise and chains card: no list price, the visitor contacts us.",
     "flags": "",
@@ -3032,8 +4222,68 @@
       "main"
     ]
   },
+  "pricing.ukonly": {
+    "explanation": "Note above the plan cards on the German and eurozone Pricing pages: paid plans can be bought online only in the United Kingdom (Subscription Terms 1.4). The words 'contact us' become a link in English.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "pricing.vat": {
     "explanation": "Statement on the Pricing page: every price is net of VAT, and the plans are sold to businesses only (not to consumers). Both sentences are needed: net prices may be shown only for an offer to businesses. Legal wording, keep exact.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.who.local": {
+    "explanation": "One short line under the plan name on its card: who the plan is for.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.who.multi": {
+    "explanation": "One short line under the plan name on its card: who the plan is for.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.who.plus": {
+    "explanation": "One short line under the plan name on its card: who the plan is for.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.who.pro": {
+    "explanation": "One short line under the plan name on its card: who the plan is for.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "pricing.who.shop": {
+    "explanation": "One short line under the plan name on its card: who the plan is for.",
     "flags": "",
     "labels": [
       "legal"
@@ -3751,7 +5001,7 @@
     ]
   },
   "why.hardware.d": {
-    "explanation": "Benefit text: old PC, laptop, Raspberry Pi, Android tablet or phone; unlimited tills, never charged per till.",
+    "explanation": "Benefit text: old PC, laptop, Raspberry Pi, Android tablet or phone; free for one main till, with any number of connected tills.",
     "flags": "",
     "labels": [
       "legal"
@@ -4231,7 +5481,7 @@
     ]
   },
   "wiz.o.needs.archive": {
-    "explanation": "Answer option (checkbox) in the needs question of the Find your setup wizard: a cloud archive that keeps receipts and reports for 7 to 10 years. Do not add 'legal', 'compliant' or 'audit-proof'. Short label; must fit one line on a phone. Retention-period claim.",
+    "explanation": "Answer option (checkbox) in the needs question of the Find your setup wizard: a cloud archive that keeps day-end reports for 7 to 10 years. Do not add 'legal', 'compliant' or 'audit-proof'. Short label; must fit one line on a phone. Retention-period claim.",
     "flags": "",
     "labels": [
       "legal"
@@ -4639,7 +5889,7 @@
     ]
   },
   "wiz.r.archive": {
-    "explanation": "Reason bullet: from the Pro plan the cloud archive keeps receipts and reports 7 years in the UK and 10 years elsewhere; Shop keeps 2 years, Local Plus 1 year; every plan can export records. Do not add 'legal', 'compliant', 'audit-proof' or similar: the shop's own obligations are not judged here. Legal-sensitive.",
+    "explanation": "Reason bullet: from the Pro plan the cloud archive keeps day-end reports 7 years in the UK and 10 years elsewhere; Shop keeps 2 years, Local Plus 1 year; every plan can export records. Do not add 'legal', 'compliant', 'audit-proof' or similar: the shop's own obligations are not judged here. Legal-sensitive.",
     "flags": "",
     "labels": [
       "legal"
@@ -4707,7 +5957,7 @@
     ]
   },
   "wiz.r.multi": {
-    "explanation": "Reason bullet for several locations: they need one central catalogue, pricing and reports.",
+    "explanation": "Reason bullet for the Multi-location plan: several locations in one account. Do not promise a shared catalogue, prices or reports: they are not available yet.",
     "flags": "",
     "labels": [],
     "lines": [

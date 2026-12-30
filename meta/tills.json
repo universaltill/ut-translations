@@ -1742,6 +1742,14 @@
       "main"
     ]
   },
+  "status.update_keep_selling": {
+    "explanation": "Button in the box that shows an update downloading. Hides the box so the shop can go on selling; the update goes on and restarts the till once no sale is open.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "status.update_megabytes": {
     "explanation": "Size shown in the status-bar update button when the total download size is not known; fills the amount of the download progress text.\n\nPlaceholders:\n- %s: megabytes downloaded so far, with one decimal such as 12.3",
     "flags": "placeholders:\"%s\"",
@@ -2940,6 +2948,14 @@
       "0.34"
     ]
   },
+  "tills.discovery.android_hint": {
+    "explanation": "Advice shown after a joining till finds no main till on the network. The placeholders are the Settings navigation label, the Tills & devices section label, and the Android network access switch label.\n\nPlaceholders:\n- %s: Settings navigation label\n- %s: Tills & devices section label\n- %s: Shop and sync page label\n- %s: Network and security heading\n- %s: Android network access switch label",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "tills.discovery.denied": {
     "explanation": "",
     "flags": "",
@@ -3106,6 +3122,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "tills.join_busy": {
+    "explanation": "Shown beside a spinner while a new till joins the shop and copies its data.",
+    "flags": "max-length:80",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "tills.join_code": {

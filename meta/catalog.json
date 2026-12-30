@@ -373,6 +373,134 @@
       "0.34"
     ]
   },
+  "backoffice.mode.change_ok": {
+    "explanation": "Button that confirms changing what the device is for",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.mode.hint": {
+    "explanation": "Explanation behind the question mark next to the three buttons",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.mode.kiosk": {
+    "explanation": "Button: use this device as a self-order kiosk for customers",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.mode.kiosk_confirm": {
+    "explanation": "Question before the device becomes a customer kiosk",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.mode.kiosk_ok": {
+    "explanation": "Button that confirms turning the device into a customer kiosk",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.mode.office": {
+    "explanation": "Button: use this device as a back office",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.mode.office_confirm": {
+    "explanation": "Question before the device becomes a back office",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.mode.sell_confirm": {
+    "explanation": "Question before the device becomes a sell screen",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.mode.title": {
+    "explanation": "Title above three buttons that choose what this device is for",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.nav.filter": {
+    "explanation": "Placeholder and label of the box that filters the back office menu",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.nav.more": {
+    "explanation": "Branch of the back office menu holding pages added by plugins",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.nav.none": {
+    "explanation": "Shown when no row of the back office menu matches the typed text",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.nav.overview": {
+    "explanation": "First row of the back office menu: today's sales and problems",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.nav.people": {
+    "explanation": "Branch of the back office menu holding customers, logins and staff",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.nav.sales": {
+    "explanation": "Branch of the back office menu holding reports, journal, shifts, orders and vouchers",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "backoffice.nav.shop": {
+    "explanation": "Branch of the back office menu holding tables, kitchen stations, devices and plugins",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "backoffice.no_problems": {
     "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
@@ -2770,6 +2898,14 @@
       "0.34"
     ]
   },
+  "catalog.image.bg_custom": {
+    "explanation": "Background choice after removing a photo's background, beside Tile color, White and No background: any color the person picks.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "catalog.image.bg_tile_colour": {
     "explanation": "",
     "flags": "",
@@ -2795,6 +2931,30 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "catalog.image.colour_code": {
+    "explanation": "Label of the text field for a color written as a code such as #ffcc00.",
+    "flags": "max-length:24",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.image.colour_hue": {
+    "explanation": "Screen reader name of the rainbow bar that chooses the color.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.image.colour_shade": {
+    "explanation": "Screen reader name of the field that chooses how strong and how bright the color is.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "catalog.image.cutout_no_subject": {
@@ -9615,11 +9775,10 @@
     ]
   },
   "vouchers.detail.back": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },

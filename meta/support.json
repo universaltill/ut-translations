@@ -236,6 +236,14 @@
       "0.34"
     ]
   },
+  "issuereport.logs_title": {
+    "explanation": "Label before a ? that explains which technical logs go with an issue report.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "issuereport.mic_error": {
     "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
@@ -431,6 +439,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "issuereport.resize": {
+    "explanation": "Name of the corner that resizes the issue report window.",
+    "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "issuereport.route_note": {

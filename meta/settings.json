@@ -9,14 +9,6 @@
       "main"
     ]
   },
-  "about.back_link": {
-    "explanation": "Link text at the top of the open-source licences page that returns to the About screen.",
-    "flags": "",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "about.credit_names": {
     "explanation": "Label of the credit line for the country names (Unicode CLDR).",
     "flags": "",
@@ -4686,6 +4678,14 @@
       "0.34"
     ]
   },
+  "settings.backup.list_title": {
+    "explanation": "Heading over the list of backups kept on this till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.backup.newest_kept": {
     "explanation": "Label on the newest backup row, which has no Delete button because it is always kept.",
     "flags": "max-length:20",
@@ -4719,6 +4719,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.backup.now_name": {
+    "explanation": "Name of the row whose button makes a backup now.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.backup.picker_cancelled": {
@@ -5102,6 +5110,22 @@
   "settings.backup.upload.title": {
     "explanation": "Heading of the part of Settings → Backups where a manager uploads a backup file (for example from a USB stick) to restore it.",
     "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.backup.working_now": {
+    "explanation": "Shown beside a spinner while the till makes a backup.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.backup.working_restore": {
+    "explanation": "Shown beside a spinner while the till prepares a backup for restore.",
+    "flags": "max-length:60",
     "labels": [],
     "lines": [
       "main"
@@ -6294,6 +6318,14 @@
       "0.34"
     ]
   },
+  "settings.data.warn_short": {
+    "explanation": "Short warning above the button Clear transaction history. The full text is behind the ? button.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.delivery.sound_on": {
     "explanation": "Option of the delivery chime setting: new delivery orders play a sound. Very short.",
     "flags": "",
@@ -6359,6 +6391,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.diagnostics.code_from": {
+    "explanation": "Explains where the activation code comes from.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.diagnostics.code_label": {
@@ -6543,6 +6583,14 @@
   },
   "settings.diagnostics.gallery_up_to_date": {
     "explanation": "Settings, Diagnostics, Pictures: nothing is waiting to download and nothing failed.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.diagnostics.have_code": {
+    "explanation": "Line that opens the field for the activation code. Most people never need it.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -7169,6 +7217,14 @@
       "0.34"
     ]
   },
+  "settings.display.scale": {
+    "explanation": "Name of the selector for how large the till draws its screens, from 70% to 200%.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.display.small": {
     "explanation": "",
     "flags": "",
@@ -7376,7 +7432,7 @@
     ]
   },
   "settings.display.window_mode_kiosk_help": {
-    "explanation": "Muted help line under the Window mode select in Settings → Display: says that in the desktop app Fullscreen and Kiosk work the same and that without the desktop app, or on macOS, the window stays normal, and that Kiosk is not the Self-order kiosk device profile.",
+    "explanation": "Muted help line under the Window mode select in Settings → Display: explains desktop Fullscreen and Kiosk, Android tablet system-bar visibility and default, unsupported computer shells, and distinguishes Kiosk from the Self-order kiosk device profile.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -9742,11 +9798,10 @@
     ]
   },
   "settings.home.back": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -10860,11 +10915,10 @@
     ]
   },
   "settings.nav.back": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -11106,6 +11160,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.payments.fees_title": {
+    "explanation": "Heading over the list of what each payment provider charges the shop.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.payments.plain_card": {
@@ -11615,14 +11677,6 @@
   "settings.receipt_designer.title": {
     "explanation": "Title of the Settings > Receipts & printers card that leads to the receipt designer, and its menu entry.",
     "flags": "max-length:24",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "settings.recent_changes.back": {
-    "explanation": "Back link to the Settings page.",
-    "flags": "",
     "labels": [],
     "lines": [
       "main"
@@ -12227,6 +12281,46 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.security.off": {
+    "explanation": "Off option for the Power panel PIN setting.",
+    "flags": "max-length:10",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.security.on": {
+    "explanation": "On option for the Power panel PIN setting.",
+    "flags": "max-length:10",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.security.power_pin": {
+    "explanation": "Manager-only setting label for the PIN required on Power panel actions.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.security.power_pin_help": {
+    "explanation": "Explains that the Power panel asks for a PIN only when this setting is on.",
+    "flags": "max-length:100",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.security.title": {
+    "explanation": "Heading for security options in Settings.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.sell_screen.browsing_mode_all_filter_chips": {
@@ -14244,9 +14338,73 @@
       "0.34"
     ]
   },
-  "settings.update.android.night_needs_reopen": {
-    "explanation": "Settings → Software update on a sideload Android till: asks for Display over other apps permission so the app can reopen after a night update.",
+  "settings.update.android.night_grey": {
+    "explanation": "Opens the numbered steps for when Android shows the permission switch greyed out.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.android.night_grey_1": {
+    "explanation": "Step 1 of 4 for a greyed-out switch. The quoted text is Android's own message.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.android.night_grey_2": {
+    "explanation": "Step 2 of 4. \"Open App info\" is the button night_open_info.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.android.night_grey_3": {
+    "explanation": "Step 3 of 4, on Android's App info page. The quoted text is Android's own menu entry.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.android.night_grey_4": {
+    "explanation": "Step 4 of 4. \"Open Android settings\" is the button allow_open.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.android.night_later": {
+    "explanation": "Button: go on without the Android permission; the shop can do it later in Settings.",
+    "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.android.night_needs_install": {
+    "explanation": "Same block as night_needs_reopen, when Android's \"Install unknown apps\" permission is missing. The quoted name is Android's own switch.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.android.night_needs_reopen": {
+    "explanation": "First setup, one-time notice and Settings on a sideload Android till: what to do on Android's Display over other apps page. The quoted names are Android's own wording; use the wording Android shows in your language.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.android.night_open_info": {
+    "explanation": "Button that opens Android's App info page of this app.",
+    "flags": "max-length:30",
     "labels": [],
     "lines": [
       "main"
@@ -14260,9 +14418,9 @@
       "main"
     ]
   },
-  "settings.update.android.night_reopen_help": {
-    "explanation": "Small instructions below the night update permission message in Settings → Software update.",
-    "flags": "",
+  "settings.update.android.night_title": {
+    "explanation": "Title of the first-setup step, the one-time notice and the Settings block that ask for the Android permissions a night update needs.",
+    "flags": "max-length:50",
     "labels": [],
     "lines": [
       "main"
@@ -14270,6 +14428,14 @@
   },
   "settings.update.android.night_unsupported": {
     "explanation": "Settings → Software update on Android versions that cannot install updates by themselves, or in the Play build.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.android.night_why": {
+    "explanation": "One sentence under night_title: why to allow it.",
     "flags": "",
     "labels": [],
     "lines": [

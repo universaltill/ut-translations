@@ -4148,6 +4148,38 @@
       "main"
     ]
   },
+  "plugins.working.downloading": {
+    "explanation": "Shown beside a spinner while a plugin is downloaded. %s is the plugin name.\n\nPlaceholders:\n- %s: the plugin name",
+    "flags": "max-length:60, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.working.installing": {
+    "explanation": "Shown beside a spinner while a plugin is installed. %s is the plugin name.\n\nPlaceholders:\n- %s: the plugin name",
+    "flags": "max-length:60, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.working.removing": {
+    "explanation": "Shown beside a spinner while a plugin is uninstalled. %s is the plugin name.\n\nPlaceholders:\n- %s: the plugin name",
+    "flags": "max-length:60, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "plugins.working.updating": {
+    "explanation": "Shown beside a spinner while a plugin is updated. %s is the plugin name.\n\nPlaceholders:\n- %s: the plugin name",
+    "flags": "max-length:60, placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.error.plugin_stuck": {
     "explanation": "Sale screen refusal when an urgent payment plugin switch has kept the till's requests on hold for 30 seconds and did not end (for example a restore that hangs). Nothing the cashier did ran. Restarting the till finishes or undoes the switch.",
     "flags": "max-length:90",
