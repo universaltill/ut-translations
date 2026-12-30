@@ -1998,6 +1998,70 @@
       "main"
     ]
   },
+  "pay.marks": {
+    "explanation": "Trade mark note under the card companies.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.other.d": {
+    "explanation": "How to use a card machine that is not connected to the till. Card is the button on the till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.other.t": {
+    "explanation": "Card title: a card machine that is not connected to the till.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.stripe.d": {
+    "explanation": "What works with Stripe. Reader S700 and WisePOS E are product names, keep them.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.sub": {
+    "explanation": "Text under the card payments heading: with a connected machine the till sends the amount; the shop has its own contract with the card company.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.sumup.d": {
+    "explanation": "What works with SumUp. SumUp Solo is a product name, keep it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.teya.d": {
+    "explanation": "What works with Teya; the integration is offered in the United Kingdom only. Keep the name Teya.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pay.title": {
+    "explanation": "Heading of the card payments section on the home page.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pilot.ask.i1": {
     "explanation": "Pilot ask bullet: honest day-to-day feedback.",
     "flags": "",
