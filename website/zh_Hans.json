@@ -373,7 +373,6 @@
   "wiz.q.sites": "你有多少个门店？",
   "wiz.q.sites.hint": "收银台数量不受限制：一个门店里想用几台都可以。",
   "wiz.r.huge": "超过 10 个门店需要定制方案。",
-  "wiz.r.multi": "多个门店需要统一的商品目录、定价和报表。",
   "wiz.r.remote": "在浏览器中管理店铺需要云端，从 Local Plus 起提供。",
   "wiz.res.gaps": "暂未提供",
   "wiz.res.guide": "安装指南",
