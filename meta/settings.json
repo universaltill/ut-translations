@@ -14192,14 +14192,6 @@
       "0.34"
     ]
   },
-  "settings.update.android.download_window": {
-    "explanation": "Muted line under the update time in Settings → Software update on a sideloaded Android main/standalone till with automatic updates on: the nightly window (the saved update time plus this till's own offset, 30 minutes long) in which the till downloads and verifies the new app version, only while the app is open on screen; it never installs by itself — a manager installs with a tap at any time no sale or order is open. Tells the manager: the window, that the app must be open on screen in it, and that installing is a manager's tap, never automatic.\n\nPlaceholders:\n- %s: start of this till's nightly download window, HH:MM, e.g. 03:07\n- %s: end of that window, HH:MM, e.g. 03:37",
-    "flags": "placeholders:\"%s\"",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "settings.update.android.downloaded": {
     "explanation": "Android till, status-bar chip and Settings → Software update: the update was downloaded overnight and checked; one tap opens Android's installer. Replaces the whole chip label, so keep 'Update'.\n\nPlaceholders:\n- %s: version number of the downloaded update, without a leading v",
     "flags": "max-length:40, placeholders:\"%s\"",
@@ -14250,6 +14242,46 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "settings.update.android.night_needs_reopen": {
+    "explanation": "Settings → Software update on a sideload Android till: asks for Display over other apps permission so the app can reopen after a night update.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.android.night_ready": {
+    "explanation": "Settings → Software update on a sideload Android 12+ till with automatic updates on and both permissions allowed: nightly installation is available and the till reopens after it.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.android.night_reopen_help": {
+    "explanation": "Small instructions below the night update permission message in Settings → Software update.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.android.night_unsupported": {
+    "explanation": "Settings → Software update on Android versions that cannot install updates by themselves, or in the Play build.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.update.android.night_window": {
+    "explanation": "Muted line under the update time in Settings → Software update on a sideloaded Android main/standalone till with automatic updates on: the nightly window (the saved update time plus this till's own offset, 30 minutes long) in which the till installs an update it has already downloaded. Another line below says when a permission is still missing.\n\nPlaceholders:\n- %s: start of this till's nightly window, HH:MM, e.g. 03:07\n- %s: end of that window, HH:MM, e.g. 03:37",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "settings.update.android.no_bridge": {
