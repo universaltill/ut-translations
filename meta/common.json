@@ -216,6 +216,22 @@
       "0.34"
     ]
   },
+  "common.please_wait": {
+    "explanation": "Shown beside a spinner while the till works on something and no better words are known.",
+    "flags": "max-length:40",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "common.preparing_file": {
+    "explanation": "Shown beside a spinner while the till prepares a file to download.",
+    "flags": "max-length:60",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "common.save": {
     "explanation": "Button that saves a form.",
     "flags": "max-length:24",
@@ -328,6 +344,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "hint.show": {
+    "explanation": "Name, read out by screen readers, of the small ? button that opens a short explanation next to a label.",
+    "flags": "max-length:30",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "notice.dismiss": {
@@ -631,6 +655,14 @@
       "main"
     ]
   },
+  "power.close.enter_hint": {
+    "explanation": "Instruction shown when the Power panel offers Close app so the PIN field's Enter key has a clear action.",
+    "flags": "max-length:70",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "power.close.hint": {
     "explanation": "Hint under Close app in the Power panel on a computer.",
     "flags": "max-length:110",
@@ -642,6 +674,22 @@
   "power.close.hint_android": {
     "explanation": "Hint under Close app in the Power panel on an Android tablet.",
     "flags": "max-length:170",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.close.still_open": {
+    "explanation": "Shown after the app remains open for 15 seconds after accepting Close app.",
+    "flags": "max-length:90",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.close.try_again": {
+    "explanation": "Power panel action label after an accepted close did not stop the app.",
+    "flags": "max-length:30",
     "labels": [],
     "lines": [
       "main"
@@ -722,6 +770,14 @@
   "power.error.pin_invalid": {
     "explanation": "Inline message when the manager PIN in the Power panel is wrong.",
     "flags": "max-length:50",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.error.pin_not_authorized": {
+    "explanation": "Power panel message when a correct PIN belongs to a person without manager permission.",
+    "flags": "max-length:110",
     "labels": [],
     "lines": [
       "main"
@@ -952,7 +1008,7 @@
     ]
   },
   "power.update.android.hint": {
-    "explanation": "Power panel hint under the Android Update and close button.",
+    "explanation": "Power panel hint under the Android Update now button.",
     "flags": "",
     "labels": [],
     "lines": [
@@ -1024,7 +1080,7 @@
     ]
   },
   "power.update.line.android": {
-    "explanation": "Update line on an Android till, where the Power panel has an Update and close button.\n\nPlaceholders:\n- %s: new version",
+    "explanation": "Update line on an Android till, where the Power panel has an Update now button.\n\nPlaceholders:\n- %s: new version",
     "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [
@@ -1146,6 +1202,14 @@
   "power.update.line.test_build": {
     "explanation": "Update line on a development or test build.\n\nPlaceholders:\n- %s: running version",
     "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "power.update.line.version": {
+    "explanation": "Power panel: the version this till runs. The placeholder is the version number.\n\nPlaceholders:\n- %s: version number",
+    "flags": "max-length:30, placeholders:\"%s\"",
     "labels": [],
     "lines": [
       "main"

@@ -1884,14 +1884,6 @@
       "main"
     ]
   },
-  "customers.detail.back": {
-    "explanation": "Link at the top of a customer's page that goes back to the full Customers list.",
-    "flags": "max-length:24",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "customers.dup.save_anyway": {
     "explanation": "Button on the duplicate warning that saves the customer although another customer has the same email or phone.",
     "flags": "max-length:24",
@@ -5646,6 +5638,14 @@
     "lines": [
       "main",
       "0.34"
+    ]
+  },
+  "refund.tip_included": {
+    "explanation": "Short line shown with the refund total when a whole-sale refund includes a tip.\n\nPlaceholders:\n- %s: tip amount",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
     ]
   },
   "refund.title": {

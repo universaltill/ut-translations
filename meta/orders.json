@@ -302,11 +302,10 @@
     ]
   },
   "channel_orders.detail.back": {
-    "explanation": "Link back to the Online orders list.",
+    "explanation": "Link back to the Online orders list.\n\nOnly used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
