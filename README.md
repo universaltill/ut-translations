@@ -151,7 +151,14 @@ status is missing or failed, and it is closed if `main` catches up.
   every non-legal-omitted `core` key shipped,
   `omitted_broken` <= `max_broken_ratio` (0.10). Per-language and
   per-surface overrides live in `config/publish-policy.json`.
-- URL locales (`config/locale-regions.json`) are the owner's twelve choices;
+- `not_published` in `config/publish-policy.json` lists the languages that are
+  in Weblate for the till only (`en_GB`, `en_US`), each with its reason: they
+  get no URL locale. Give a new regional variant an entry there or its own
+  address in `config/locale-regions.json`: otherwise the run fails when the
+  derived address is already taken (`en_GB` and `en` both give `en-gb`) or
+  Babel is missing, and uses the derived address when it is free.
+- URL locales (`config/locale-regions.json`) are the owner's twelve choices
+  plus `ar-qa`;
   any other language is derived by CLDR (Babel, if installed) or the run
   fails asking for an entry. Two languages on one URL locale fail the run.
   Direction comes from Weblate's `/api/languages/<code>/`. English and native
@@ -227,6 +234,12 @@ dispatches `test.yml` and `commit-attribution.yml` on `sync/english`. Token:
 `contents`, `pull-requests` and `actions` write, job level (`actions` for the
 two dispatches; it also allows cancelling or re-running runs in this repo,
 accepted).
+
+**Weblate's English is checked against `main` every hour
+(`weblate-totals.yml`, ut-docs#6442).** GitHub's push webhook makes Weblate pull
+and rescan; the job compares each area's key count and file version on
+Weblate's public API with `main` and goes red when Weblate is behind. Repair:
+Weblate, project, Repository maintenance, rescan all translation files.
 
 **How the bots' pull requests meet the required checks (ut-docs#6442).** GitHub
 does not count the checks of a `workflow_dispatch` run towards a ruleset
