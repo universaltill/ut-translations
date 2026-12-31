@@ -9,6 +9,16 @@
       "main"
     ]
   },
+  "about.addresses_help_links": {
+    "explanation": "About screen on Android: one short line under the web addresses, which stand below the links for a till that has no browser or is locked to this app.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "about.credit_names": {
     "explanation": "Label of the credit line for the country names (Unicode CLDR).",
     "flags": "",
@@ -21,16 +31,6 @@
   },
   "about.credit_names_licence": {
     "explanation": "Name of the licence of the country names data (Unicode License v3), a link on the About screen.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
-  "about.credit_names_notice": {
-    "explanation": "Unicode copyright notice shown with the country-names credit (required by the Unicode License v3).",
     "flags": "",
     "labels": [
       "legal"
@@ -61,16 +61,6 @@
   },
   "about.credit_places_licence": {
     "explanation": "Name of the licence of the place data (Creative Commons Attribution 4.0), a link on the About screen.",
-    "flags": "",
-    "labels": [
-      "legal"
-    ],
-    "lines": [
-      "main"
-    ]
-  },
-  "about.credit_places_royalmail": {
-    "explanation": "Royal Mail notice shown with the place data, which holds GB outward postcodes from GeoNames.",
     "flags": "",
     "labels": [
       "legal"
@@ -12461,18 +12451,30 @@
       "main"
     ]
   },
-  "settings.shop_details.country_label": {
-    "explanation": "Label of the country row on Settings > Shop details.",
-    "flags": "max-length:20",
+  "settings.shop_details.country_confirm": {
+    "explanation": "Question asked before the shop's country is changed on Settings > Shop details; %s is the new country's name. Tax rates and currency are not changed by it.\n\nPlaceholders:\n- %s: the name of the new country, such as Germany",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.country_confirm_ok": {
+    "explanation": "Button that confirms changing the shop's country.",
+    "flags": "max-length:30",
     "labels": [],
     "lines": [
       "main"
     ]
   },
-  "settings.shop_details.country_search": {
-    "explanation": "Placeholder of the country search box (a list of every country opens as you type).",
-    "flags": "max-length:30",
-    "labels": [],
+  "settings.shop_details.country_locked_hint": {
+    "explanation": "Text behind the ? beside the shop's country when it cannot be changed by this person: a signing device (fiscal device) is confirmed for the country.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]
@@ -12483,6 +12485,14 @@
     "labels": [
       "legal"
     ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.shop_details.error.country_confirm": {
+    "explanation": "Refusal when a save carries a new country that was not confirmed. Nothing was saved.",
+    "flags": "",
+    "labels": [],
     "lines": [
       "main"
     ]
