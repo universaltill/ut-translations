@@ -7,6 +7,14 @@
       "main"
     ]
   },
+  "address.check": {
+    "explanation": "Calm note beside a town, postcode or region after another country or region was picked: our place data has this value elsewhere, not here. The text stays and can be saved. Never word it as a fact about the place.\n\nPlaceholders:\n- %[1]s: the text in the box, such as Leeds\n- %[2]s: the chosen country or region, such as Germany",
+    "flags": "placeholders:\"%[1]s\":\"%[2]s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "address.company": {
     "explanation": "Label of the optional company or business name above an address.",
     "flags": "",
@@ -26,6 +34,14 @@
   "address.country_code_placeholder": {
     "explanation": "Placeholder of the plain country box shown until the address data has been downloaded: a two-letter country code. Very short.",
     "flags": "max-length:20",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "address.country_unknown": {
+    "explanation": "Refusal under the country field (customer address, Settings > Shop details) when the typed text is no country in the list; the country chosen before stays.",
+    "flags": "",
     "labels": [],
     "lines": [
       "main"
@@ -66,6 +82,14 @@
   "address.region": {
     "explanation": "Label of the optional region, state, province or county of an address.",
     "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "address.region_other": {
+    "explanation": "Last row of the region / state list on an address form: turns the list into a text box.",
+    "flags": "max-length:40",
     "labels": [],
     "lines": [
       "main"
