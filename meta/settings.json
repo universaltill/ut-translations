@@ -90,7 +90,7 @@
     ]
   },
   "about.delete_account_howto": {
-    "explanation": "Short note under the About links saying the Universal Till website explains how to ask for account deletion.",
+    "explanation": "Short note beside the delete-account link on the About screen and in Settings: the person deletes the account on my.universaltill.com, and the till keeps its data. Delete my account is the button name there.",
     "flags": "",
     "labels": [
       "legal"
@@ -4451,6 +4451,16 @@
   },
   "registration.notice.v4.stop_hint": {
     "explanation": "The right to object, the stop switch, the deletion sentence (an unclaimed shop without an account has its shop name, till name and city deleted from the cloud), the person rights and the right to complain. 'Settings > Privacy' and 'Send usage facts' must match settings.privacy.title and settings.registration.send_usage_facts. checkin-notice-v3 (ADR-0238, legal-reviews/2026-12-02-shop-names-location-contact-7716.md s.6b); legal text, translate faithfully, do not add or remove a data item.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.about.delete_account": {
+    "explanation": "Button in Settings, About, on iPhone, iPad and Android: opens the page for deleting the Universal Till account.",
     "flags": "",
     "labels": [
       "legal"
