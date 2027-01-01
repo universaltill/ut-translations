@@ -173,8 +173,6 @@
   "status.update_restart_pending": "Mise à jour installée — un redémarrage est en attente. Redémarrez la caisse pour finaliser",
   "status.update_restarting": "Redémarrage…",
   "status.update_retrying": "Nouvel essai (essai %s)…",
-  "status.update_retrying_long": "Connexion lente — nouvel essai (essai %s). Les ventes ne sont pas affectées.",
-  "status.update_retrying_progress": "Nouvel essai (essai %s)… %s",
   "status.update_uptodate": "Déjà à jour",
   "sync.banner_open_primary": "Modifier depuis la caisse principale",
   "sync.banner_open_primary_unavailable": "Modifier cela depuis la caisse principale",

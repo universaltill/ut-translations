@@ -128,7 +128,6 @@
   "customers.col.last_visit": "Last visit",
   "customers.col.name": "Name",
   "customers.col.phone": "Phone",
-  "customers.detail.back": "All customers",
   "customers.empty": "There are no customers on this register yet. Customers appear here when they are imported into your shop, or when sample data is loaded. They cannot be added by hand on this page yet.",
   "customers.error.not_found": "There is no such customer on this register.",
   "customers.error.replica_use_primary": "Not saved. This register follows a main register — change customer notes on the main register.",

@@ -122,7 +122,6 @@
   "customers.col.last_visit": "Última visita",
   "customers.col.name": "Nome",
   "customers.col.phone": "Telefone",
-  "customers.detail.back": "Todos os clientes",
   "customers.error.not_found": "Não existe esse cliente nesta caixa.",
   "customers.error.replica_use_primary": "Não guardado. Esta caixa segue uma caixa principal — altere as notas do cliente na caixa principal.",
   "customers.field.email": "E-mail",

@@ -120,7 +120,6 @@
   "customers.col.last_visit": "Son ziyaret",
   "customers.col.name": "Ad",
   "customers.col.phone": "Telefon",
-  "customers.detail.back": "Tüm müşteriler",
   "customers.empty": "Bu kasada henüz müşteri yok. Müşteriler, mağazanıza içe aktarıldığında veya örnek veriler yüklendiğinde burada görünür. Bu sayfada henüz elle eklenemezler.",
   "customers.error.not_found": "Bu kasada böyle bir müşteri yok.",
   "customers.error.replica_use_primary": "Kaydedilmedi. Bu kasa bir ana kasayı izliyor — müşteri notlarını ana kasada değiştirin.",

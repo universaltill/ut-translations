@@ -123,7 +123,6 @@
   "customers.col.last_visit": "上次到店",
   "customers.col.name": "姓名",
   "customers.col.phone": "电话",
-  "customers.detail.back": "所有顾客",
   "customers.empty": "此收银机上还没有顾客。顾客导入您的店铺或加载示例数据后会显示在这里。目前还不能在此页面手动添加。",
   "customers.error.not_found": "此收银机上没有该顾客。",
   "customers.error.replica_use_primary": "未保存。此收银机跟随主收银机——请在主收银机上修改顾客备注。",
