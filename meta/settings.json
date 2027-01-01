@@ -7981,15 +7981,44 @@
       "0.34"
     ]
   },
+  "settings.enrol.terms.changed": {
+    "explanation": "Error shown when a person accepts the terms on a page that names an older version of the Data Processing Agreement than the current one; nothing was recorded.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "settings.enrol.terms.dpa_link": {
+    "explanation": "Link next to the terms checkbox that opens the Data Processing Agreement in a new tab.",
+    "flags": "max-length:40",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "settings.enrol.terms.label": {
-    "explanation": "Label of the checkbox the operator ticks to accept the Universal Till Merchant Terms before the till registers with the cloud (consent wording: translate faithfully, do not soften or add claims).\n\nPlaceholders:\n- %s: the terms version identifier, e.g. v0.1-draft",
+    "explanation": "Label of the checkbox the operator ticks to accept the Universal Till cloud service terms before the till registers with the cloud (consent wording: translate faithfully, do not soften or add claims).\n\nPlaceholders:\n- %s: the terms version identifier, e.g. v0.1-draft\n\nOnly used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "placeholders:\"%s\"",
     "labels": [
       "legal"
     ],
     "lines": [
-      "main",
       "0.34"
+    ]
+  },
+  "settings.enrol.terms.label_both": {
+    "explanation": "Label of the checkbox the operator ticks to accept the Universal Till Merchant Terms before the till registers with the cloud (consent wording: translate faithfully, do not soften or add claims).\n\nPlaceholders:\n- %s: the terms version identifier, e.g. merchant-terms-v1.0\n- %s: the agreement version identifier, e.g. dpa-v1.2",
+    "flags": "placeholders:\"%s\"",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
     ]
   },
   "settings.enrol.terms.link": {
@@ -14199,14 +14228,6 @@
       "main"
     ]
   },
-  "settings.update.android.allow_granted": {
-    "explanation": "Shown after the manager came back from Android's settings with the install permission switched on.",
-    "flags": "max-length:80",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "settings.update.android.allow_later": {
     "explanation": "Button that hides the install-permission panel; the update stays available.",
     "flags": "max-length:20",
@@ -14231,25 +14252,9 @@
       "main"
     ]
   },
-  "settings.update.android.allow_title": {
-    "explanation": "Heading of the panel in Settings (Android till) shown when Android has not yet allowed this app to install its own updates.",
-    "flags": "max-length:40",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "settings.update.android.authorized": {
     "explanation": "Short confirmation returned when a manager approves installing the Android update; the download starts next.",
     "flags": "",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "settings.update.android.banner_action": {
-    "explanation": "Button in the Android update banner on Settings that scrolls to the install controls.",
-    "flags": "max-length:24",
     "labels": [],
     "lines": [
       "main"
@@ -14279,37 +14284,19 @@
       "main"
     ]
   },
-  "settings.update.android.busy": {
-    "explanation": "Android till: a manager tapped install while a sale, self-order or table order (possibly on another screen of this till) or a shift close is open; installing restarts the app and would lose it.",
-    "flags": "max-length:60",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "settings.update.android.confirm_version": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "placeholders:\"%s\"",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
-  "settings.update.android.downloaded": {
-    "explanation": "Android till, status-bar chip and Settings → Software update: the update was downloaded overnight and checked; one tap opens Android's installer. Replaces the whole chip label, so keep 'Update'.\n\nPlaceholders:\n- %s: version number of the downloaded update, without a leading v",
-    "flags": "max-length:40, placeholders:\"%s\"",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "settings.update.android.downloading": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -14323,28 +14310,18 @@
     ]
   },
   "settings.update.android.install_again": {
-    "explanation": "Android in-app update: shown on the update button (status-bar chip, Settings → Software update, the check-for-updates result) when Android's installer was opened but closed again or never came up on screen. Tapping the button opens the installer again with the app already downloaded.",
+    "explanation": "Android in-app update: shown on the update button (status-bar chip, Settings → Software update, the check-for-updates result) when Android's installer was opened but closed again or never came up on screen. Tapping the button opens the installer again with the app already downloaded.\n\nOnly used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "max-length:70",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
-  "settings.update.android.install_now": {
-    "explanation": "Settings → Software update button label on an Android till once the update is already downloaded.",
-    "flags": "max-length:24",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "settings.update.android.installing": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -14479,29 +14456,26 @@
     ]
   },
   "settings.update.android.progress": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "placeholders:\"%d\"",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "settings.update.android.retry": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
   "settings.update.apply_confirm": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
