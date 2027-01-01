@@ -1374,10 +1374,40 @@
       "0.34"
     ]
   },
+  "elevation.summary.terms_accept": {
+    "explanation": "Shown in the manager PIN prompt when a cashier presses Accept on the terms page.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "elevation.summary.terms_notice": {
     "explanation": "Summary line in the manager PIN prompt when recording that the terms change notice was read.",
     "flags": "max-length:80",
     "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "elevation.summary.terms_without": {
+    "explanation": "Manager PIN prompt: what is being approved.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "elevation.summary.terms_without_now": {
+    "explanation": "Manager PIN prompt: what is being approved while the cloud stops by itself.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
     "lines": [
       "main"
     ]

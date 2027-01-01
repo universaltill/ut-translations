@@ -1684,11 +1684,10 @@
     ]
   },
   "status.update_confirm": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -1699,14 +1698,6 @@
     "lines": [
       "main",
       "0.34"
-    ]
-  },
-  "status.update_downloading_progress": {
-    "explanation": "Status-bar update button while the update downloads. Short, one line: the chip does not wrap and clips beyond about 34 characters at phone width, so keep the amount at the end.\n\nPlaceholders:\n- %s: how much has arrived, already formatted: a percentage such as 40% or a size such as 12.3 MB",
-    "flags": "max-length:30, placeholders:\"%s\"",
-    "labels": [],
-    "lines": [
-      "main"
     ]
   },
   "status.update_failed": {
@@ -1726,11 +1717,10 @@
     ]
   },
   "status.update_installed_reload": {
-    "explanation": "",
+    "explanation": "Only used by till line 0.34; kept while that line is supported (ADR-0160 §5).",
     "flags": "",
     "labels": [],
     "lines": [
-      "main",
       "0.34"
     ]
   },
@@ -1742,25 +1732,9 @@
       "main"
     ]
   },
-  "status.update_keep_selling": {
-    "explanation": "Button in the box that shows an update downloading. Hides the box so the shop can go on selling; the update goes on and restarts the till once no sale is open.",
-    "flags": "max-length:30",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
   "status.update_megabytes": {
     "explanation": "Size shown in the status-bar update button when the total download size is not known; fills the amount of the download progress text.\n\nPlaceholders:\n- %s: megabytes downloaded so far, with one decimal such as 12.3",
     "flags": "placeholders:\"%s\"",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "status.update_not_finished": {
-    "explanation": "Status-bar update button label after an update attempt failed. Tapping it starts the update again; the reason is shown in the banner. Short, one line: the status-bar chip does not wrap and clips beyond about 34 characters at phone width.",
-    "flags": "max-length:34",
     "labels": [],
     "lines": [
       "main"
@@ -1819,22 +1793,6 @@
   },
   "status.update_retrying": {
     "explanation": "Status-bar update button when the connection is slow and the download is being tried again. Short, one line: the chip does not wrap and clips beyond about 34 characters at phone width.\n\nPlaceholders:\n- %s: the number of the current try, 2 or more",
-    "flags": "max-length:30, placeholders:\"%s\"",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "status.update_retrying_long": {
-    "explanation": "Hover text of the status-bar update button and the text read out by screen readers when the connection is slow and the download is being tried again.\n\nPlaceholders:\n- %s: the number of the current try, 2 or more",
-    "flags": "max-length:80, placeholders:\"%s\"",
-    "labels": [],
-    "lines": [
-      "main"
-    ]
-  },
-  "status.update_retrying_progress": {
-    "explanation": "Status-bar update button when the download is being tried again and the amount downloaded is known. The first placeholder is the try number, the second the amount; their order is fixed. Short, one line: the chip does not wrap and clips beyond about 34 characters at phone width.\n\nPlaceholders:\n- %s: the number of the current try, 2 or more\n- %s: how much has arrived, already formatted: a percentage such as 40% or a size such as 12.3 MB",
     "flags": "max-length:30, placeholders:\"%s\"",
     "labels": [],
     "lines": [
