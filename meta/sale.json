@@ -4282,6 +4282,22 @@
       "0.34"
     ]
   },
+  "pos.toast.insufficient_stock_ask": {
+    "explanation": "Sale screen notice when a sale is refused because an item has no stock, for a person who may not change settings.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "pos.toast.insufficient_stock_settings": {
+    "explanation": "Sale screen notice when a sale is refused because an item has no stock, for a person who may change settings. Settings, Selling and Stock are the names of the screen, its tile and its card, and the quoted text is the label of settings.stock_tracking.label: use the same words as those labels.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "pos.toast.item_not_found": {
     "explanation": "",
     "flags": "",

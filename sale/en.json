@@ -513,6 +513,8 @@
   "pos.toast.fiscal_real_signing_off": "Sale not completed. Real signing is not switched on for this shop. The owner contacts Universal Till, or sets fiscal.system_of_record to false in Settings, All Settings.",
   "pos.toast.fiscal_tse_failing": "Sale not completed: the shop's fiscal-signing device is currently reported as failing, so the till will not record this sale. An owner (admin) can grant a temporary, time-limited override, or try again once the device is working.",
   "pos.toast.insufficient_stock": "Not enough stock to complete this sale",
+  "pos.toast.insufficient_stock_ask": "Not enough stock to complete this sale. Ask a manager.",
+  "pos.toast.insufficient_stock_settings": "Not enough stock to complete this sale. If you do not count stock, go to Settings, Selling, Stock and turn on \"Sell items without tracking stock\".",
   "pos.toast.item_not_found": "Item not found",
   "pos.toast.line_discount_too_large": "Sale not completed: the discount on \"%s\" is more than its line total. Lower the discount and try again.",
   "pos.toast.noncash_overtender": "A card or other non-cash payment can't be more than the amount still due. Lower the amount, or take the rest as cash.",
