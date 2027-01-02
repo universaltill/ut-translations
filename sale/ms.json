@@ -123,7 +123,6 @@
   "customers.col.last_visit": "Lawatan terakhir",
   "customers.col.name": "Nama",
   "customers.col.phone": "Telefon",
-  "customers.detail.back": "Semua pelanggan",
   "customers.empty": "Belum ada pelanggan pada daftar tunai ini. Pelanggan dipaparkan di sini apabila diimport ke kedai anda, atau apabila data contoh dimuatkan. Pelanggan belum boleh ditambah secara manual pada halaman ini.",
   "customers.error.not_found": "Tiada pelanggan sedemikian pada daftar tunai ini.",
   "customers.error.replica_use_primary": "Tidak disimpan. Daftar tunai ini mengikuti daftar tunai utama — ubah nota pelanggan pada daftar tunai utama.",

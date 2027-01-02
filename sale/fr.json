@@ -116,7 +116,6 @@
   "customers.col.last_visit": "Dernière visite",
   "customers.col.name": "Nom",
   "customers.col.phone": "Téléphone",
-  "customers.detail.back": "Tous les clients",
   "customers.empty": "Il n'y a pas encore de clients sur cette caisse. Les clients apparaissent ici lorsqu'ils sont importés dans votre boutique ou lorsque des données d'exemple sont chargées. Ils ne peuvent pas encore être ajoutés à la main sur cette page.",
   "customers.error.not_found": "Ce client n'existe pas sur cette caisse.",
   "customers.error.replica_use_primary": "Non enregistré. Cette caisse suit une caisse principale — modifiez les notes client sur la caisse principale.",

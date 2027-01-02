@@ -221,7 +221,6 @@
   "customers.col.last_visit": "Letzter Besuch",
   "customers.col.name": "Name",
   "customers.col.phone": "Telefon",
-  "customers.detail.back": "Alle Kunden",
   "customers.dup.save_anyway": "Trotzdem speichern",
   "customers.dup.title": "Es gibt bereits einen Kunden mit dieser E-Mail-Adresse oder Telefonnummer:",
   "customers.edit": "Bearbeiten",
