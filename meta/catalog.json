@@ -4104,6 +4104,22 @@
       "0.34"
     ]
   },
+  "catalog.other_item_not_saved": {
+    "explanation": "Error in the item editor: a change to one item (price, barcode, variant) failed or got no answer after the person had already opened another item. %s is the name of the item the change was for. The server's own reason may follow as a second sentence.\n\nPlaceholders:\n- %s: the item name",
+    "flags": "placeholders:\"%s\"",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "catalog.photo_item_changed": {
+    "explanation": "Error in the item editor: a photo taken or chosen for one item was ready only after the person had opened another item, so it was saved nowhere. They have to take or choose it again on the right item.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "catalog.pick_row": {
     "explanation": "",
     "flags": "",

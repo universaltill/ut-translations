@@ -464,6 +464,8 @@
   "catalog.option_sets.value_exists": "That value is already in this set — choose a different one.",
   "catalog.option_sets.value_invalid": "A value must be 1 to %d characters long.",
   "catalog.option_sets.values": "Values",
+  "catalog.other_item_not_saved": "The last change to %s may not be saved. Open it and check.",
+  "catalog.photo_item_changed": "The photo was not saved: another item was opened first. Take or choose it again.",
   "catalog.pick_row": "click a row to pick",
   "catalog.plus_new": "+ New",
   "catalog.price_major": "Price (%s)",
