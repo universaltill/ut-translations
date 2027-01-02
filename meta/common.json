@@ -1649,6 +1649,14 @@
       "main"
     ]
   },
+  "terms.sign.back_to_sale": {
+    "explanation": "Terms window over another page while a sale is open: button that leads back to the sale.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "terms.sign.by_day": {
     "explanation": "Terms opening page. %s is a date. Legal text.\n\nPlaceholders:\n- %s: a date",
     "flags": "placeholders:\"%s\"",
@@ -1679,6 +1687,14 @@
       "main"
     ]
   },
+  "terms.sign.go_on": {
+    "explanation": "Terms window: button that leads back to the page the person was on.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "terms.sign.locked_text": {
     "explanation": "Terms opening page once the cloud service is locked. %s is the last day, twice. Legal text.\n\nPlaceholders:\n- %s: a date\n- %s: the same date",
     "flags": "placeholders:\"%s\"",
@@ -1691,6 +1707,36 @@
   },
   "terms.sign.locked_title": {
     "explanation": "Title of the terms opening page, and the row at the top of Settings, once the cloud service is locked. The cloud is locked, not the till. Legal text.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.sign.more_nobody": {
+    "explanation": "Terms window: visible question; the legal text about the named day opens below it. Legal text.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.sign.more_why": {
+    "explanation": "Terms window: visible question; the reason opens below it. Legal text.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.sign.more_without": {
+    "explanation": "Terms window: visible question; the legal text about the second answer opens below it. Legal text.",
     "flags": "",
     "labels": [
       "legal"
@@ -1729,12 +1775,86 @@
       "main"
     ]
   },
+  "terms.sign.no_answer": {
+    "explanation": "Terms window: the press got no answer.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.sign.not_stored": {
+    "explanation": "Terms window: storing the answer failed; the till opens all the same.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.sign.qr": {
+    "explanation": "Terms window: button that shows the QR code and address of a document.",
+    "flags": "",
+    "labels": [],
+    "lines": [
+      "main"
+    ]
+  },
   "terms.sign.questions": {
     "explanation": "Terms opening page: last line. Legal text.",
     "flags": "",
     "labels": [
       "legal"
     ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.sign.recorded_accepted": {
+    "explanation": "Terms window: a button was pressed after an acceptance was stored; the document names and versions stand below it.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.sign.recorded_elsewhere": {
+    "explanation": "Terms window: a button was pressed after the question was answered on another device.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.sign.recorded_without": {
+    "explanation": "Terms window: a button was pressed after the answer without the cloud was stored.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.sign.refused": {
+    "explanation": "Terms window: the till refused the press and gave no reason of its own.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.sign.sending": {
+    "explanation": "Terms window: shown with a spinner after one of the three buttons was pressed.",
+    "flags": "",
+    "labels": [],
     "lines": [
       "main"
     ]
@@ -1779,6 +1899,16 @@
       "main"
     ]
   },
+  "terms.sign.signed": {
+    "explanation": "Terms window: heading after Accept; the document names and versions stand below it.",
+    "flags": "",
+    "labels": [
+      "legal"
+    ],
+    "lines": [
+      "main"
+    ]
+  },
   "terms.sign.title": {
     "explanation": "Title of the page a manager sees when the till opens and the shop uses our cloud without having accepted the terms. Legal text.",
     "flags": "",
@@ -1795,6 +1925,14 @@
     "labels": [
       "legal"
     ],
+    "lines": [
+      "main"
+    ]
+  },
+  "terms.sign.wait": {
+    "explanation": "Terms window: too many presses in a short time.",
+    "flags": "",
+    "labels": [],
     "lines": [
       "main"
     ]
